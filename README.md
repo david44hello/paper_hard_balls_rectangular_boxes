@@ -1,9 +1,9 @@
 # Boltzmann's Ergodic Hypothesis Holds for Equal-Sized Hard Balls in Any Roomy Rectangular Box
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v1` (2026-12-26)  
+**Version:** `v2` (2026-12-26)  
 **Permanent record:** https://mathpreprints.org/QVVQK.VCQJS  
-**Preprint (Zenodo, v1):** https://doi.org/10.5281/zenodo.25651131  
+**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25665141  
 **All versions (Zenodo):** https://doi.org/10.5281/zenodo.25651130
 
 ## Abstract
@@ -14,17 +14,23 @@ We prove ergodicity, under a geometric condition, for a gas of N ≥ 2 hard ball
 
 Lean 4 source: https://github.com/david44hello/paper_hard_balls_rectangular_boxes/tree/main/lean (eight Lean statements compared with `lake comparator` and checked by `nanoda 0.4.32`). Given nine published theorems, the formalization proves complete hyperbolicity, ergodicity, the K-property and the Bernoulli property under the geometric hypothesis (H) of Theorem 1.2. It also proves this conclusion when every side is longer than 2Nr, by proving (H) in that case. The published theorems are explicit inputs. Their proofs remain outside Lean. Of ten numbered results, five use such inputs and five do not. For Theorem 4.4 Lean proves that some finite family of resonances suffices. For Theorem 5.2 it assumes a regular segment for the whole system. See the [results, hypotheses and limits](lean/README.md) and the [guide](lean/WHAT_TO_READ.md).
 
+Theorem numbers as in version 2 of the paper.
+
+Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_hard_balls_rectangular_boxes/
+
 ## Contents
 
-- `paper/ergodicity_hard_balls_rectangular_boxes_v1.pdf`: the paper (v1, 45 pages).
-- `paper/ergodicity_hard_balls_rectangular_boxes_v1.tex`: its LaTeX source.
-- `lean/`: the Lean 4 formalization, Comparator challenge, and verification instructions.
+- `paper/ergodicity_hard_balls_rectangular_boxes_v2.pdf`: the paper (v2, 45 pages).
+- `paper/ergodicity_hard_balls_rectangular_boxes_v2.tex`: its LaTeX source.
+- `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
+
+Earlier versions remain available at their tags.
 
 ## License
 
 - The paper (`paper/`): Copyright (C) Dave Goel 2026–now. All rights reserved.
-- The Lean 4 files (`lean/`): Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0 (see [`LICENSE-APACHE`](LICENSE-APACHE)).
+- The Lean 4 files and the documentation of this repository: Copyright (C) Dave Goel 2026–now. Apache License, Version 2.0.
 
 <!-- TIMESTAMP_PROOFS_START -->
 ## Cryptographic Timestamp Proofs

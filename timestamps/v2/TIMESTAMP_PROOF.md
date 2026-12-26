@@ -9,7 +9,7 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 - **Proof Package Generated:** `2026-12-26 18:50:37 UTC`
 - **Manifest (`SHA256SUMS.txt`) SHA-256:** `dcffd2ef7da7361e46d81f42e856ea11a096fe67fd44c6b7c9ea9d5fba1bc4ee`
 - **RFC 3161 Trusted Timestamp (Instant UTC):** **VERIFIED — 2026-12-26 18:50:31 UTC** (signed by DigiCert, serial `0x5EF55A76B0BBD43B160ACB1E2C3B0169`; verified locally with OpenSSL against system CA root bundle)
-- **OpenTimestamps (Bitcoin Blockchain):** **Pending Bitcoin confirmation — submitted 2026-12-26 18:50 UTC** (4 public Bitcoin calendar(s) committed; Bitcoin block inclusion typically completes in 1–2 hours; not yet Bitcoin-confirmed)
+- **OpenTimestamps (Bitcoin Blockchain):** **Confirmed in Bitcoin block #981721 at 2026-12-26 19:09:45 UTC** (block hash `00000000000000000001d8567ff59345f47c3343a76201f23d40611f2af3e4bf`; cryptographically verified merkle root)
 
 ## Certified Files & Exact SHA-256 Fingerprints
 | File | Size (bytes) | SHA-256 |
@@ -21,8 +21,8 @@ Only 32-byte SHA-256 hashes left the author's workstation to obtain these proofs
 ## Cryptographic Proof Files in This Folder
 - **RFC 3161 (`.tsr`):** `SHA256SUMS.txt.tsr` certifies `SHA256SUMS.txt` (SHA-256 `dcffd2ef7da7361e46d81f42e856ea11a096fe67fd44c6b7c9ea9d5fba1bc4ee`) at **`2026-12-26 18:50:31 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
 - **RFC 3161 (`.tsr`):** `ergodicity_hard_balls_rectangular_boxes_v2.pdf.tsr` certifies `ergodicity_hard_balls_rectangular_boxes_v2.pdf` (SHA-256 `2fae241b3c0335687ef9fa6be3336fed332d142c13fdcef23b8a2048b0145082`) at **`2026-12-26 18:50:31 UTC`** via DigiCert (`http://timestamp.digicert.com`), status: **VERIFIED**.
-- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `dcffd2ef7da7361e46d81f42e856ea11a096fe67fd44c6b7c9ea9d5fba1bc4ee`) — **Pending Bitcoin confirmation — submitted 2026-12-26 18:50 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
-- **OpenTimestamps (`.ots`):** `ergodicity_hard_balls_rectangular_boxes_v2.pdf.ots` certifies `ergodicity_hard_balls_rectangular_boxes_v2.pdf` (SHA-256 `2fae241b3c0335687ef9fa6be3336fed332d142c13fdcef23b8a2048b0145082`) — **Pending Bitcoin confirmation — submitted 2026-12-26 18:50 UTC** (calendars: `https://alice.btc.calendar.opentimestamps.org`, `https://bob.btc.calendar.opentimestamps.org`, `https://btc.calendar.catallaxy.com`, `https://finney.calendar.eternitywall.com`).
+- **OpenTimestamps (`.ots`):** `SHA256SUMS.txt.ots` certifies `SHA256SUMS.txt` (SHA-256 `dcffd2ef7da7361e46d81f42e856ea11a096fe67fd44c6b7c9ea9d5fba1bc4ee`) — **Confirmed in Bitcoin block #981721 at `2026-12-26 19:09:45 UTC`** (block `00000000000000000001d8567ff59345f47c3343a76201f23d40611f2af3e4bf`).
+- **OpenTimestamps (`.ots`):** `ergodicity_hard_balls_rectangular_boxes_v2.pdf.ots` certifies `ergodicity_hard_balls_rectangular_boxes_v2.pdf` (SHA-256 `2fae241b3c0335687ef9fa6be3336fed332d142c13fdcef23b8a2048b0145082`) — **Confirmed in Bitcoin block #981721 at `2026-12-26 19:09:45 UTC`** (block `00000000000000000001d8567ff59345f47c3343a76201f23d40611f2af3e4bf`).
 
 ## Public Links & Third-Party Web Archives
 - **Zenodo:** https://doi.org/10.5281/zenodo.25665141

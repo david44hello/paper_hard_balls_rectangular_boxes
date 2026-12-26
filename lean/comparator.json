@@ -1,0 +1,20 @@
+{
+  "challenge_module": "RegistryChallenge",
+  "solution_module": "RegistrySolution",
+  "definition_names": [],
+  "theorem_names": [
+    "HardBallsBox.Model.theorem_1_2",
+    "HardBallsBox.Model.theorem_1_2_roomy",
+    "HardBallsBox.Model.theorem_4_4",
+    "HardBallsBox.Model.theorem_5_5",
+    "HardBallsBox.Model.proposition_6_10",
+    "HardBallsBox.Model.theorem_6_16",
+    "HardBallsBox.Model.theorem_7_3",
+    "HardBallsBox.Model.theorem_7_5"
+  ],
+  "permitted_axioms": [
+    "propext",
+    "Classical.choice",
+    "Quot.sound"
+  ]
+}

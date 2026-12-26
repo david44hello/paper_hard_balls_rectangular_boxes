@@ -1,0 +1,246 @@
+version: v0.4
+project:
+  name: >-
+    Ergodicity of hard balls in rectangular containers, given the local ergodicity theorem and other published theorems
+  description: >-
+    The systems consist of at least two hard balls of one common radius r > 0 and arbitrary positive masses in a
+    rectangular container of dimension at least two. Any set of axes has two hard walls at a distance larger than 2r,
+    the other axes are periodic. On the periodic axes common translations are divided out and the total momentum is
+    zero. The energy is 1/2. The hypothesis (H) says that every system obtained by keeping at least two of the balls and
+    unfolding any set of the axes with walls is non-degenerate, and that the interior of its configuration space is
+    nonempty and connected. Theorem 1.2: under (H) the billiard flow exists, and it is completely hyperbolic, ergodic, a
+    K-flow and Bernoulli. A second form has no hypothesis (H) and holds when every side is longer than 2Nr, for N balls.
+    Theorem 7.5: under (H) the unfolded flow exists, and it and the physical flow have the same properties. Theorem 4.4:
+    under (H), in the unfolded phase space outside some finite family of resonance hyperplanes of velocities and
+    countably many closed null sets of topological codimension at least two, every interior state has at most one
+    singularity, a simple one, and each branch has infinitely many box-rich blocks in at least one direction of time.
+    Theorem 6.16: under (H), almost every simple outgoing singular state has a regular and sufficient forward orbit, and
+    almost every simple incoming one a regular and sufficient backward orbit (the Chernov-Sinai Ansatz), for the
+    Hausdorff measure on the set of these states. Theorem 7.3: under (H), given the Ansatz, a uniform collision bound
+    and local ergodicity, no smooth hypersurface in the interior of the unfolded phase space that is locally invariant
+    under the flow, changes of the speed and common translations, and whose unit conormals (z, w) satisfy <z, w> <= -c <
+    0 in the mass metric separates two ergodic components of the unfolded flow. Theorem 5.5: under (H), when a regular
+    forward orbit of the unfolded system starts in free flight and has box-rich blocks arbitrarily late, then for every
+    L > 0 some nonzero stable vector has at a positive free time less than 1/L of its initial mass norm. Proposition
+    6.10: on a connected chart of states that follow one fixed list of contacts, no nonempty open part of a past
+    singular flow-out, that is, of the states in the first free flight after a simple singularity with given active
+    contacts, lies in the set where the neutral dimension of these contacts exceeds its minimum on the chart. Theorem
+    5.5 and Proposition 6.10 use no result of others. Theorem 7.3 uses one published theorem on semialgebraic sets.
+    Theorems 4.4 and 6.16 use six published theorems and Theorems 1.2 and 7.5 use nine, among them the local collision
+    bound of Burago, Ferleger and Kononenko, the local ergodicity theorem for semi-dispersing billiards, the theorem of
+    Simányi on rich words, and the theorems that lead from sufficiency to hyperbolicity, from ergodicity to the
+    K-property and from there to the Bernoulli property. They are explicit hypotheses.
+  authors: [Dave Goel]
+  license: Apache-2.0
+  responsible_maintainers: [Dave Goel]
+classification:
+  arxiv: [math.DS, math-ph]
+  msc2020: [37C83, 37A25, 37D25, 82C05]
+sources:
+- title: "Boltzmann's Ergodic Hypothesis Holds for Equal-Sized Hard Balls in Any Roomy Rectangular Box"
+  authors: [Dave Goel]
+  id: 10.5281/zenodo.25651130
+  type: paper
+  location: https://doi.org/10.5281/zenodo.25651130
+  relationship: formalizes
+  note: "All versions. Theorem numbers and the claims here refer to version 1, DOI 10.5281/zenodo.25651131."
+- title: "Uniform estimates on the number of collisions in semi-dispersing billiards"
+  authors: [D. Burago, S. Ferleger, A. Kononenko]
+  id: 10.2307/120962
+  type: paper
+  location: https://doi.org/10.2307/120962
+  relationship: background
+  note: "The local bound for the number of collisions, Theorem 2 of the preprint. Hypothesis collisionBound of Theorems 1.2, 4.4, 6.16 and 7.5, for finitely many convex walls in a Euclidean space. Lean proves the non-degeneracy condition of this theorem and the uniform bound for the systems here."
+- title: "The complete hyperbolicity of cylindric billiards"
+  authors: [N. Simányi]
+  id: 10.1017/S0143385702000135
+  type: paper
+  location: https://doi.org/10.1017/S0143385702000135
+  relationship: background
+  note: "Corollary 3.24 and Lemma 4.2 on rich words. Hypothesis richWords of Theorems 1.2, 4.4, 6.16 and 7.5, for the cylinders of the unfolded system."
+- title: "Ergodic properties of certain systems of two-dimensional discs and three-dimensional balls"
+  authors: [Ya. G. Sinai, N. I. Chernov]
+  id: 10.1070/RM1987v042n03ABEH001421
+  type: paper
+  location: https://doi.org/10.1070/RM1987v042n03ABEH001421
+  relationship: background
+  note: "Theorem 5, local ergodicity at points with at most one simple singularity whose branches are all sufficient, with the Ansatz as a condition, which Lean proves given the six theorems of InductionTheorems. Hypothesis localErgodicity of Theorems 1.2, 4.4, 6.16 and 7.5, for the unfolded system."
+- title: "Multi-dimensional semi-dispersing billiards: singularities and the fundamental theorem"
+  authors: [P. Bálint, N. Chernov, D. Szász, I. P. Tóth]
+  id: 10.1007/s00023-002-8624-7
+  type: paper
+  location: https://doi.org/10.1007/s00023-002-8624-7
+  relationship: background
+  note: "The local ergodicity theorem for semi-dispersing billiards with algebraic scatterers. The same hypothesis."
+- title: "Conditional proof of the Boltzmann-Sinai ergodic hypothesis"
+  authors: [N. Simányi]
+  id: 10.1007/s00222-009-0182-x
+  type: paper
+  location: https://doi.org/10.1007/s00222-009-0182-x
+  relationship: background
+  note: "Section 2 states the local ergodicity theorem for points with at most one simple singularity, in the form that is used here. The induction of the paper follows this work."
+- title: "Dynamical systems with elastic reflections"
+  authors: [Ya. G. Sinai]
+  id: 10.1070/RM1970v025n02ABEH003794
+  type: paper
+  location: https://doi.org/10.1070/RM1970v025n02ABEH003794
+  relationship: background
+  note: "The original work on the K-property of ergodic billiard flows. The next entry states it for semi-dispersing billiards."
+- title: "Further developments of Sinai's ideas: the Boltzmann-Sinai hypothesis"
+  authors: [N. Simányi]
+  id: "arXiv:1512.08272"
+  type: paper
+  location: https://arxiv.org/abs/1512.08272
+  relationship: background
+  note: "Remark 3.4: the K-mixing property of semi-dispersing billiard systems follows from their ergodicity, by results of Sinai. Hypothesis kProperty of Theorems 1.2, 4.4, 6.16 and 7.5, where Lean asks for complete hyperbolicity as well."
+- title: "Nonuniformly hyperbolic K-systems are Bernoulli"
+  authors: [N. I. Chernov, C. Haskell]
+  id: 10.1017/S0143385700008695
+  type: paper
+  location: https://doi.org/10.1017/S0143385700008695
+  relationship: background
+  note: "Named by Simányi and Szász for the Bernoulli property. The general theorem has conditions on a cross-section, which the paper verifies and which are not a part of this formalization."
+- title: "Hard ball systems are completely hyperbolic"
+  authors: [N. Simányi, D. Szász]
+  id: 10.2307/121019
+  type: paper
+  location: https://doi.org/10.2307/121019
+  relationship: background
+  note: "Page 38, Note 2: the K-mixing property of a semi-dispersing billiard flow on an ergodic component of positive measure implies its Bernoulli property. Hypothesis bernoulli of Theorems 1.2 and 7.5, for the unfolded flow when it is ergodic and completely hyperbolic. Lemma 5.9: near a sufficient orbit segment all relevant Lyapunov exponents are nonzero almost everywhere. Hypothesis hyperbolicity of Theorems 1.2, 4.4, 6.16 and 7.5, when almost every orbit is sufficient."
+- title: "On the Bernoulli nature of systems with some hyperbolic structure"
+  authors: [D. S. Ornstein, B. Weiss]
+  id: 10.1017/S0143385798100354
+  type: paper
+  location: https://doi.org/10.1017/S0143385798100354
+  relationship: background
+  note: "The second source that Simányi and Szász name for the Bernoulli property."
+- title: "Factors of Bernoulli shifts are Bernoulli shifts"
+  authors: [D. S. Ornstein]
+  id: 10.1016/0001-8708(70)90009-5
+  type: paper
+  location: https://doi.org/10.1016/0001-8708(70)90009-5
+  relationship: background
+  note: "Hypothesis ornstein of Theorems 1.2 and 7.5."
+- title: "Ergodic Theory"
+  authors: [I. P. Cornfeld, S. V. Fomin, Ya. G. Sinai]
+  id: 10.1007/978-1-4615-6927-5
+  type: book
+  location: https://doi.org/10.1007/978-1-4615-6927-5
+  relationship: background
+  note: "Chapter 10: factors of K-flows are K-flows. Hypothesis kFactor of Theorems 1.2 and 7.5. That a K-flow is mixing is proved here."
+- title: "Real Algebraic Geometry"
+  authors: [J. Bochnak, M. Coste, M.-F. Roy]
+  id: 10.1007/978-3-662-03718-8
+  type: book
+  location: https://doi.org/10.1007/978-3-662-03718-8
+  relationship: background
+  note: "Proposition 2.8.13 on the dimension of the frontier of a semialgebraic set, the first half of the hypothesis semialgebraic of Theorems 1.2, 4.4, 6.16, 7.3 and 7.5."
+- title: "On a subanalytic stratification satisfying a Whitney property with exponent 1"
+  authors: [K. Kurdyka]
+  id: 10.1007/BFb0084630
+  type: paper
+  location: https://doi.org/10.1007/BFb0084630
+  relationship: background
+  note: "The decomposition into finitely many Lipschitz graphs, the second half of the hypothesis semialgebraic."
+- title: "Ergodicity of hard spheres in a box"
+  authors: [N. Simányi]
+  id: 10.1017/S0143385799133935
+  type: paper
+  location: https://doi.org/10.1017/S0143385799133935
+  relationship: background
+  note: "Two balls of equal mass in a box. The unfolding of the walls comes from this paper. No result is assumed from it."
+prover:
+  name: Lean
+  version: v4.37.1
+dependencies:
+- name: mathlib
+  version: v4.37.1
+artifacts:
+  lean_root: .
+  lean_toolchain: lean-toolchain
+  lakefile: lakefile.toml
+  lake_manifest: lake-manifest.json
+  challenge_module: RegistryChallenge
+  solution_module: RegistrySolution
+  comparator_config: comparator.json
+  verification_script: scripts/check.sh
+  readme: README.md
+  reading_guide: WHAT_TO_READ.md
+  claim_map: CLAIM_MAP.tsv
+  axiom_probe: PrintAxioms.lean
+  frozen_manifest: FROZEN_STATEMENTS_SHA256SUMS
+summary:
+  title: >-
+    Ergodicity of hard balls in rectangular containers, given the local ergodicity theorem and other published theorems
+  abstract: >-
+    A gas of at least two hard balls of equal radius and arbitrary positive masses moves in a rectangular container of
+    dimension at least two, whose axes are bounded by hard walls or periodic in any combination. Under a geometric
+    hypothesis on the configuration spaces, and given published theorems on semialgebraic sets, on semi-dispersing
+    billiards, and on K-flows and Bernoulli flows, the reduced billiard flow at the energy 1/2 is completely hyperbolic,
+    ergodic, a K-flow and Bernoulli. The induction over all systems is carried out, with the two-sided slimness of the
+    exceptional orbits, the Chernov-Sinai Ansatz and the exclusion of separating walls. The contraction theorem is
+    proved without any result of others, and so is the non-coincidence of a past singular flow-out with the exceptional
+    neutral ranks of a collision word that starts in the first free flight after the singularity.
+status:
+  scope: >-
+    Theorems 1.2, 4.4, 5.5, 6.16, 7.3 and 7.5 and Proposition 6.10, in eight declarations. Theorem 1.2 has two, under the
+    hypothesis (H) and for containers whose sides are longer than 2Nr. The library also proves
+    Proposition 1.3 (the hypothesis (H) holds when every side is longer than 2Nr), Theorem 3.1 and Theorem 5.2 without any
+    result of others. These three are not a part of the comparison. The verification of the section conditions of Chernov and
+    Haskell in the proof of Theorem 7.5 of the paper is not formalized, because Lean uses the statement for billiard flows.
+    The decomposition of semialgebraic sets into graphs is a part of a published hypothesis.
+  sorry_count: 0
+  sorry_in_definitions: 0
+  axioms: [propext, Classical.choice, Quot.sound]
+automation:
+  methods:
+  - method: agent
+    models: [Claude, Gemini, ChatGPT]
+    tool_setup: "Written with the help of AI: Claude, Gemini and ChatGPT wrote the Lean files."
+fidelity:
+  divergences: >-
+    Flows are defined up to null sets. Theorems 4.4, 6.16 and 7.5 are printed as steps of an induction, and Lean states them
+    for every system with the hypothesis (H), including two balls on a torus. In Theorem 4.4 the excluded hyperplanes are
+    finitely many resonances of the two forms that occur in the paper, and Lean does not say which. Lean adds there that
+    at a double collision neither order of the reflections runs into a tangency. Theorem 7.3 does not need almost sure
+    sufficiency, which the paper lists among its assumptions. The Bernoulli property uses the statement of Simányi and
+    Szász for billiard flows in place of the general theorem of Chernov and Haskell.
+review:
+  status: agent-reviewed
+  reviewers: [Claude]
+  notes: "Claude compared each Lean statement in this entry with the paper. Lean's kernel and lake comparator checked the proofs."
+alignment:
+  namespace: HardBallsBox.Model
+  statements:
+  - source: "Theorem 1.2. Under (H), at the energy 1/2, the reduced billiard flow exists, and it is completely hyperbolic, ergodic, a K-flow and Bernoulli. Hypothesis: the nine published theorems of PublishedTheorems."
+    lean: HardBallsBox.Model.theorem_1_2
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 1.2 with Proposition 1.3. The same conclusions for at least two balls in dimension at least two when every side of the container is longer than 2Nr. Hypothesis: the nine published theorems of PublishedTheorems."
+    lean: HardBallsBox.Model.theorem_1_2_roomy
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 4.4. Two-sided slimness in the unfolded phase space of energy 1/2, for every system with (H). Hypothesis: the six published theorems of InductionTheorems."
+    lean: HardBallsBox.Model.theorem_4_4
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 5.5. Under (H), contraction of some nonzero stable vector along a regular forward orbit of the unfolded system that starts in free flight and has box-rich blocks arbitrarily late. No result of others."
+    lean: HardBallsBox.Model.theorem_5_5
+    module: RegistryChallenge
+    status: proved
+  - source: "Proposition 6.10. Non-coincidence of each past singular flow-out, in the first free flight after a simple singularity, with the exceptional set of the neutral dimension of a fixed list of contacts on a connected chart. No result of others."
+    lean: HardBallsBox.Model.proposition_6_10
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 6.16. The Chernov-Sinai Ansatz in both directions of time, for every system with (H). Hypothesis: the six published theorems of InductionTheorems."
+    lean: HardBallsBox.Model.theorem_6_16
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 7.3. Under (H), exclusion of a separating wall whose quadratic form on the unit conormals is bounded above by a negative constant, given the uniform collision bound, the Ansatz and local ergodicity as in the paper. Hypothesis: the published theorem SemialgebraicGraphs."
+    lean: HardBallsBox.Model.theorem_7_3
+    module: RegistryChallenge
+    status: proved
+  - source: "Theorem 7.5. The induction step, carried out for every system with (H), for the unfolded and the physical flow. Hypothesis: the nine published theorems of PublishedTheorems."
+    lean: HardBallsBox.Model.theorem_7_5
+    module: RegistryChallenge
+    status: proved

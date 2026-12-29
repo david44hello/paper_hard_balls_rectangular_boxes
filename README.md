@@ -1,27 +1,29 @@
 # Boltzmann's Ergodic Hypothesis Holds for Equal-Sized Hard Balls in Any Roomy Rectangular Box
 
 **Author:** Dave Goel ([ORCID 0009-0008-7568-1943](https://orcid.org/0009-0008-7568-1943))  
-**Version:** `v2` (2026-12-26)  
+**Version:** `v3` (2026-12-29)  
 **Permanent record:** https://mathpreprints.org/QVVQK.VCQJS  
-**Preprint (Zenodo, v2):** https://doi.org/10.5281/zenodo.25665141  
-**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25651130
+**Preprint (Zenodo, v3):** https://doi.org/10.5281/zenodo.25735686  
+**All versions (Zenodo):** https://doi.org/10.5281/zenodo.25651130  
+**Hexagon Math:** https://hexagonmath.org/2612.08820
 
 ## Abstract
 
-We prove ergodicity, under a geometric condition, for a gas of N ≥ 2 hard balls of equal radius r and arbitrary positive masses that move in a rectangular container of dimension ν ≥ 2 and collide elastically with each other and with the walls. Each axis of the container is either bounded by two hard walls or periodic, in any combination. We fix the energy, and on the periodic axes we also set the total momentum to zero and factor out common translations. The resulting flow is completely hyperbolic, ergodic, K-mixing and Bernoulli. The condition concerns every system obtained by keeping at least two of the balls and unfolding any subset of the wall axes into periodic ones, including the original system. Its configuration space must have nonempty connected interior, and at each boundary point the inward normals of all active contacts, with balls and with walls, must be positively independent, that is, no nontrivial nonnegative combination of them vanishes. When two balls touch in several ways around the periodic axes, each way counts as a separate contact. The condition holds in every roomy container, by which we mean that every side is longer than 2Nr. For hard walls our starting point is the theorem of Simányi (1999) for two balls of equal mass. A wall reverses one velocity coordinate, which destroys a conserved momentum but adds no dispersing curvature. We unfold the walls and follow the induction that Simányi and his collaborators developed for periodic containers. New ingredients are a signed-graph criterion for the sets of collisions that couple all degrees of freedom; finite Fourier tests for collision avoidance in the presence of center-of-mass drift; a proof that a singular flow-out cannot coincide with a set of exceptional neutral rank, for collision words that start in the first free flight after the singularity, by varying the impact times at fixed endpoint velocities; a divergence estimate that controls visits from the singular sections; and a recurrence argument with a fixed time step that excludes a hypersurface separating two ergodic components.
+We prove that equal-sized hard balls, with arbitrary masses, form an ergodic system in every roomy rectangular box. For balls on a torus this is the Boltzmann–Sinai hypothesis, whose proof Simányi completed in 2013. For a rectangular box with hard walls only two balls had been treated (Simányi, 1999), and Szász (2008) listed hard balls in a box as an open problem. Our theorem holds for any number N ≥ 2 of balls of radius r in every dimension at least two, and each axis of the box either ends at two hard walls or is periodic. Roomy means that every side is longer than 2Nr, so that the balls fit in a row with space to spare. At fixed positive energy, with zero total momentum along the periodic axes and with common translations along these axes factored out, the flow is ergodic, completely hyperbolic, K-mixing and Bernoulli. The same conclusions hold in narrower boxes under a weaker geometric condition.
 
 ## Lean 4 Verification
 
 Lean 4 source: https://github.com/david44hello/paper_hard_balls_rectangular_boxes/tree/main/lean (eight Lean statements compared with `lake comparator` and checked by `nanoda 0.4.32`). Given nine published theorems, the formalization proves complete hyperbolicity, ergodicity, the K-property and the Bernoulli property under the geometric hypothesis (H) of Theorem 1.2. It also proves this conclusion when every side is longer than 2Nr, by proving (H) in that case. The published theorems are explicit inputs. Their proofs remain outside Lean. Of ten numbered results, five use such inputs and five do not. For Theorem 4.4 Lean proves that some finite family of resonances suffices. For Theorem 5.2 it assumes a regular segment for the whole system. See the [results, hypotheses and limits](lean/README.md) and the [guide](lean/WHAT_TO_READ.md).
 
-Theorem numbers as in version 2 of the paper.
+Theorem numbers as in version 3 of the paper.
 
 Blog and proof news: https://mathpreprints.org/u/davegoel/lean/repo/paper_hard_balls_rectangular_boxes/
 
 ## Contents
 
-- `paper/ergodicity_hard_balls_rectangular_boxes_v2.pdf`: the paper (v2, 45 pages).
-- `paper/ergodicity_hard_balls_rectangular_boxes_v2.tex`: its LaTeX source.
+- `paper/ergodicity_hard_balls_rectangular_boxes_v3.pdf`: the paper (v3, 58 pages).
+- `paper/ergodicity_hard_balls_rectangular_boxes_v3.tex`: its LaTeX source.
+- `paper/figures/fig1_containers.pdf, paper/figures/fig2_plane.pdf, paper/figures/fig3_unfolding.pdf, paper/figures/fig4_signed_graph.pdf, paper/figures/fig5_flowout.pdf, paper/figures/fig6_layer.pdf`: the figures.
 - `lean/`: the Lean 4 formalization.
 - `SHA256SUMS`: checksums of the files.
 

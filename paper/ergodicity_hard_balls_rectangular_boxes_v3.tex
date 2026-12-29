@@ -1,12 +1,9 @@
-
 \documentclass[11pt,reqno]{amsart}
 \usepackage[T1]{fontenc}
 \usepackage[utf8]{inputenc}
 \usepackage{lmodern,amsmath,amssymb,amsthm,mathtools,microtype,booktabs,enumitem}
 \usepackage[letterpaper,margin=1in]{geometry}
-\usepackage{xcolor,eso-pic}
-\definecolor{slatenavy}{HTML}{4A607A}
-\AddToShipoutPictureBG{\AtPageLowerLeft{\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{11mm}){\color{slatenavy}\rule{1.3mm}{1.3mm}}\put(\LenToUnit{\dimexpr\paperwidth-13.3mm\relax},\LenToUnit{\dimexpr\paperheight-12.3mm\relax}){\color{slatenavy}\rule{1.3mm}{1.3mm}}}}
+\usepackage{xcolor,graphicx,needspace}
 \usepackage[colorlinks=true,urlcolor=blue,linkcolor=black,citecolor=black,hypertexnames=false]{hyperref}
 \emergencystretch=1.5em
 \raggedbottom
@@ -20,12 +17,15 @@
 \newtheorem{lemma}[theorem]{Lemma}
 \newtheorem{corollary}[theorem]{Corollary}
 \newtheorem{conjecture}[theorem]{Conjecture}
+\newtheorem{question}[theorem]{Open Question}
+\newtheorem*{theorem*}{Theorem}
 \theoremstyle{definition}
 \newtheorem{definition}[theorem]{Definition}
 \newtheorem{example}[theorem]{Example}
 \theoremstyle{remark}
 \newtheorem{remark}[theorem]{Remark}
 \numberwithin{equation}{section}
+\newcommand{\keepnumbers}[2]{\renewcommand{\thetheorem}{#1.\arabic{theorem}}\setcounter{theorem}{#2}}
 \makeatletter\renewcommand{\paragraph}{\@startsection{paragraph}{4}{0pt}{0.6\baselineskip}{-0.6em}{\normalfont\itshape}}\makeatother
 
 \newcommand{\R}{\mathbb{R}}
@@ -71,11 +71,12 @@
 \title[Ergodicity of hard balls in rectangular boxes]{Boltzmann's Ergodic Hypothesis Holds for Equal-Sized Hard Balls in Any Roomy Rectangular Box}
 \author{Dave Goel}
 \subjclass[2020]{Primary 37C83; Secondary 37A25, 37D25, 82C05}
-\keywords{hard ball systems, semidispersing billiards, Boltzmann–Sinai hypothesis, ergodicity, complete hyperbolicity, Bernoulli property}
+\keywords{hard ball systems, semidispersing billiards, Boltzmann--Sinai hypothesis, ergodicity, complete hyperbolicity, Bernoulli property}
 
 \begin{document}
 
 \maketitle
+\thispagestyle{empty}
 
 \begin{center}
 \vspace{-1.2\baselineskip}
@@ -84,66 +85,83 @@
 \vspace{0.5\baselineskip}
 
 \begin{abstract}
-We prove ergodicity, under a geometric condition, for a gas of $N \ge 2$ hard balls of equal radius $r$ and arbitrary positive masses that move in a rectangular container of dimension $\nu \ge 2$ and collide elastically with each other and with the walls. Each axis of the container is either bounded by two hard walls or periodic, in any combination. We fix the energy, and on the periodic axes we also set the total momentum to zero and factor out common translations. The resulting flow is completely hyperbolic, ergodic, K-mixing and Bernoulli. The condition concerns every system obtained by keeping at least two of the balls and unfolding any subset of the wall axes into periodic ones, including the original system. Its configuration space must have nonempty connected interior, and at each boundary point the inward normals of all active contacts, with balls and with walls, must be positively independent, that is, no nontrivial nonnegative combination of them vanishes. When two balls touch in several ways around the periodic axes, each way counts as a separate contact. The condition holds in every roomy container, by which we mean that every side is longer than $2Nr$.
 
-For hard walls our starting point is the theorem of Simányi (1999) for two balls of equal mass. A wall reverses one velocity coordinate, which destroys a conserved momentum but adds no dispersing curvature. We unfold the walls and follow the induction that Simányi and his collaborators developed for periodic containers. New ingredients are a signed-graph criterion for the sets of collisions that couple all degrees of freedom; finite Fourier tests for collision avoidance in the presence of center-of-mass drift; a proof that a singular flow-out cannot coincide with a set of exceptional neutral rank, for collision words that start in the first free flight after the singularity, by varying the impact times at fixed endpoint velocities; a divergence estimate that controls visits from the singular sections; and a recurrence argument with a fixed time step that excludes a hypersurface separating two ergodic components.\footnotemark[2]
+We prove that equal-sized hard balls, with arbitrary masses, form an ergodic system in every roomy rectangular box. For balls on a torus this is the Boltzmann--Sinai hypothesis, whose proof Sim\'anyi completed in 2013. For a rectangular box with hard walls only two balls had been treated (Sim\'anyi, 1999), and Sz\'asz (2008) listed hard balls in a box as an open problem. Our theorem holds for any number $N\ge2$ of balls of radius $r$ in every dimension at least two, and each axis of the box either ends at two hard walls or is periodic. Roomy means that every side is longer than $2Nr$, so that the balls fit in a row with space to spare. At fixed positive energy, with zero total momentum along the periodic axes and with common translations along these axes factored out, the flow is ergodic, completely hyperbolic, K-mixing and Bernoulli. The same conclusions hold in narrower boxes under a weaker geometric condition.\footnotemark[2]
+
 \end{abstract}
+
 \footnotetext[1]{\raggedright Public chronology (UTC; \href{https://mathpreprints.org/QVVQK.VCQJS}{mathpreprints.org/QVVQK.VCQJS} and \href{https://github.com/david44hello/paper_hard_balls_rectangular_boxes/tree/main/timestamps}{timestamp proofs}):
 \begin{itemize}[leftmargin=1.05em,topsep=0.5pt,itemsep=0.2pt,parsep=0pt]\raggedright
 \item \textbf{2026-12-26, 08:40 UTC} --- v1: \href{https://doi.org/10.5281/zenodo.25651131}{doi:10.5281/zenodo.25651131} (latest \href{https://doi.org/10.5281/zenodo.25651130}{25651130}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hard_balls_rectangular_boxes/tree/v1}{GitHub v1}
 \item \textbf{2026-12-26, 20:10 UTC} --- v2: \href{https://doi.org/10.5281/zenodo.25665141}{doi:10.5281/zenodo.25665141} (latest \href{https://doi.org/10.5281/zenodo.25651130}{25651130}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hard_balls_rectangular_boxes/tree/v2}{GitHub v2}
+\item \textbf{2026-12-29, 02:25 UTC} --- v3: \href{https://doi.org/10.5281/zenodo.25735686}{doi:10.5281/zenodo.25735686} (latest \href{https://doi.org/10.5281/zenodo.25651130}{25651130}) \textperiodcentered{} \href{https://github.com/david44hello/paper_hard_balls_rectangular_boxes/tree/v3}{GitHub v3}
 \end{itemize}}
 \footnotetext[2]{\urlstyle{same}\mathchardef\UrlBigBreakPenalty=10000 Lean~4 source: \url{https://github.com/david44hello/paper_hard_balls_rectangular_boxes/tree/main/lean}}
 \setcounter{footnote}{2}
 
-\section{Introduction and statement}\label{sec:intro}
-The Boltzmann--Sinai ergodic hypothesis \cite{Sin1963} predicts ergodicity
-for a gas of elastically colliding hard balls after the standard
-reductions. Most of the work on it concerns balls on a flat torus.
-In a container with hard walls, the reversal of one velocity coordinate at
-a wall costs the system a momentum integral but contributes no
-dispersing curvature. We prove the hypothesis for $N\ge2$ balls of equal
-radius and arbitrary positive masses in rectangular containers of dimension
-at least two, under the geometric Hypothesis~(H) stated below.
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig1_containers.pdf}
+\caption{Which gases of hard balls are known to be ergodic. Darker balls are heavier. (a)~Earlier results: two balls of equal mass, with any mixture of hard walls and periodic axes \cite{Sim1999}, and any number of balls in a periodic container \cite{Sim2009,Sim2013}. For three or more balls in a rectangular container with hard walls the question was open. (b)~Theorem~\ref{thm:main} covers any number of balls of equal radius and arbitrary masses, and all mixtures of walls and periodic axes, under Hypothesis~(H). The containers drawn here satisfy~(H) by Proposition~\ref{prop:H-criterion}, since each side is longer than $2Nr$. The exact assumptions of the earlier theorems are given below under \emph{Relation to earlier work}.}
+\label{fig:containers}
+\end{figure}
+\begin{figure}[t]
+\centering
+\includegraphics[width=\textwidth]{figures/fig2_plane.pdf}
+\caption{Boxes with hard walls on all sides. Each bar belongs to one number $N$ of balls, and the vertical axis gives the shortest side in units of the radius. (a)~The theorem of \cite{Sim1999} is stated for two balls of equal mass in a box with equal sides $L>6r$, with the remark that the proof carries over to unequal masses and sides. (b)~By Proposition~\ref{prop:H-criterion}, Theorem~\ref{thm:main} covers every box whose sides are all longer than $2Nr$ (dark shading where the result is new, and light shading where it was known, for unequal masses and sides by that remark). For narrower boxes it applies whenever Hypothesis~(H) holds, and it says nothing about the rest.}
+\label{fig:plane}
+\end{figure}
+
+\section{Introduction}\label{sec:intro}
+Boltzmann's gas is enclosed in a box. When Sinai gave the ergodic hypothesis its precise form in 1963, he replaced the box by a flat torus and asked whether $N$ elastically colliding hard balls are ergodic once the obvious conserved quantities are fixed \cite{Sin1963}. In this form the hypothesis is a theorem. The proof took fifty years and the work of several people, from two discs \cite{Sin1970} to any number of balls \cite{Sim2009,Sim2013}.
+
+For the box itself the question remained open for three or more balls. Sim\'anyi proved in 1999 that two balls in a rectangular box form an ergodic system \cite{Sim1999}. He wrote there that the problem for $N$ balls ``is so difficult that we were only able to achieve that goal in the case $N=2$.'' Sz\'asz made ``Hard balls in a box'' the first problem on his list of challenges for semidispersing billiards, and he added that it ``seems to be harder than the Boltzmann--Sinai hypothesis'' \cite[Problem~1]{Sz2008}. We answer the question for balls of equal radius in rectangular boxes that are not too narrow.
+
+\begin{theorem*}[Main result in words]
+Let $N\ge2$ hard balls of equal radius $r$ and arbitrary positive masses move in a rectangular container of dimension at least two whose axes are bounded by hard walls or periodic, in any combination. If every side of the container is longer than $2Nr$, then the flow is ergodic after the standard reductions. It is also completely hyperbolic, K-mixing and Bernoulli.
+\end{theorem*}
+
+Without walls, and for equal side lengths, this is Sim\'anyi's theorem \cite{Sim2013}. The case of three or more balls and at least one pair of walls is new. The bound $2Nr$ says that all the balls fit in a row along each side, with some room to spare. It is sufficient and not necessary. Theorem~\ref{thm:main} gives the same conclusion under a weaker geometric Hypothesis~(H), and Proposition~\ref{prop:H-criterion} shows that (H) holds in every container with sides longer than $2Nr$. Figures~\ref{fig:containers} and~\ref{fig:plane} compare the result with what was known.
+
+\paragraph{Why walls are difficult.}
+A wall reverses one velocity coordinate of the ball that hits it. The total momentum along that axis is then no longer conserved, so the system keeps degrees of freedom that one can remove on a torus. At the same time a flat wall does not make nearby trajectories diverge. We therefore have more directions to control and no additional dispersion with which to control them. Sim\'anyi \cite{Sim1999} names the lost momentum as the source of the difficulty. Sz\'asz \cite{Sz2008} adds that the torus has more symmetry, which the algebraic proofs used heavily.
+
+\paragraph{Outline of the proof.}
+The proof is an induction on the number of balls and the number of wall axes.
+\begin{enumerate}[label=\arabic*.]
+\item We reflect the box across its walls until every axis is periodic, and obtain a billiard on a torus with cylindrical scatterers. A collision of the balls $i$ and $j$ then carries a sign for each wall axis, which records whether the two balls are seen in the same or in opposite orientation (Section~\ref{sec:unfolding}).
+\item A direction is neutral for an orbit if a small shift of the initial positions along it changes no velocity, and the orbit is sufficient if only the direction of the flow is neutral. Orbits whose collisions couple all degrees of freedom again and again are sufficient, apart from a set of lower dimension (Section~\ref{sec:onsp}).
+\item Away from finitely many hyperplanes of velocities, orbits with too few kinds of collisions in both directions of time form a set that is too small to separate the phase space. Here we use the induction hypothesis (Section~\ref{sec:induction}).
+\item Almost every orbit that starts at a singularity is sufficient as well. This is the Chernov--Sinai Ansatz (Section~\ref{sec:ansatz}). The local ergodic theorem then applies, and each ergodic component is open up to a null set.
+\item No hypersurface can separate two components, and collisions connect the regions between the hyperplanes of step~3. So there is only one component (Section~\ref{sec:mainlemma}).
+\end{enumerate}
+For the longest arguments we give the idea in the main text and the complete proof in Appendices~\ref{app:geometry}--\ref{app:velocity}. Section~\ref{sec:coercivity} is not needed for the main theorem. It gives an explicit lower bound for the largest relative velocity at a collision, in every orbit segment whose collisions couple all balls and all wall axes (Corollary~\ref{cor:box-coercivity}).
+
+\paragraph{What is new in the proof.}
+There are five new ingredients.
 \begin{enumerate}[label=(\alph*)]
-\item Under (H) we establish the Boltzmann--Sinai hypothesis for all $N\ge2$ and all
-mixtures of periodic and hard-wall axes. The geometric range includes
-every rectangle with sides longer than $2Nr$.
-\item For the unfolded collision words we exclude coincidence of
-a past singularity with an exceptional neutral rank of a forward
-prefix starting on the very first free flight after the event. The proof works directly on a regular chart, also when
-the relevant rank minors have multiple zeros.
-\item We show how to test avoidance using finitely many translation
-characters despite the possible monodromy of a lifted center of mass.
+\item For three or more balls, a signed graph decides which collisions couple all degrees of freedom. The graph has to be connected, and along each wall axis it must contain a cycle with an odd number of negative signs (Theorem~\ref{thm:onsp}).
+\item When the graph fails this test, the balls split into clusters whose centers of mass drift, and the drift may be resonant. We show that such orbits are exceptional by reversing the internal velocities at fixed drift, and by testing finitely many Fourier modes. This works for all masses, even when their ratios are irrational (Section~\ref{subsec:leaves}). On the torus the corresponding theorem is \cite[Theorem~5.1]{Sim1992I}, and for two balls in a box it is \cite[Key Lemma~4.4]{Sim1999}.
+\item The trajectories that have just left a singular collision form a hypersurface. No open piece of it consists of trajectories with more neutral directions than is generic for their collision sequence (Proposition~\ref{prop:multi-bounce}). In the proof we vary the collision times and keep the velocities at both ends fixed. The statement is about collision sequences that start in the first free flight after the singularity, and we claim nothing for other sequences. On the torus, and for sequences that are generically sufficient, this is a theorem of Sim\'anyi \cite[Theorem~2.1]{Sim2013}. We need it with walls and for every generic neutral dimension, and our proof is different.
+\item Ergodicity of a smaller system says nothing by itself about orbits that start on its singular section, which is a null set. The passage from the volume to a hypersurface was made in \cite[Theorem~6.1]{Sim1992I} and \cite[Lemma~5.1]{Sim1999} with stable manifolds transversal to the hypersurface. We estimate instead the divergence of finite-time stable vector fields uniformly in time, and this carries the information to the singular section (Lemmas~\ref{lem:stable-div} and~\ref{lem:cut-flux}).
+\item To exclude a hypersurface between two ergodic components, we sample the returns to a thin layer beside it at a fixed time step, and we locate the singularity that interferes before the first sampled return (Theorem~\ref{thm:closed-wall}). On the torus the corresponding step is \cite[Main Lemma~3.5]{Sim2009}, whose proof also uses the returns to such a layer.
 \end{enumerate}
 
-For the periodic problem the program runs from
-\cite{Sin1970,SCh1987,KSSz1989,KSSz1990I,KSSz1990II,KSSz1991,KSSz1992}
-through \cite{Sim1992I,Sim1992II,SSz1999,SSz2000,Sim2002,Sim2003,Sim2004}
-to the conditional ergodicity and non-coincidence results
-\cite{Sim2009,Sim2013}. Our induction and treatment of singular
-orbits follow that program. For hard walls the starting point is
-Sim\'anyi's two-ball theorem \cite{Sim1999}. Its standard model has
-unit masses, unit box \emph{center} intervals, walls at $-r,1+r$,
-unit periods and $0<r<1/4$. A separate remark after that theorem says that
-the proof carries over to unequal side lengths, masses and radii. We use the unfolding
-and avoidance ideas of that paper and derive the equal-radius
-reduction for the stated lengths and masses here. In our coordinates the physical lengths include
-the two wall clearances.
+\paragraph{Relation to earlier work.}
+On the torus, ergodicity was proved for two discs \cite{Sin1970}, for two balls in every dimension \cite{SCh1987}, for three balls \cite{KSSz1991}, for four balls in dimension at least three \cite{KSSz1992}, and for $N$ balls when the dimension is at least $N$ \cite{Sim1992I,Sim1992II}. The methods for semidispersing billiards that these proofs need were developed in \cite{KSSz1989,KSSz1990I,KSSz1990II}. Complete hyperbolicity was obtained for almost all masses and radii in \cite{SSz1999}, and for all of them in \cite{Sim2002}. Ergodicity followed for almost all parameters in \cite{Sim2003,Sim2004}, then for all parameters under the Chernov--Sinai Ansatz in \cite{Sim2009}, and finally without this assumption in \cite{Sim2013}. Our proof follows this program.
 
-\paragraph{What is taken from earlier work, and what is new.}
-The unfolding of the walls and the strategy for excluding balls that avoid each other come from the two-ball paper \cite{Sim1999}. The plan of the induction, the treatment of singular orbits and the use of a thin layer beside a separating hypersurface follow \cite{Sim2009} and the papers on periodic containers cited above; an early case of cylindric billiards is \cite{Sz1994}. The comparison between the velocities reached by physical trajectories and those reached by a free choice of the reflections, which we use in Section~\ref{sec:ansatz}, has a predecessor in \cite[Lemma~3.16 and Key Lemma~3.17]{Sim2002}. That only finitely many collisions occur in bounded time goes back to \cite{Vas1979,Gal1981}; we use the uniform bounds of \cite{BFK1998}. We also use the regularity and local ergodicity theory of \cite{SCh1987,BChSzT2002}, the expansion of flow-invariant hypersurfaces in \cite{ChSim2006}, and the passage to the Bernoulli property in \cite{CH1996,OW1998,Orn1970}.
+The unfolding of the walls, and the strategy for excluding balls that avoid each other, come from the two-ball paper \cite{Sim1999}. The theorem there is for balls of unit mass and radius $r<1/4$, with walls at $-r$ and $1+r$ and periodic axes of length one. In our notation this means sides of length $1+2r$ and $1$. A remark after the theorem says that the proof carries over to unequal side lengths, masses and radii. We adopt these two ideas and carry out the reduction for general side lengths and arbitrary masses. The theorem of \cite{Sim2013} is stated for the torus $\R^\nu/\Z^\nu$ and for radii that leave the interior of the configuration space connected, and its proof is written for equal masses, with a remark that it extends to arbitrary masses. For special containers with strictly convex scatterers, in which not every pair of balls can collide, ergodicity of arbitrarily many balls was proved in \cite{BLPS1992}.
 
-New are the following parts. Theorem~\ref{thm:onsp} decides by a signed graph which sets of collisions couple all degrees of freedom. Section~\ref{sec:induction} treats clusters with drifting centers of mass, for arbitrary masses, by reversing the internal velocities at fixed drift and testing finitely many Fourier modes. Section~\ref{sec:coercivity} gives a positive lower bound on the largest collision relative speed in any segment whose collision graph is connected and unbalanced on every wall axis. In Section~\ref{sec:ansatz}, Proposition~\ref{prop:multi-bounce} shows that a singular flow-out does not coincide with a set of exceptional neutral rank; the proof varies the impact times at fixed endpoint velocities. It applies to collision words that start in the first free flight after the singularity, and we claim nothing for other words. Lemmas~\ref{lem:stable-div} and~\ref{lem:cut-flux} control the visits of trajectories that start on a singular section. In Section~\ref{sec:mainlemma}, returns sampled at a fixed time step exclude a hypersurface that separates two ergodic components. The global transverseness assumed in part of \cite{Sim2002} fails in the presence of walls (Remark~\ref{rem:no-transverseness}), and we do not use it.
+The plan of the induction, the treatment of singular orbits and the thin layer beside a separating hypersurface follow \cite{Sim2009} and the papers on periodic containers. Cylindric billiards go back to \cite{KSSz1989,Sz1994}. The comparison between the velocities that physical trajectories reach and those reached by a free choice of the reflections, which we use in Section~\ref{sec:ansatz}, has a predecessor in \cite[Lemma~3.16 and Key Lemma~3.17]{Sim2002}. Part of \cite{Sim2002} assumes a global transverseness that fails in the presence of walls (Remark~\ref{rem:no-transverseness}), and we do not use it. That only finitely many collisions occur in bounded time goes back to \cite{Gal1981,Vas1979}, and we use the uniform bounds of \cite{BFK1998}. We also use the regularity and local ergodicity theory of \cite{BChSzT2002,SCh1987}, the expansion of flow-invariant hypersurfaces in \cite{ChSim2006}, and the passage to the Bernoulli property in \cite{CH1996,Orn1970,OW1998}.
 
-We make no statement about unequal radii, about containers that violate Hypothesis~(H), or about rates of mixing.
+We make no statement about unequal radii, about containers that violate Hypothesis~(H), or about rates of mixing. Section~\ref{sec:discussion} discusses these questions.
 
-\subsection{Model definition, standing hypothesis~(H), and main theorem}
+\subsection{The model and the main theorem}
 Fix integers $\nu \ge 2$, $N \ge 2$, and $0 \le k \le \nu$, arbitrary positive masses $m_1, \dots, m_N > 0$, a common ball radius $r > 0$, and side lengths $L_1, \dots, L_\nu > 0$ with $L_s > 2r$ for $1 \le s \le k$. Consider the mixed container
 \begin{equation}\label{eq:container}
   C = C(L_1, \dots, L_\nu; k) := [0, L_1] \times \dots \times [0, L_k] \times \prod_{s=k+1}^{\nu} (\R / L_s \Z).
 \end{equation}
-For each box axis $s \in \{1, \dots, k\}$, the ball centers lie in $[r, L_s - r]$; translating by $-r$, we set
+The axes $1,\dots,k$ are the wall axes, also called box axes. For each box axis $s \in \{1, \dots, k\}$, the ball centers lie in $[r, L_s - r]$; translating by $-r$, we set
 \[
   a_s := L_s - 2r > 0 \qquad (s = 1, \dots, k),
 \]
@@ -161,17 +179,12 @@ with common tangent space
 \[
   \cZ := \Bigl\{ w = (w_1, \dots, w_N) \in (\R^\nu)^N : \sum_{i=1}^N m_i w_i^{(s)} = 0 \ \forall\, s \in \bar{A} \Bigr\} \cong \R^d,
 \]
-equipped with the mass inner product $\langle u, v \rangle := \sum_{i=1}^N m_i \langle u_i, v_i \rangle_{\R^\nu}$. The model uses pairwise center-distance exclusion only, including
-for short periods, without imposing a separate self-image constraint.
-Whenever we use normalized volume, the interior is nonempty. At regular
-collisions identify the incoming and outgoing representatives by the
-reflection law, using one-sided charts for differentials. The flow is
-defined modulo null sets. At singularities we discuss specified
-branches separately. With this convention the fixed-speed phase space $M = Q \times S^{d-1}$ ($\dim M = 2d-1$) carries the elastic billiard flow $\{S^t\}_{t \in \R}$ and normalized Liouville measure $\mu$.
+equipped with the mass inner product $\langle u, v \rangle := \sum_{i=1}^N m_i \langle u_i, v_i \rangle_{\R^\nu}$. The model asks only that the centers of two different balls stay at distance at least $2r$. On a short periodic axis we impose no condition between a ball and its own image.
+Whenever we use normalized volume, we assume that the interior of $Q$ is nonempty. At a regular collision we identify the incoming and the outgoing velocity by the reflection law, and we use one-sided charts for differentials. The flow is then defined up to null sets, and at a singularity we always say which branch we follow. With these conventions the fixed-speed phase space $M = Q \times S^{d-1}$ ($\dim M = 2d-1$) carries the elastic billiard flow $\{S^t\}_{t \in \R}$ and normalized Liouville measure $\mu$.
 
 In our double induction on $(N, k)$, restricting to a proper ball cluster $V \subsetneq \{1,\dots,N\}$ ($|V| \ge 2$) reduces $N$, while unfolding a box axis $s \in \{1,\dots,k\}$ replaces $[0, L_s]$ by a periodic circle of circumference $L'_s := 2a_s = 2(L_s - 2r)$ and reduces $k$. We therefore define the finite \emph{inductive family} $\cF(N, k; L, m, r)$ to consist of all reduced hard-ball systems $(V, S)$ indexed by $V \subseteq \{1,\dots,N\}$ ($|V| \ge 2$) and $S \subseteq \{1,\dots,k\}$, with masses $\{m_i\}_{i \in V}$, radius $r$, box axes $\{1,\dots,k\} \setminus S$ of widths $L_s$, and periodic axes $S \cup \bar{A}$ of circumferences $2(L_s - 2r)$ ($s \in S$) and $L_s$ ($s \in \bar{A}$).
 
-\begin{definition}[Standing Geometric Hypothesis (H)]
+\begin{definition}[Hypothesis (H)]
 A configuration space $Q'$ is \emph{non-degenerate (cusp-free)} in the sense of Burago--Ferleger--Kononenko~\cite{BFK1998} and B\'alint--Chernov--Sz\'asz--T\'oth~\cite{BChSzT2002} if at every boundary point $q \in \partial Q'$, the inward unit normals of all active local smooth constraints at $q$ (including walls and
 counting distinct minimizing lattice lifts of the same pair separately) are positively independent (no nontrivial nonnegative linear combination vanishes). We say the parameters $(N, k; L, m, r)$ satisfy \emph{Hypothesis~(H)} if every model in the finite inductive family $\cF(N, k; L, m, r)$ has a non-degenerate (cusp-free) configuration space $Q'$ and a nonempty connected interior $\intr(Q')$.
 \end{definition}
@@ -183,38 +196,33 @@ Lyapunov exponents except the one in the flow direction are nonzero.
 Let $\nu \ge 2$, $N \ge 2$, and $0 \le k \le \nu$. Let $m_1, \dots, m_N > 0$ be arbitrary positive masses, $r > 0$ a common ball radius, and $L_1, \dots, L_\nu > 0$ side lengths (with $L_s > 2r$ for $1 \le s \le k$) satisfying Hypothesis~(H). Then the reduced hard-ball billiard flow $(M, \{S^t\}_{t \in \R}, \mu)$ in the container $C = [0, L_1] \times \dots \times [0, L_k] \times \prod_{s=k+1}^\nu (\R/L_s\Z)$ is completely hyperbolic, ergodic, $K$-mixing, and Bernoulli.
 \end{theorem}
 
-\begin{proposition}[Explicit Unconditional Criterion for Hypothesis~(H)]
+\begin{proposition}[Roomy containers satisfy (H)]
 \label{prop:H-criterion}
-If $L_s > 2Nr$ for every $s \in \{1, \dots, \nu\}$, then Hypothesis~(H) holds unconditionally for the entire inductive family $\cF(N, k; L, m, r)$.
+If $L_s > 2Nr$ for every $s \in \{1, \dots, \nu\}$, then Hypothesis~(H) holds for the entire inductive family $\cF(N, k; L, m, r)$.
 \end{proposition}
 
 \begin{remark}[Scope of the geometry]\label{rem:cusps}
-At width $2mr$ a row of $m$ balls between the opposite walls can
-carry a nonzero nonnegative stress if the remaining balls fit.
-Even a width of $5r$ leads after unfolding to a circle of length
-$6r$, on which three balls can form a closed contact chain.
-The family condition tests these periodic reductions as well.
-Unequal radii would give distinct reflection periods on the same
-axis, which need not be commensurable. The common folding
-argument below uses equal radii.
+Hypothesis~(H) can fail in narrow containers. If a wall axis has length exactly $2nr$, then $n\le N$ balls in a row can touch each other and both walls, and the inward normals of these contacts are positively dependent. This happens whenever the remaining balls fit into the container.
+A wall axis of length $5r$ unfolds to a circle of length $6r$, on which three balls can form a closed chain of contacts, and Hypothesis~(H) tests the unfolded systems as well.
+Unequal radii would give different reflection periods on the same axis, and these need not be commensurable. The folding argument below relies on the radii being equal.
 \end{remark}
 
-The signed graph and the induction appear in
-Sections~\ref{sec:onsp} and~\ref{sec:induction}. Section~\ref{sec:coercivity}
-gives independent velocity and curvature estimates.
-Section~\ref{sec:ansatz} treats the Chernov--Sinai Ansatz.
-Section~\ref{sec:mainlemma} excludes a wall between components
-and completes the induction.
+\section{Unfolding the walls}\label{sec:unfolding}
+We reflect the container across its walls until every axis is periodic. All balls have the same radius, so on each wall axis all centers move in the same interval $[0,a_s]$. The distance between two balls in the box is then the smallest of finitely many distances on a torus, one for each choice of signs, and a collision in the box becomes a collision with one of finitely many cylinders there (Figure~\ref{fig:unfolding}).
 
-\section{Exact Multi-Sheet Unfolding, Connectedness, and Non-Degeneracy}
-\label{sec:unfolding}
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig3_unfolding.pdf}
+\caption{Unfolding one wall axis. (a)~The centers of all balls move in an interval of the same length $a=L-2r$, because the radii are equal. (b)~We reflect the interval at its endpoint, where the center turns back, and obtain a circle of length $2a$. The bounce disappears, and the collision with ball~$j$ becomes a collision with its mirror image. In the notation below this is a collision with sign $\eps_s=-1$.}
+\label{fig:unfolding}
+\end{figure}
 
 For each box axis $s \in \{1, \dots, k\}$, define the $2a_s$-periodic rooftop folding map $\varphi_s : \R/(2a_s\Z) \to [0, a_s]$ and flat circle distance $d_s$ by
 \[
   \varphi_s(x) := \dist(x, 2a_s\Z) = \min_{n \in \Z} |x - 2n a_s|, \qquad d_s(x, y) := \min_{n \in \Z} |x - y - 2n a_s|.
 \]
 
-\begin{lemma}[Exact Multi-Sheet Non-Intrusion Identity]
+\begin{lemma}[Folding identity]
 \label{lem:non-intrusion}
 For every $a_s > 0$ and all $x, y \in \R$,
 \begin{equation}\label{eq:non-intrusion}
@@ -227,7 +235,7 @@ In particular, for all $x, y \in [0, a_s]$ and all $n \in \Z$, $|x - y + 2na_s| 
 Write $x = 2n_1 a_s + \sigma_1 u$ and $y = 2n_2 a_s + \sigma_2 v$ with $n_1, n_2 \in \Z$, $\sigma_1, \sigma_2 \in \{\pm 1\}$, and $u = \varphi_s(x), v = \varphi_s(y) \in [0, a_s]$. Setting $\eps := \sigma_1 \sigma_2$ and $n := n_1 - \eps n_2$ gives $|x - \eps y - 2n a_s| = |\sigma_1 u - \sigma_1 v| = |u - v| = |\varphi_s(x) - \varphi_s(y)|$, proving~$\ge$. Conversely, since $\varphi_s$ is $2a_s$-periodic, even, and $1$-Lipschitz on $\R$, $|\varphi_s(x) - \varphi_s(y)| = |\varphi_s(x) - \varphi_s(\eps y + 2na_s)| \le |x - \eps y - 2n a_s|$ for every $\eps \in \{\pm 1\}$ and $n \in \Z$, proving~$\le$. The specialization to $x, y \in [0, a_s]$ follows immediately from $\varphi_s|_{[0,a_s]} = \id$.
 \end{proof}
 
-\begin{corollary}[Unfolded Configuration Space as an Exact Cylindric Billiard]
+\begin{corollary}[The unfolded configuration space]
 \label{cor:unfolded-Q}
 Define the $d$-dimensional flat torus
 \[
@@ -237,7 +245,7 @@ with canonical generically $2^{Nk}$-to-$1$ folding map $\Phi : \widetilde{\T} \t
 \[
   C_{i,j,\eps} := \biggl\{ q \in \widetilde{\T} : \sum_{s=1}^k d_s(q_i^{(s)}, \eps_s q_j^{(s)})^2 + \sum_{s=k+1}^\nu \dist_{\R/L_s\Z}(q_i^{(s)}, q_j^{(s)})^2 < (2r)^2 \biggr\}.
 \]
-Then the preimage $\widetilde{Q} := \Phi^{-1}(Q) \subset \widetilde{\T}$ satisfies the exact equality
+Then the preimage $\widetilde{Q} := \Phi^{-1}(Q) \subset \widetilde{\T}$ satisfies the equality
 \[
   \widetilde{Q} = \widetilde{\T} \setminus \bigcup_{1 \le i < j \le N} \bigcup_{\eps \in \{\pm 1\}^k} C_{i,j,\eps}
 \]
@@ -259,24 +267,15 @@ periodic coordinates take representatives in $[0,L_s)$ before
 the diagonal quotient, giving $|n_s|\le1+\lceil2r/L_s\rceil$.
 \end{proof}
 
-\begin{lemma}[Connectedness of $\intr(\widetilde{Q})$ Without Small-Radius Restriction]
+\begin{lemma}[Connectedness]
 \label{lem:connectedness}
 For the parameters above with $\intr(Q)\ne\emptyset$,
 $\intr(\widetilde Q)$ is connected if and only if $\intr(Q)$ is.
 \end{lemma}
 
-\begin{proof}
-($\Rightarrow$) Lift two interior points to the unfolded interior,
-join them by a path there and fold the path back. There is uniform
-positive pair clearance along this compact path. Push each folded
-box coordinate slightly inward by a common affine contraction toward
-its midpoint. The clearance persists and the short endpoint motions
-stay in the physical interior.
+The proof is in Appendix~\ref{app:geometry}. A path on the torus folds to a path in the box. In the other direction one has to pass from one reflected copy of $\intr(Q)$ to the next, for each ball and each wall. We move all the balls together until one of them touches the wall. Since the radii are equal we may exchange the labels, and so any ball can be the one at the wall.
 
-($\Leftarrow$) Assume $\intr(Q)$ is nonempty and connected. The folding map $\Phi$ is the quotient by the finite reflection group $G_{\mathrm{deck}} = (\Z/2\Z)^{Nk}$ generated by the single-ball single-wall reflections $\tau_{i,s} : q_i^{(s)} \mapsto -q_i^{(s)} \pmod{2a_s}$ ($1 \le i \le N$, $1 \le s \le k$), fixing the wall hyperplanes $W_{i,s}^{(0)} := \{q_i^{(s)} \equiv 0 \pmod{2a_s}\}$. Fix any $q \in \intr(Q)$ and any box axis $s \in \{1, \dots, k\}$. After an arbitrarily small perturbation in $\intr(Q)$, $u := \min_{1 \le j \le N} q_j^{(s)}$ is attained at a unique index $i_0$. Rigidly translating all $N$ balls by $-u e_s$ yields $q' \in \overline{\intr(Q)}$ with $(q'_{i_0})^{(s)} = 0$, $(q'_j)^{(s)} \in (0, a_s)$ for $j \neq i_0$, and all pairwise distances $> 2r$. Since all balls have the same radius $r$ and diagonal translations commute with $S_N$ (so $(\T^{\nu-k})^N/\T^{\nu-k}_{\mathrm{diag}}$ is $S_N$-invariant for arbitrary masses), swapping labels $i \leftrightarrow i_0$ on $q'$ gives $q'' \in \overline{\intr(Q)}$ with a lift $\tilde{q}'' \in \intr(\widetilde{Q}) \cap W_{i,s}^{(0)}$ avoiding all other wall hyperplanes and all closed cylinders $\overline{C_{a,b,\eps}}$. For every $\gamma \in G_{\mathrm{deck}}$, a small ball $B_\rho(\gamma(\tilde{q}'')) \subset \intr(\widetilde{Q})$ bridges the open chambers $\gamma(\intr(Q))$ and $(\gamma\tau_{i,s})(\intr(Q))$. Since $\{\tau_{i,s}\}$ generates $G_{\mathrm{deck}}$ and $\bigsqcup_{\gamma \in G_{\mathrm{deck}}} \gamma(\intr(Q))$ is dense in $\intr(\widetilde{Q})$, $\intr(\widetilde{Q})$ is connected.
-\end{proof}
-
-\begin{proposition}[Isometric Factor, Singularity Classification, and BFK Finiteness]
+\begin{proposition}[Folding as a factor map, and the collision bound]
 \label{prop:isometry-bfk}
 Let $\widetilde{M} := \widetilde{Q} \times S^{d-1}$ with billiard flow $\{\widetilde{S}^t\}_{t \in \R}$ and normalized Liouville measure $\tilde{\mu}$.
 \begin{enumerate}[label=(\arabic*)]
@@ -293,7 +292,456 @@ Let $\widetilde{M} := \widetilde{Q} \times S^{d-1}$ with billiard flow $\{\widet
 \end{enumerate}
 \end{proposition}
 
+Part~(1) follows from the reflection law. For part~(2) we show in Appendix~\ref{app:geometry} that positive independence of the inward normals passes from the box to the torus, and we apply the uniform bound of \cite{BFK1998} in the box. The appendix also proves Proposition~\ref{prop:H-criterion}, and it contains a dimension count: apart from tangencies and double contacts, all singular incidences have codimension at least three in phase space, before they are flowed out in time.
+
+\begin{lemma}[Exposed cylinders]\label{lem:forbidden-open}
+Under (H), each label $e=(i,j,\eps)$ has a regular relatively open contact
+patch in $\partial\widetilde Q$ away from all folds and all other lifted
+contacts. Its unit normals range over an open part of the unit sphere of
+$L_e$ defined below. Deleting that label therefore admits an open ball of
+positions strictly inside the deleted scatterer and outside the closures
+of all retained scatterers.
+\end{lemma}
+
+For the proof, also in Appendix~\ref{app:geometry}, we push one ball along a straight line towards another one until they touch.
+
+\section{Signed graphs and sufficiency}\label{sec:onsp}
+Which sets of collisions couple all degrees of freedom of the gas? A collision changes the velocity only inside a subspace $L_e$ of dimension $\nu$. Suppose that $\cZ$ is the orthogonal sum of two nonzero subspaces, and that each $L_e$ lies in one of them. Then the collisions preserve the length of the velocity component in each of the two subspaces, and a gas with only these collisions is neither ergodic nor completely hyperbolic. So we have to know when there is no such splitting. We draw an edge between two balls for each collision and give it one sign for each wall axis. The answer can then be read off from the graph (Figure~\ref{fig:signed}).
+
+For each unfolded cylinder $C_{i,j,\eps}$ ($1 \le i < j \le N$, $\eps \in \{\pm 1\}^k$, $\eps_s = +1$ for $s > k$), the normal subspace $L_{i,j,\eps} \subset \cZ$ with respect to the mass inner product $\langle u, v \rangle = \sum_{a=1}^N m_a \langle u_a, v_a \rangle_{\R^\nu}$ is
+\[
+  L_{i,j,\eps} = \spn\bigl\{ u_{i,j,\eps}^{(1)}, \dots, u_{i,j,\eps}^{(\nu)} \bigr\}, \qquad u_{i,j,\eps}^{(s)} := \frac{1}{m_i} e_{i,s} - \frac{\eps_s}{m_j} e_{j,s} \in \cZ,
+\]
+with orthogonal complement (cylinder generator) $A_{i,j,\eps} = L_{i,j,\eps}^\perp = \{ w \in \cZ : w_i^{(s)} = \eps_s w_j^{(s)}\ \forall\, s \}$. Note $\dim L_{i,j,\eps} = \nu \ge 2$.
+
+Given a finite set $T$ of unfolded collision symbols $e = (i, j, \eps)$, let $G(T)$ be the underlying undirected multigraph on $V = \{1,\dots,N\}$. For each box axis $s \in \{1,\dots,k\}$, the signed multigraph $(G(T), \eps_s)$ is \emph{parity-balanced} if there exist vertex signs $\sigma_1, \dots, \sigma_N \in \{\pm 1\}$ with $\eps_s(e) = \sigma_i \sigma_j$ for all $e = (i,j,\eps) \in T$ (equivalently, every closed cycle has product of $\eps_s$-signs $+1$), and \emph{parity-unbalanced} otherwise (contains an odd-parity cycle, possibly a $2$-cycle of parallel edges with opposite signs).
+
+\begin{theorem}[Signed graphs and orthogonal splittings]
+\label{thm:onsp}
+Let $\nu \ge 2$, $0 \le k \le \nu$, and $m_1, \dots, m_N > 0$ be arbitrary positive masses. Let $T$ be a finite set of unfolded collision symbols.
+\begin{enumerate}[label=(\arabic*)]
+  \item \emph{(Three or more balls):} For $N \ge 3$, $\{L_e : e \in T\}$ satisfies the Orthogonal Non-Splitting Property (ONSP) of \cite[Section~3]{SSz2000} in $\cZ$---that is, there is no nontrivial orthogonal splitting $\cZ = B_1 \oplus B_2$ with every $L_e \subset B_1$ or $L_e \subset B_2$---if and only if $G(T)$ is connected and $(G(T), \eps_s)$ is parity-unbalanced for every box axis $s \in \{1,\dots,k\}$.
+  \item \emph{(Two balls):} For $N = 2$, $\spn_{e \in T} L_e = \cZ$ iff $(G(T), \eps_s)$ is parity-unbalanced in every box axis $s \in \{1,\dots,k\}$ (and $T \neq \emptyset$ if $k < \nu$). When $\spn_{e \in T} L_e = \cZ$, $\{L_e : e \in T\}$ fails ONSP if and only if simultaneously $k = \nu$, $m_1 = m_2$, and all parities in $T$ lie in a single antipodal pair $\{\eps_0, -\eps_0\} \subset \{\pm 1\}^\nu$ (the phenomenon of \cite[Lemma~4.21]{Sim1999}).
+\end{enumerate}
+\end{theorem}
+
 \begin{proof}
+First observe that if $e = (i, j, \eps)$ and $e' = (i', j', \eps')$ share a unique vertex $\{i,j\} \cap \{i',j'\} = \{a\}$, then for every $s \in \{1,\dots,\nu\}$,
+\[
+  \langle u_e^{(s)}, u_{e'}^{(s)} \rangle = \pm \frac{1}{m_a} \neq 0,
+\]
+so $L_e \not\perp L_{e'}$.
+
+\smallskip
+\noindent\emph{Proof of (1) ($\Rightarrow$):} If $G(T)$ disconnects as $V = V_1 \sqcup V_2$ ($V_1, V_2 \neq \emptyset$): when $k < \nu$, the nonzero vector $w^* \in \cZ$ supported on coordinate $\nu > k$ with $(w_i^*)^{(\nu)} = M_{V_1}^{-1}\mathbf{1}_{i \in V_1} - M_{V_2}^{-1}\mathbf{1}_{i \in V_2}$ is orthogonal to every $L_e$, giving $\cZ = (w^*)^\perp \oplus \R w^*$; when $k = \nu$, $\cZ = (\R^\nu)^{V_1} \oplus (\R^\nu)^{V_2}$ splits every $L_e$. If $(G(T), \eps_s)$ is balanced for some $s \le k$ with vertex signs $\sigma_1, \dots, \sigma_N \in \{\pm 1\}$, then $w^* \in \cZ \setminus \{0\}$ with $(w_i^*)^{(s)} = \sigma_i$ and $(w_i^*)^{(p)} = 0$ ($p \neq s$) satisfies $\langle w^*, u_e^{(s)} \rangle = \sigma_i - \eps_s \sigma_j = 0$ for all $e \in T$, so $\cZ = (w^*)^\perp \oplus \R w^*$ violates ONSP.
+
+\smallskip
+\noindent\emph{Proof of (1) ($\Leftarrow$):} Suppose $G(T)$ is connected and $(G(T), \eps_s)$ is unbalanced for every $s \le k$, and let $\cZ = B_1 \oplus B_2$ be an orthogonal splitting with each $L_e \subset B_1$ or $L_e \subset B_2$. Given any $e_1 = (i,j,\eps)$ and $e_2 = (i',j',\eps')$ in $T$: if $\{i,j\} = \{i',j'\}$, then since $N \ge 3$ and $G(T)$ is connected, some edge $e_3 \in T$ joins a third vertex $l \notin \{i,j\}$ to one of $\{i,j\}$, giving $L_{e_1} \not\perp L_{e_3} \not\perp L_{e_2}$; if $\{i,j\} \neq \{i',j'\}$, a shortest path in $G(T)$ between $\{i,j\}$ and $\{i',j'\}$ gives a chain of consecutive edges each sharing an exact singleton vertex. Thus all $L_e$ ($e \in T$) lie in one summand, say $B_1$. Now let $w \in B_2 \subset \bigcap_{e \in T} L_e^\perp$, so $w_i^{(s)} = \eps_s(e) w_j^{(s)}$ for all $e \in T$ and $s \in \{1,\dots,\nu\}$. For $s > k$ ($\eps_s \equiv +1$), connectedness gives $w_1^{(s)} = \dots = w_N^{(s)} = c^{(s)}$ and $\sum m_i w_i^{(s)} = 0 \implies c^{(s)} = 0$. For $s \le k$, traversing an odd-parity cycle in $(G(T), \eps_s)$ forces $w_{i_0}^{(s)} = -w_{i_0}^{(s)} = 0$, and connectedness propagates $w_i^{(s)} = 0$ to all $i$. Hence $B_2 = \{0\}$, proving ONSP.
+
+\smallskip
+\noindent\emph{Proof of (2):} The spanning criterion follows by the same coordinate-wise check. For $N=2$, every edge lies on $\{1,2\}$; for two parities $\eps, \eps'$, $\langle u_{1,2,\eps}^{(s)}, u_{1,2,\eps'}^{(s)} \rangle = \frac{1}{m_1} + \frac{\eps_s \eps'_s}{m_2}$. This vanishes for all $s \in \{1,\dots,\nu\}$ iff $k = \nu$, $m_1 = m_2$, and $\eps' = -\eps$, giving the exact antipodal characterization.
+\end{proof}
+
+
+The exceptional case in part~(2) is easy to see. Let the masses be equal. A collision with the sign vector $\eps_0$ then changes only $v_1-\eps_0v_2$, and a collision with $-\eps_0$ changes only $v_1+\eps_0v_2$. Each collision preserves the lengths of both combinations, so these are conserved separately.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig4_signed_graph.pdf}
+\caption{Signed graphs of three balls for one wall axis. A solid edge has sign $+$. A dashed edge has sign $-$ and stands for a collision with a mirror image, as in Figure~\ref{fig:unfolding}. (a)~In a balanced graph a signed momentum along this axis is conserved, and the collisions do not couple all degrees of freedom. (b)~A cycle whose signs have product $-$ destroys this conservation law.}
+\label{fig:signed}
+\end{figure}
+
+\begin{definition}[Rich collision sequences]
+\label{def:box-rich}
+A finite collision block $\Sigma_0$ is called \emph{box-rich} if its signed multigraph $G(\Sigma_0)$ satisfies the ONSP conditions of Theorem~\ref{thm:onsp} (connected and parity-unbalanced in every box axis $s \in \{1,\dots,k\}$, and not restricted to a single antipodal pair $\{\eps_0, -\eps_0\}$ when $N=2, k=\nu, m_1=m_2$). A symbolic sequence $\Sigma$ is \emph{$M_0$-rich} if it contains at least $M_0$ consecutive disjoint box-rich blocks; an infinite one-sided orbit is \emph{combinatorially rich} if it contains infinitely many disjoint box-rich blocks.
+\end{definition}
+
+\begin{remark}[Failure of global transverseness and applicability of \cite{Sim2002}]
+\label{rem:no-transverseness}
+For $k\ge1$ fix one box coordinate and take all labels positive
+there, with all other signs unrestricted. Their span $E^+$ has
+codimension one by the coordinate calculation above, so the subsystem
+is non-transitive. Every $L_e$ has dimension at least two, and thus
+meets $E^+$ nontrivially. In particular $P_{E^+}(A_e)\ne E^+$
+for every $e$, violating \cite[Definition~2.3.1]{Sim2002}. We use
+the algebraic and combinatorial results
+\cite[Corollary~3.24 and Lemma~4.2]{Sim2002}, whose hypotheses
+concern the rich word and the transitive family. We do not use
+the transverse-system Main Lemma~4.4 of that paper.
+\end{remark}
+
+
+We recall two notions from \cite[Definitions~2.5--2.8]{Sim2009}. Consider a non-singular orbit segment that starts at $(q,v)$ and whose endpoints are not collision times. A vector $w\in\cZ$ is \emph{neutral} for the segment if, for all sufficiently small $|\alpha|$, the segment that starts at $(q+\alpha w,v)$ and has the same length ends with the same velocity. The neutral vectors form a linear space, which always contains $v$. The segment is called \emph{sufficient}, or geometrically hyperbolic, if this space has dimension one. A longer orbit is sufficient if one of its finite segments is, and an orbit with one simple singularity is sufficient if both of its branches are. Sufficient orbits matter because of the local ergodic theorem \cite{BChSzT2002,SCh1987}: if the Chernov--Sinai Ansatz of Section~\ref{sec:ansatz} holds, then a neighborhood of a sufficient point belongs, up to a null set, to one ergodic component.
+
+\begin{corollary}[Rich sequences are generically sufficient]
+\label{cor:rich-suff}
+There exists $C = C(N, \nu, k, m_1, \dots, m_N) \in \N$ such that if a finite non-singular unfolded trajectory segment $\widetilde{S}^{[a,b]} x_0$ with endpoints in free flight has a $C$-rich symbolic sequence $\Sigma$, then $\Sigma$ is combinatorially rich for codimension one (\cite[Def.~3.26]{Sim2002}). Consequently, there exist an open neighborhood $U \ni x_0$ and a closed proper algebraic subset $F \subset U$ (a finite union of smooth submanifolds of codimension $\ge 1$) such that $\widetilde{S}^{[a,b]} y$ is sufficient (geometrically hyperbolic) for every $y \in U \setminus F$.
+\end{corollary}
+
+\begin{proof}
+By \cite[Proposition~2.2.3]{Sim2002} (see also \cite[3.1--3.6]{SSz2000}) a family of subspaces has the ONSP if and only if it is transitive. Combine Theorem~\ref{thm:onsp} with~\cite[Lemma~4.2 and Corollary~3.24]{Sim2002} (noting Remark~\ref{rem:no-transverseness}).
+\end{proof}
+
+\section{The induction and orbits with few kinds of collisions}\label{sec:induction}
+We prove Theorem~\ref{thm:main} by induction. A cluster of fewer balls has a smaller $N$, and unfolding a wall axis lowers $k$. The goal of this section is Theorem~\ref{thm:master-slim}. We remove finitely many hyperplanes of velocities, at which the drift of a group of balls can be resonant, and in addition a set that is too small to separate anything. Every remaining orbit has a rich collision sequence in at least one direction of time. For example, two groups of balls may move through the box and never meet again. Such an orbit has no rich collision sequence. The hyperplanes do separate the phase space, and we return to them at the end of Section~\ref{sec:mainlemma}.
+
+We order $(N,k)$ lexicographically, first by $N$, then by $k$. We work in the interior of the unfolded phase space, using free-flight charts on either side of a regular collision. Write $\SRt_0^\pm$ for the simple outgoing and incoming singular strata (tangencies and double contacts), $\nu_1$ for their smooth surface measure, and $\mu_1$ for induced hypersurface measure in phase space. A set is \emph{slim} if it is covered by countably many closed sets of topological codimension at least two and zero smooth ambient measure \cite[Definition~2.9]{Sim2009}. This definition alone implies neither $\mu_1$- nor $\nu_1$-nullity. We use locality and the $\sigma$-ideal property \cite[2.10--2.11]{Sim2009}, always taking compact exhaustions in smaller charts when passing from relative to ambient closed sets. The set $\cD_2$ of orbits with more than one singularity or a non-simple singularity is covered by countably many smooth submanifolds of codimension at least two \cite[Proposition~2.16]{Sim2009}.
+
+Three measures appear below: the Liouville measure $\tilde\mu$ on the phase space, the measure $\mu_1$ on hypersurfaces, and the measure $\nu_1$ on the singular strata, which have codimension two. A null set of the phase space can have full measure on a hypersurface, and a statement about $\tilde\mu$ alone says nothing about $\nu_1$. We therefore always say which measure is meant.
+
+Our induction hypothesis $\mathrm{IH}(N,k)$ is that the \emph{unfolded reduced flows} of all strictly smaller systems in the family of hypothesis~(H) have the following properties:
+\begin{enumerate}[label=(\roman*)]
+\item they are completely hyperbolic, ergodic, $K$-mixing and Bernoulli;
+\item they satisfy the Chernov--Sinai Ansatz in both directions of time, that is, almost every orbit that starts at a simple singularity is sufficient (Section~\ref{sec:ansatz});
+\item they satisfy the one-sided exclusion in Lemma~\ref{lem:Q-mono}(3)(a).
+\end{enumerate}
+Singular sections and one-sided exclusions here always refer to these unfolded systems. The physical dynamical conclusions follow by folding. When applying a result below to a strictly smaller system we use its already completed proof, including its own version of Remark~\ref{rem:closed-wall-general}.
+
+One step of the induction runs in this order: first the slimness theorem of this section for $(N,k)$, then the Ansatz for $(N,k)$ in Section~\ref{sec:ansatz}, then the exclusion of separating hypersurfaces and the ergodicity in Section~\ref{sec:mainlemma}. Each of them uses only earlier steps and results for strictly smaller systems.
+
+\subsection{The base case}
+For $(N,k)=(2,0)$ the difference of the two centers moves outside a ball of radius $2r$ on a torus. This is a strictly dispersing billiard, in which every regular collision is by itself sufficient. Property~(i) is classical in this case \cite{BChSzT2002,CH1996,OW1998,Sin1970,SCh1987}. We check~(ii) in Appendix~\ref{app:slim}. Property~(iii) concerns only free rays here, whose velocities lie in finitely many resonance hyperplanes.
+
+\subsection{How an orbit fails to be rich}\label{subsec:modes}
+Suppose that a regular forward orbit is not rich. After some time only those symbols remain that occur infinitely often, and they do not couple all degrees of freedom. By Theorem~\ref{thm:onsp} their graph is not connected, or it is balanced along some wall axis, apart from the exceptional case for two balls. For example, let $N=4$, and suppose that from some time on balls 1 and 2 collide only with each other, and balls 3 and 4 as well, and that both pairs do so again and again. Then the balls form the two clusters $\{1,2\}$ and $\{3,4\}$.
+
+We record such a failure by the \emph{mode} $\cM$ of the orbit. It lists the clusters, that is, the connected components of the graph. For each cluster it also lists the balanced wall axes, with signs of the balls that fit all collisions of the cluster, as in Figure~\ref{fig:signed}(a). For two balls of equal mass it says in addition whether only two opposite sign vectors occur. There are finitely many modes. A mode allows a set $\mathcal A(\cM)$ of symbols, namely those inside a cluster that agree with its signs, and in the exceptional case with one of its two sign vectors. Each cluster of two or more balls is a strictly smaller system, since it has fewer balls or a balanced wall axis that can be treated as periodic. In the exceptional case for two balls we obtain two systems of two balls on tori instead. This is where the induction hypothesis enters.
+
+Slim sets are defined by closed sets, so we need a closed version of a mode. Let $\overline F_+(\cM,0)$ be the set of states which, on every finite interval $[0,j]$, are limits of states whose orbits are regular there and show only symbols from $\mathcal A(\cM)$. We write $\overline F_+(\cM,T)$ when the condition starts at time $T$, and call these sets closed forward modes. Closed backward modes are defined by reversing time. Appendix~\ref{app:slim} contains the formal definitions.
+
+We use a few words throughout. The \emph{word} of an orbit segment is the sequence of its collision symbols. A \emph{prefix} is the part of an orbit, or of its word, before a given time, and a \emph{tail} is the part after it. The tail begins at its \emph{onset}. A \emph{future cut} is a smooth piece of the hypersurface of states that run into a singularity within a given finite time. A \emph{past cut} is the same with time reversed.
+
+\begin{lemma}[Free rays for three or more balls]
+\label{lem:no-coll-slim}
+For $N\ge3$ the regular half-orbits with only finitely many ball collisions, in either direction, lie in a finite union of velocity subspaces of codimension at least two. This gives both ambient slimness and hypersurface nullity. The same free-tail exception is $\nu_1$-null on the outgoing singularity section in the forward direction.
+\end{lemma}
+
+The proof is in Appendix~\ref{app:slim}. A free trajectory on a torus that avoids a ball must have a resonant velocity, and finitely many resonances suffice. By changing the sign on one wall axis, or by using a second pair of balls, we obtain a second independent resonance.
+
+\subsection{Velocity leaves and avoided targets}\label{subsec:leaves}
+Fix a nonempty non-rich mode $\cM$. We compare an orbit that realizes $\cM$ with a simpler system, the \emph{reduced dynamics} of $\cM$, in which we keep only the scatterers with labels in $\mathcal A(\cM)$. In this system the clusters move independently of each other. For each cluster we fix the internal energy and the signed momenta along its balanced and periodic axes. This divides the phase space into smooth leaves, which we call \emph{velocity leaves} and denote by $M_{\rm vel}$. On such a leaf each cluster of two or more balls is a smaller hard-ball system, to which the induction hypothesis applies, and along the balanced and periodic axes its center of mass drifts at constant velocity. A single ball keeps its velocity, which is fixed as well. In the exceptional case for two balls, the two systems on tori take the place of the cluster.
+
+An orbit that realizes $\cM$ never enters a deleted scatterer. We choose a small open set $O$ of positions inside one of them. Appendix~\ref{app:slim} constructs a finite union $\cP_0$ of proper velocity hyperplanes, the same for all modes, and a closed set $F'_+(\cM,0)\supset\overline F_+(\cM,0)$ of initial states from which the reduced dynamics does not reach $O$ by a regular segment. The main point is that
+\begin{equation}\label{eq:avoid-null}
+ \text{the set } F'_+(\cM,0)\cap M_{\rm vel}\ \text{ is null in }M_{\rm vel}
+\end{equation}
+for every leaf $M_{\rm vel}$ that meets the complement of $\cP_0$. Weak mixing of the clusters alone would not give this, because the drift of the centers of mass can be resonant. We reverse the internal velocities while the drift stays fixed. Comparing the two motions shows that an invariant function on the leaf can depend on the translations of the clusters only through characters that are resonant with the drift. We test $O$ against a trigonometric polynomial, which has finitely many characters, and $\cP_0$ contains the resonance hyperplane of each nontrivial one.
+
+\subsection{Conormals and two-sided slimness}\label{subsec:conormals}
+
+Write $n=(z,w)$ for a conormal to a smooth locally flow-invariant hypersurface $K$, using the mass metric and $z,w\perp v$. Put $Q(n)=\langle z,w\rangle$. Normalize only at the initial point and thereafter use inverse-transpose transport.
+
+The sign of $Q$ tells how $K$ lies between diverging and converging fronts. A tangent vector $(\delta q,\delta v)$ of $K$ satisfies $\langle z,\delta q\rangle+\langle w,\delta v\rangle=0$. If $Q<0$, then $K$ contains a front whose rays diverge, but no front whose rays converge or stay parallel. So $K$ is crossed by at least one direction along which neighboring orbits never spread apart in the future (Figure~\ref{fig:flowout}). If the forward orbit is sufficient, this direction is contracted. If $Q>0$, the same holds with the direction of time reversed.
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig5_flowout.pdf}
+\caption{A singular flow-out $K$, drawn for a point particle and a disc in the plane. (a)~The particle has grazed the disc at slightly different points, and the trajectories spread apart. (b)~The states near one of these trajectories, at time~$s$ after its contact, seen across the beam. On $K$ the velocity increases with the position, so $Q<0$. Along a stable curve it does not increase, and the two curves cross. In higher dimension at least one direction along which neighbors do not spread apart crosses $K$ in this way (Lemma~\ref{lem:Q-mono}(2)).}
+\label{fig:flowout}
+\end{figure}
+
+\begin{lemma}[Conormal monotonicity and exclusion of hypersurface patches]
+\label{lem:Q-mono}
+\leavevmode
+\begin{enumerate}[label=(\arabic*)]
+\item On regular segments $Q$ is non-increasing. Free flight over $s$ sends $(z,w)$ to $(z,w-sz)$. At a regular reflection $R$ with nonnegative curvature kick $\Theta$,
+\[
+ w^+=Rw^-,\quad z^+=Rz^--\Theta w^+,\qquad
+ Q(n^+)=Q(n^-)-\langle\Theta w^+,w^+\rangle .
+\]
+\item If $Q<0$, $K$ is transverse to every concave position graph with symmetric slope $B_s\le0$. For $Q>0$ the analogous assertion holds for convex graphs.
+\item Under $\mathrm{IH}(N,k)$:
+\begin{enumerate}[label=(\alph*)]
+\item No open patch of $K$ outside $\cP_0$ with $Q\le0$ at the start of a regular prefix can be contained in a closed non-rich forward mode after that prefix. The same conclusion holds starting at the onset itself. Reverse time and sign for past modes.
+\item On a regular middle chart with the two onset images outside $\cP_0$, no open patch of $K$ is contained in the intersection of a closed forward and a closed backward non-rich mode.
+\end{enumerate}
+\end{enumerate}
+\end{lemma}
+
+The proof is in Appendix~\ref{app:slim}. Part~(1) is contained in \cite[Section~2]{ChSim2006}, see Proposition~2.1 there, and part~(2) for $Q<0$ is \cite[Lemma~3.3]{Sim2009}. We repeat the short computations in our notation. The middle chart in part~(3)(b) is a chart of states at a time between the onset of the past tail and the onset of the future tail. Between the two onsets their orbits are regular and have the same word.
+
+For part~(3)(a), suppose that an open patch of $K$ were contained in a closed non-rich forward mode. When $Q<0$, the local stable graphs of the reduced dynamics have nonpositive slope, so they cross $K$ by part~(2). A graph through a point outside $F'_+$ does not meet the mode, and by \eqref{eq:avoid-null} almost every point is outside $F'_+$. What remains is to find such a point whose graph is long enough to reach $K$. We do this by estimating the volume of the points close to $K$ whose graphs are short. We never restrict a null set of the phase space to the hypersurface $K$, which would not be allowed. If $Q$ vanishes identically, then all positions are free on $K$, and the patch contains an open piece of a velocity leaf. This contradicts \eqref{eq:avoid-null}.
+
+\begin{proposition}[Signs of singular flow-outs]
+\label{prop:sing-normal}
+At positive free time $s$ on a regular outgoing flow-out of a simple singularity, a unit conormal is $(a,-sa)/\sqrt{1+s^2}$ with $a$ a unit radius normal at tangency or a unit combination of the two contact normals perpendicular to the outgoing velocity at a double collision. Thus $Q=-s/(1+s^2)<0$. On an incoming flow-out at time $-s$ the sign is positive.
+\end{proposition}
+\begin{proof}
+Differentiate $q_s=q_0+sv$ allowing $s$ to vary. Pairing $\delta q_s-s\delta v$ with $a$ kills both the contact displacement and the change of time. The regular parameterizations have full hypersurface rank on the simple strata, and the incoming formula follows by reversal.
+\end{proof}
+
+In the same way, a state at time $s>0$ before a future simple singularity has the conormal $(a,sa)$. Here $Q>0$, and regular transport backwards in time only increases $Q$. The conormals of past and of future singularities therefore have opposite signs.
+
+\begin{theorem}[Two-sided slimness]
+\label{thm:master-slim}
+For $(N,k)\ne(2,0)$ under $\mathrm{IH}(N,k)$ there is a slim $F_\sigma$ set $S_1$ in $\intr\widetilde M\setminus\cP_0$ such that outside $S_1$ in this open set there is at most one singularity, simple if present, and every branch is combinatorially rich in at least one direction.
+\end{theorem}
+
+\paragraph{Idea of the proof.}
+Orbits with more than one singularity form a slim set. On a simple singular flow-out we follow only the tail that leads away from the singularity. Its conormal has a strict sign by Proposition~\ref{prop:sing-normal}. By Lemma~\ref{lem:Q-mono}(3)(a) no open piece of the flow-out lies in a closed non-rich mode, so the non-rich points on it are slim.
+
+There remain the regular orbits that are non-rich in both directions. We fix a forward mode, a backward mode and the finite word between them, and we let $S$ be the closed set of points in a small box that obey both restrictions. By \eqref{eq:avoid-null} the set $S$ is null. This is not enough, since a null set can still be a hypersurface that separates the box. Suppose that it does, and let $f$ be the indicator function of one side.
+
+Almost every point has a stable graph that misses the forward restriction and an unstable graph that misses the backward one. If these graphs are long enough, they join nearby points without meeting $S$, and $f$ takes the same value at both. The points whose graphs are shorter than $Ch$ have measure $O(h)$, and as $h\to0$ this mass concentrates on the singularities that occur within a finite time. The derivatives of $f$ along the two graphs are therefore measures carried by these singularities. Since future singularities have $Q>0$ and past ones have $Q<0$, a comparison with smooth finite-time graphs shows that $f$ has no jump on either kind.
+
+So $f$ is constant along both families of directions, and hence along all their iterated brackets. The brackets span the tangent spaces of a smooth foliation whose leaves leave all positions free. Thus $f$ is constant almost everywhere on almost every leaf, while $S$ is null on every leaf. The two sides of $S$ would then divide the connected space of leaves into two disjoint nonempty open sets, which is impossible. The complete proof is in Appendix~\ref{app:slim}.
+
+\section{A lower bound for relative velocities}\label{sec:coercivity}
+This short section is not used in the proof of Theorem~\ref{thm:main}. For balls on a torus, \cite[Appendix~II]{Sim2009} bounds from below the relative velocities along a connected collision graph. The argument there uses the conservation of momentum in every subcluster, which fails when walls reverse velocity components. We replace it by a conservation law for the energy that remains in a cluster after its conserved mean velocities are removed. Write $a_\ell$ for the relative speed of the two balls at the $\ell$-th collision of an orbit segment.
+
+\setcounter{theorem}{2}
+
+\begin{corollary}[A fast collision]
+\label{cor:box-coercivity}
+With the constants of Theorem~\ref{thm:box-propA9}, on any normalized ($E = 1/2$, zero periodic momentum) non-singular orbit segment $\widetilde{S}^{[t_0, t_f]} x_0$ in $C = [0, L_1] \times \dots \times [0, L_k] \times \T^{\nu-k}$ ($L_s > 2r$) whose collision graph is connected and parity-unbalanced in every box axis $s \in \{1,\dots,k\}$, there exists a ball-ball collision $\sigma_\ell = (i_\ell, j_\ell, \eps_\ell)$ at time $t_\ell \in [t_0, t_f]$ with
+\[
+  a_\ell \ge G(m_1, \dots, m_N; k) := \frac{1}{\sqrt{M_{\mathrm{tot}}}\,(3K_{N+k-1} + 1)} \ge \frac{1}{2\sqrt{M_{\mathrm{tot}}}\,(3\sqrt{M_{\mathrm{tot}}/m_{\min}})^{N+k-2}} > 0.
+\]
+\end{corollary}
+
+Here $m_{\min}$ is the smallest mass, and the constants $K_D$ are defined in Theorem~\ref{thm:box-propA9}. The proof is in Appendix~\ref{app:velocity}. The bound is explicit in the masses and does not depend on the size of the box. The appendix also derives a contraction property of rich orbits from it (Theorem~\ref{thm:box-appII}). On the torus this is the theorem of \cite[Appendix~II]{Sim2009}, and our proof follows its steps.
+
+\section{Orbits that start at a singularity}\label{sec:ansatz}
+The local ergodic theorem needs the Chernov--Sinai Ansatz: almost every orbit that starts at a simple singularity is sufficient. Here ``almost every'' refers to the measure $\nu_1$ on the singular section. This is a stronger demand than a statement in the phase space. The orbits that leave the section sweep out a hypersurface $K$, the singular flow-out, and a set of Liouville measure zero may cover all of it.
+
+We prove the Ansatz in Theorem~\ref{thm:box-ansatz}. If the forward orbit is rich, then it contains a finite block that is sufficient away from an analytic set. Exceptions of positive surface measure on $K$ would cover an open piece of $K$, by analyticity, and Proposition~\ref{prop:multi-bounce} excludes this. Without it, a whole piece of the singular section could consist of orbits that never become sufficient, and the local ergodic theorem would not apply near it. The proposition can be used here because we use the whole collision sequence from the singularity through the rich block. If the forward orbit is not rich, then from some time on it avoids a fixed open set of positions. This is a null event in the phase space, and we have to carry it over to $K$. Lemmas~\ref{lem:mode-projection}--\ref{lem:connected-tail} do this. They show that those non-rich orbits which are not sufficient have surface measure zero.
+
+\subsection{Neutral spaces and non-coincidence}
+Let $U$ be a connected chart of states whose orbits are regular on a fixed time interval and have the same word $(e_1,\dots,e_n)$ there. For $m\le n$ we write $\Delta_m(x)$ for the dimension of the space of neutral vectors of the prefix through the $m$-th collision, at the state $x\in U$, and $d_m$ for the minimum of $\Delta_m$ on $U$. The neutral vectors are the solutions of linear equations with analytic coefficients. Hence $\Delta_m=d_m$ outside a proper analytic subset of $U$.
+
+\setcounter{theorem}{9}
+
+\begin{proposition}[Non-coincidence]\label{prop:multi-bounce}
+No open part of a simple past singular flow-out on a connected
+regular word chart can be contained in $\{\Delta_n>d_n\}$,
+provided the word starts in the very first free flight after
+that singularity, with no intervening hit.
+\end{proposition}
+
+The proof is in Appendix~\ref{app:neutral}. It is prepared there by Lemmas~\ref{lem:iso-lift}--\ref{lem:shift-impulses}, whose numbers belong to this section.
+
+\paragraph{The idea of Proposition~\ref{prop:multi-bounce}.}
+We want to show that an open piece $K$ of a singular flow-out cannot lie in the set where the neutral dimension exceeds its generic value. The argument has three steps.
+
+First we look at the first prefix whose neutral dimension is too large. Whether this happens is decided by the velocities $V_0$ and $V_m$ at the two ends of the preceding prefix, so that $K$ has a local equation $F(V_0,V_m)=0$. We drop the final reflections that do not influence this equation (Lemmas~\ref{lem:virt-rank2}--\ref{lem:fixed-end-rank}).
+
+Then we vary the impact times. If we translate the initial position by $sy$, where $y$ is a neutral vector, then the hit times $t_i$ become $t_i-sc_i(y)$, while all velocities and all neutral spaces stay the same. The orbit therefore remains on $K$. Since the word starts in the first free flight after the singularity, $V_0$ is also the velocity at the singularity, and the time of the singularity is a linear function of $s$ as well.
+
+Finally we compare two descriptions of the spatial part of the conormal of $K$, which is a sum of impulses $j_i$, one from each collision. The impulses are polynomials in $s$. They also solve a linear system whose matrix is positive definite at $s=0$ and depends linearly on $s$. Both can be true only if the impulses are constant (Lemma~\ref{lem:shift-impulses}). We can then use the same impulses to define a variation of the reflections. This variation leaves the final velocity $V_m$ and the final neutral space unchanged to first order, and because of the constant rank in Lemma~\ref{lem:fixed-end-rank} the derivative of $F$ along it vanishes. But this derivative is the value of the positive definite form at $j\neq0$, a contradiction.
+
+For balls on a torus, \cite[Theorem~2.1]{Sim2013} is the case $d_n=1$ of the proposition, also with the condition on the first free flight. This condition is essential in our proof. We claim nothing for words that start after a later collision, and we apply Proposition~\ref{prop:multi-bounce} only to full prefixes.
+
+\subsection{Surface measure on the non-rich tails}
+
+We now treat the orbits on $K$ that are not rich. An orbit \emph{realizes} the mode $\cM$, or has the \emph{exact} mode $\cM$, if $\cM$ is the mode recorded for it in Section~\ref{subsec:modes}. This says more than that its later symbols are allowed by $\cM$. The \emph{internal factors} of $\cM$ are the smaller hard-ball systems that its clusters of two or more balls form when the common translations and the constant drift along the balanced and periodic axes are removed. In the exceptional case for two balls there are two such factors for the one cluster. The \emph{internal speed} is the speed in such a system, and a factor is normalized if this speed is scaled to one.
+
+
+Work in countably many regular charts from a simple outgoing
+flow-out to a rational onset time for an exact forward mode
+$\cM=\cM_+$. By Proposition~\ref{prop:sing-normal} and
+Lemma~\ref{lem:Q-mono}(1), the transported hypersurface $K$ is
+analytic with strictly negative $Q$. Thus intersections with velocity
+hyperplanes or zero internal speeds are surface-null, by transversality
+or dimension. We can take all internal speeds positive. If $\mathcal A(\cM)$ is empty, then the orbit has no further collisions between balls. Such orbits form a null set on $K$ by Lemma~\ref{lem:no-coll-slim}, and for two balls by the resonance argument in its proof.
+The regular chart maps preserve surface-null sets in both directions.
+
+\begin{lemma}[Projection onto the internal factors]\label{lem:mode-projection}
+Suppose the restriction to $K$ of each individual projection onto a
+normalized internal factor of \S\ref{subsec:reduced-dynamics} is a
+submersion. Then the points in this chart realizing the mode have
+surface measure zero in $K$.
+\end{lemma}
+
+The proof is in Appendix~\ref{app:tails}. At least one direction of translation, of a factor flow or of a local stable plaque is transverse to $K$. We integrate along it and use the fact that $F'_+(\cM,0)$ has volume zero. Only the absolute continuity of stable plaques in the phase space of a factor is needed, and not that of a foliation restricted to $K$.
+
+The rank of each restricted projection is maximal off an analytic
+surface-null subset unless it is deficient throughout a connected
+patch. In the latter case the kernel of the ambient projection is
+tangent to $K$. In local product coordinates $K$ is then the full
+inverse image of a hypersurface in that one normalized factor, by
+the constant rank theorem. This case can occur for at most one
+factor, since the corresponding ambient coordinate projections
+are independent.
+
+\begin{lemma}[Disconnected tails]\label{lem:disconnected-tail}
+If $\cM$ has at least two clusters, the set in $K$ realizing $\cM$
+has zero surface measure.
+\end{lemma}
+
+Lemma~\ref{lem:mode-projection} leaves open the case in which $K$ is the inverse image of a hypersurface in one factor. For the proof, in Appendix~\ref{app:tails}, we let the cluster of this factor keep its motion and multiply the speed of another cluster by a parameter $s$. For almost all values of $s$ the two clusters collide, because the second one visits every open set of positions with positive frequency.
+
+\paragraph{The connected case.}
+It remains to treat modes with a single cluster. For this we need to know that orbits from the singular section of a smaller system visit every open set of positions again and again. Ergodicity gives this for almost every state in the phase space, but the singular section is a null set there. We therefore prove the following property of a smaller system, with velocity normalized in that system and position sets taken in its admissible interior.
+\begin{quote}
+$\mathrm{(T)}$ On each simple outgoing singular flow-out, surface-almost
+every regular forward orbit with a finite sufficient forward window
+visits each nonempty open position set at arbitrarily large times.
+\end{quote}
+It suffices to test a countable basis. This assertion concerns the
+actual flow, without deleting any of its collisions or prescribing a
+fictitious history. It is stronger than ambient ergodicity alone.
+
+We prove $(\mathrm T)$ in Appendix~\ref{app:tails}, for each smaller system under the induction hypothesis. Lemma~\ref{lem:stable-div} there bounds the divergence of the finite-time stable field $X_T$ by one integrable function for all times $T$. For Lemma~\ref{lem:cut-flux} we integrate the divergence of $\chi f_TX_T$ over a thin layer on one side of $K$, where $f_T$ is close to one at states that have not visited a given ball up to time $T$ and $\chi$ is a cutoff. The boundary term on $K$ has a fixed sign, the flux through the future singularities is summable, and the volume term vanishes in the limit by ergodicity in the phase space. In this way information about the volume reaches the surface measure of $K$.
+
+\setcounter{theorem}{14}
+
+\begin{lemma}[Reduction to smaller singular sections]\label{lem:connected-tail}
+Assume $\mathrm{(T)}$ for the strictly smaller systems. On a simple
+outgoing singular flow-out the set of regular non-sufficient forward
+orbits with a connected non-rich exact tail mode is surface-null.
+\end{lemma}
+
+The proof is in Appendix~\ref{app:tails}. In the main case some axes are balanced and others are not. If such an orbit is not sufficient, then a direction of common translation stays neutral during the whole prefix since the singularity. Hence, on at least one balanced axis, the restriction on the signs holds from the singularity on, and the orbit belongs to a singular flow-out of a smaller system. There $(\mathrm T)$ provides visits to a forbidden region.
+
+\subsection{Passage to the singular section}
+
+\begin{theorem}[Forward sufficiency]\label{thm:box-ansatz}
+Assume (H) and $\mathrm{IH}(N,k)$, with $(N,k)\ne(2,0)$.
+Then $\nu_1$-almost every simple outgoing singular state has a
+regular and sufficient forward orbit. The backward assertion
+follows by time reversal.
+\end{theorem}
+\begin{proof}
+Use countably many smooth charts of the simple outgoing section,
+each with a short positive interval of collision-free times.
+The map $(z,t)\mapsto\widetilde S^t z$ onto the corresponding
+hypersurface has rank $2d-2$ by Proposition~\ref{prop:sing-normal}.
+The section measure times Lebesgue measure is locally equivalent
+to the induced surface measure. Thus a positive-measure section
+exception persists in a flow-out chart. Finite future cuts on a
+regular branch have the opposite conormal sign by
+Lemma~\ref{lem:Q-mono}(1) and Proposition~\ref{prop:sing-normal}.
+Their intersections with this chart are surface-null, as are the
+strata of ambient codimension at least two. A countable cover by
+finite words removes all subsequent singularities up to a null set.
+
+By Lemmas~\ref{lem:mode-projection} and~\ref{lem:disconnected-tail}
+and Lemma~\ref{lem:connected-tail}, we need only treat rich regular orbits.
+Each contains a finite rich block as in
+Corollary~\ref{cor:rich-suff}. On a regular chart for the whole prefix
+through this block the minimum neutral dimension is one, since adding
+hits cannot undo sufficiency. If forward non-sufficiency has positive
+surface measure, one such chart has a positive-measure subset where
+the neutral equations fail to have maximal rank. Their maximal minors
+are analytic. Restricting them to the connected analytic flow-out
+patch gives identical vanishing there. This contradicts Proposition~\ref{prop:multi-bounce}.
+\end{proof}
+
+\section{No hypersurface separates two ergodic components}\label{sec:mainlemma}
+By Sections~\ref{sec:induction} and~\ref{sec:ansatz} almost every orbit is sufficient, and the local ergodic theorem puts a neighborhood of each sufficient point into one ergodic component. Two components could still be separated by a hypersurface of insufficient points. In this section we exclude such a hypersurface. With $Q$ as in Section~\ref{subsec:conormals}, Theorem~\ref{thm:closed-wall} treats the case $Q<0$, and by reversal of time also $Q>0$. The case in which $Q$ vanishes identically is settled in the proof of Theorem~\ref{thm:complete-induction}. For balls on a torus the step that corresponds to Theorem~\ref{thm:closed-wall} is \cite[Main Lemma~3.5]{Sim2009}.
+
+\subsection{Localization at a singularity}
+Contraction along some direction, as in Theorem~\ref{thm:box-appII}, is not the same as contraction per unit displacement \emph{across} a hypersurface. Lemma~\ref{lem:duality-ht} and Example~\ref{ex:product-ce} in Appendix~\ref{app:velocity} explain the difference. The argument below does not assume the second property. We use this argument in place of the construction in \cite[eqs.~(3.8)--(3.9) and Corollary~3.20]{Sim2009}.
+
+\setcounter{theorem}{2}
+
+\begin{theorem}[Exclusion of a separating hypersurface]\label{thm:closed-wall}
+Write $\widetilde M^\#$ for the points having infinitely many non-tangential collisions in both time directions on the branches considered. Assume the uniform collision bound of Proposition~\ref{prop:isometry-bfk},
+almost sure sufficiency, the two-sided Chernov--Sinai Ansatz and
+local ergodicity at sufficient points with at most one simple
+singularity in $\widetilde M^\#$. There is no smooth locally
+flow-invariant hypersurface patch $J$ in the interior with unit
+conormal $n=(z,w)$ satisfying $Q(n)\le-c_1<0$ and with different
+open ergodic components on its two sides.
+\end{theorem}
+
+\begin{figure}[t]
+\centering
+\includegraphics[width=0.92\textwidth]{figures/fig6_layer.pdf}
+\caption{The idea of the proof of Theorem~\ref{thm:closed-wall}. (a)~Short stable curves lead from a point $y$ of the layer towards $J$. One of them stops at a state $p$ whose orbit meets a singularity before $y$ returns to the layer. A slightly different one reaches $J$ at~$x$. (b)~At some time $t$ before the return, the three states are within $O(\delta)$ of each other. So $y_t$ is close to the set $F$ outside the open ergodic components, and also close to the set $\cK$ of states shortly before a singularity. The states close to both sets fill only a volume $o(\delta)$, but the layer has volume at least $c\delta$.}
+\label{fig:layer}
+\end{figure}
+
+\paragraph{Idea of the proof.}
+Suppose that $J$ separates two ergodic components (Figure~\ref{fig:layer}). We consider the thin layer of points $y$ on one side of $J$ at heights between $\delta/2$ and $\delta$. Its volume is at least $c\delta$. We follow $y$ at the multiples of a fixed small time step until it first returns to the layer.
+
+From $y$ we draw a short curve towards $J$ along a finite-time stable graph. Because $Q<0$ on $J$, the curve has length $O(\delta)$, and the positions of its points do not move apart in forward time. Suppose that the curve reaches $J$ at a point whose orbit is regular until the return of $y$. The orbit of this endpoint stays in the closed set $F$ outside the ergodic components. Either the contraction towards $J$ is strong, and then $y$ returns closer to $J$ than $\delta/2$, or it is weak, and this contradicts the growth of the conormal of $J$ over a long time.
+
+Therefore a singularity interferes before the return: the curve stops at a state $p$ whose orbit meets a singularity. A curve made for a slightly shorter time still reaches $J$, at a state $x$. Then there is a free time interval of fixed length during which the orbit of $y$ is within $O(\delta)$ of $F$ and also within $O(\delta)$ of the set $\cK$ of states shortly before a singularity. By the Ansatz and local ergodicity almost every point of $\cK$, in surface measure, lies in an open ergodic component, so $\cK\cap F$ has surface measure zero. The states close to both sets thus fill only a volume $o(\delta)$.
+
+Every point of the layer visits this small set at one of the time steps before its first return, and the images of the layer before the first return are disjoint. So the volume of the layer is $o(\delta)$, which contradicts the lower bound $c\delta$. We can make all return times long: we choose the layer over points in a compact piece of $J$ that never return to this piece at a multiple of the time step. Such points fill a set of positive area, since the flow expands area on $J$. The complete proof is in Appendix~\ref{app:wall}.
+
+\begin{remark}[A hypersurface of forward non-sufficiency]
+\label{rem:closed-wall-general}
+In a system satisfying the hypotheses of Theorem~\ref{thm:closed-wall}, suppose a smooth locally flow-invariant $J$ with $Q\le-c_1<0$ is locally the entire complement of the open set of points having a regular sufficient forward segment. This too is impossible. The proof of Theorem~\ref{thm:closed-wall} has to be modified, because a point immediately before a tangency can have no regular sufficient forward segment, and so we cannot assume that the complement meets the set $\cK$ of that proof in a null set. We give the modified argument in Appendix~\ref{app:wall}.
+\end{remark}
+
+\needspace{9\baselineskip}
+
+\subsection{Completion of the induction}
+\begin{theorem}[Induction step]\label{thm:complete-induction}
+Assume (H) and $\mathrm{IH}(N,k)$, with $(N,k)\ne(2,0)$.
+The unfolded flow is completely hyperbolic, ergodic, $K$ and Bernoulli.
+The same conclusions hold for the physical flow.
+\end{theorem}
+
+\paragraph{Idea of the proof.}
+By Theorem~\ref{thm:master-slim} and Corollary~\ref{cor:rich-suff} almost every orbit is sufficient, and so the flow is completely hyperbolic. By the Ansatz, the local ergodic theorem applies at every sufficient point with at most one simple singularity, and each ergodic component is open up to a null set. The hyperplanes in $\cP_0$ cut the velocity sphere into finitely many open pieces, which we call \emph{chambers}.
+
+First, no chamber is split between two components. The product of a chamber with $\intr\widetilde Q$ is connected. If two components met it, then by Baire's theorem there would be a smooth hypersurface $J$ that separates them locally, since all other exceptions are slim. If $Q\ne0$ at some point of $J$, or of its image under the flow, then Theorem~\ref{thm:closed-wall} or its time reverse gives a contradiction. If $Q$ vanishes identically, then the conormal of $J$ has the form $(0,w)$, and $w$ is a neutral vector for the orbits through $J$. We may choose $J$ and an orbit segment such that $J$ is locally the set of states for which this segment is not sufficient. When we change the velocity in the direction of the neutral vector $w$, the orbit keeps its collision normals and its neutral vectors, so the segment is still not sufficient and the state remains in $J$. Hence $(0,w)$ is tangent to $J$, which is impossible for a conormal.
+
+Second, collisions connect the chambers. Let two chambers have a common facet in the hyperplane $w^\perp$. We choose a collision that does not map this hyperplane into any hyperplane of $\cP_0$. It carries a neighborhood of some point of the facet into a single chamber, so both sides of the facet belong to the same component. Hence there is only one component.
+
+The $K$-property now follows from Sinai's theorem for ergodic and completely hyperbolic semidispersing billiard flows \cite{Sim2009,Sin1970,Sin1979}, and the Bernoulli property from the theorem of Chernov and Haskell for flows \cite[Theorem~2.2]{CH1996}, whose assumptions we check. All these properties pass to the physical flow, which is a factor of the unfolded flow by Proposition~\ref{prop:isometry-bfk}. The complete proof is in Appendix~\ref{app:wall}. Together with the base case, Theorem~\ref{thm:complete-induction} completes the induction and proves Theorem~\ref{thm:main}.
+
+\section{Discussion}\label{sec:discussion}
+Equal radii are essential for our proof. The center of a ball of radius $r$ moves between walls at distance $L_s-2r$, so after unfolding all centers live on circles of the same length $2(L_s-2r)$. This is why a collision seen across a wall is again a collision with a cylinder on one common torus (Lemma~\ref{lem:non-intrusion}). Balls of different radii have circles of different lengths, and when the ratio of the lengths is irrational the reflected cylinders do not close up. We also exchange the labels of the balls at several places, which is possible only when the radii agree. For two balls Sim\'anyi remarks that his proof does not depend on equal radii \cite{Sim1999}. For more balls, too, we expect that the restriction is only due to the method.
+
+\begin{conjecture}[Unequal radii]\label{conj:radii}
+Let $N\ge3$ hard balls with positive radii $r_1,\dots,r_N$ that are not all equal, and with arbitrary positive masses, move in a rectangular container of dimension at least two whose axes are bounded by hard walls or periodic, with at least one wall axis. If every side is longer than $2(r_1+\dots+r_N)$, then the reduced flow is ergodic.
+\end{conjecture}
+
+The first open case has three balls, two different radii and one wall axis.
+
+The box is not the only container that unfolds. Reflections across the sides of an equilateral triangle, for example, tile the plane, and the same is true for every alcove of an affine Weyl group. The centers of equal balls in such a container move in a smaller alcove of the same type. A reflection in the group never brings two points of the alcove closer to each other, so Lemma~\ref{lem:non-intrusion} has an analogue there. The signs on the edges of the graph are then replaced by elements of the finite Weyl group, and the rectangular box with walls on all sides is the case in which this group is $(\Z/2\Z)^\nu$.
+
+\begin{conjecture}[Containers that tile by reflections]\label{conj:alcove}
+Let $N\ge2$ hard balls of equal radius and arbitrary positive masses move in a container of dimension at least two that is an alcove of an affine Weyl group, but not a rectangular box. If the container is sufficiently large compared with $N$ and the radius, then the flow at fixed energy is ergodic.
+\end{conjecture}
+
+Our result also bears on cylindric billiards in general. After the unfolding, the gas is a cylindric billiard on a flat torus. Sim\'anyi and Sz\'asz conjectured that a cylindric billiard is ergodic if and only if it is transitive \cite[Section~3]{SSz2000}. By Theorem~\ref{thm:onsp} all our unfolded systems are transitive, and Theorem~\ref{thm:complete-induction} confirms the conjecture for them under Hypothesis~(H). When there is a wall axis, they are not transverse in the sense of \cite{Sim2002} (Remark~\ref{rem:no-transverseness}), so the hyperbolicity theorem of that paper does not apply to them. Our method uses the special form of the cylinders and does not reach the general conjecture. The general conjecture would imply Conjecture~\ref{conj:alcove} and a positive answer to Question~\ref{q:narrow} below, since the unfolded systems are cylindric billiards and transitive in both cases. It says nothing about Conjecture~\ref{conj:radii}, where the unfolded scatterers do not close up to cylinders on one torus.
+
+The hard core of the balls is essential as well. Rom-Kedar and Turaev studied $N$ particles that repel each other by a smooth potential, inside a rectangular box with a smooth confining potential \cite{RKT2024}. Under generic conditions they found, at every sufficiently high energy, a set of positive measure on which the particles move in synchrony and never come close to each other. So this gas is not ergodic. If the repulsion becomes infinite at a fixed positive distance, then the gas approaches hard balls in a box as the energy grows. Ergodicity of the limit, Theorem~\ref{thm:main}, therefore does not pass to the smooth systems nearby.
+
+Two further questions concern the limits of Theorem~\ref{thm:main} itself.
+
+\begin{question}[Narrow boxes]\label{q:narrow}
+Let the container have at least one wall axis. Is the flow ergodic whenever the configuration space of the original system has connected interior and no cusps, even if Hypothesis~(H) fails for one of the unfolded systems?
+\end{question}
+
+Hypothesis~(H) asks more than the original system seems to need. In a box of width $5r$, for instance, the unfolded circle has length $6r$, and three balls can close up to a ring on it (Remark~\ref{rem:cusps}). The induction then breaks down at this unfolded system, although nothing singular is visible in the box.
+
+\begin{question}[Rates of mixing]\label{q:rates}
+How fast do correlations of smooth observables decay in these systems?
+\end{question}
+
+Our proof gives no rate. It uses recurrence and Baire's theorem at several places, and neither of them is quantitative. The only explicit constant for the motion is the lower bound for the relative velocity in Corollary~\ref{cor:box-coercivity}.
+
+\section*{Acknowledgments}
+This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+
+\needspace{10\baselineskip}
+
+\appendix
+
+\section{Geometry of the unfolded domain}\label{app:geometry}
+This appendix contains the proofs for Section~\ref{sec:unfolding} and the proof of Proposition~\ref{prop:H-criterion}.
+
+\begin{proof}[Proof of Lemma~\ref{lem:connectedness}]
+
+($\Rightarrow$) Lift two interior points to the unfolded interior,
+join them by a path there and fold the path back. There is uniform
+positive pair clearance along this compact path. Push each folded
+box coordinate slightly inward by a common affine contraction toward
+its midpoint. The clearance persists and the short endpoint motions
+stay in the physical interior.
+
+($\Leftarrow$) Assume $\intr(Q)$ is nonempty and connected. The folding map $\Phi$ is the quotient by the finite reflection group $G_{\mathrm{deck}} = (\Z/2\Z)^{Nk}$ generated by the single-ball single-wall reflections $\tau_{i,s} : q_i^{(s)} \mapsto -q_i^{(s)} \pmod{2a_s}$ ($1 \le i \le N$, $1 \le s \le k$), fixing the wall hyperplanes $W_{i,s}^{(0)} := \{q_i^{(s)} \equiv 0 \pmod{2a_s}\}$. Fix any $q \in \intr(Q)$ and any box axis $s \in \{1, \dots, k\}$. After an arbitrarily small perturbation in $\intr(Q)$, $u := \min_{1 \le j \le N} q_j^{(s)}$ is attained at a unique index $i_0$. Rigidly translating all $N$ balls by $-u e_s$ yields $q' \in \overline{\intr(Q)}$ with $(q'_{i_0})^{(s)} = 0$, $(q'_j)^{(s)} \in (0, a_s)$ for $j \neq i_0$, and all pairwise distances $> 2r$. Since all balls have the same radius $r$ and diagonal translations commute with $S_N$ (so $(\T^{\nu-k})^N/\T^{\nu-k}_{\mathrm{diag}}$ is $S_N$-invariant for arbitrary masses), swapping labels $i \leftrightarrow i_0$ on $q'$ gives $q'' \in \overline{\intr(Q)}$ with a lift $\tilde{q}'' \in \intr(\widetilde{Q}) \cap W_{i,s}^{(0)}$ avoiding all other wall hyperplanes and all closed cylinders $\overline{C_{a,b,\eps}}$. For every $\gamma \in G_{\mathrm{deck}}$, a small ball $B_\rho(\gamma(\tilde{q}'')) \subset \intr(\widetilde{Q})$ bridges the open chambers $\gamma(\intr(Q))$ and $(\gamma\tau_{i,s})(\intr(Q))$. Since $\{\tau_{i,s}\}$ generates $G_{\mathrm{deck}}$ and $\bigsqcup_{\gamma \in G_{\mathrm{deck}}} \gamma(\intr(Q))$ is dense in $\intr(\widetilde{Q})$, $\intr(\widetilde{Q})$ is connected.
+\end{proof}
+
+\begin{proof}[Proof of Proposition~\ref{prop:isometry-bfk}]
+
 Off the folds the formulas are Euclidean isometries in the mass
 metric, with constant generic multiplicity. At a wall, the change of
 sheet implements the reflection law. A collision away from the folds
@@ -407,19 +855,12 @@ Assume $L_s > 2Nr$ for all $1 \le s \le \nu$.
   $0<\eps'<L_2''-4r$, so both arcs exceed $2r$. All other centers
   stay at first-coordinate distance greater than $2r$ from that
   interval. Adjacent swaps give every labeling. Project these paths
-  to the quotient.
+  to the quotient.\qedhere
 \end{enumerate}
 \end{proof}
 
-\begin{lemma}[Exposed cylinders]\label{lem:forbidden-open}
-Under (H), each label $e=(i,j,\eps)$ has a regular relatively open contact
-patch in $\partial\widetilde Q$ away from all folds and all other lifted
-contacts. Its unit normals range over an open part of the unit sphere of
-$L_e$ defined below. Deleting that label therefore admits an open ball of
-positions strictly inside the deleted scatterer and outside the closures
-of all retained scatterers.
-\end{lemma}
-\begin{proof}
+\begin{proof}[Proof of Lemma~\ref{lem:forbidden-open}]
+
 Start at a physical interior configuration, before dividing by periodic
 translations. Keeping the other centers fixed, move the first along a
 straight segment toward a point very close to the second. Use lifts in
@@ -445,106 +886,16 @@ on normals. Moving slightly into the excluded side proves the last
 assertion.
 \end{proof}
 
-\section{ONSP Characterization and Hyperbolicity Without Global Transverseness}
-\label{sec:onsp}
+\section{Reduced dynamics and two-sided slimness}\label{app:slim}
+This appendix contains the proofs for Section~\ref{sec:induction}. It uses some elementary facts from the proof of Theorem~\ref{thm:closed-wall} in Appendix~\ref{app:wall}. These are the bound \eqref{eq:unsync-q} for the distance of two orbits whose collisions are not synchronized, the bound \eqref{eq:ff-tri} for velocities during a common free flight, the common free interval of Step~3, and from Step~4 the set $\cK$ and the bound \eqref{eq:cad-collar} for the volume of thin neighborhoods. None of them uses the ergodic hypotheses or the conclusion of that theorem.
 
-For each unfolded cylinder $C_{i,j,\eps}$ ($1 \le i < j \le N$, $\eps \in \{\pm 1\}^k$, $\eps_s = +1$ for $s > k$), the normal subspace $L_{i,j,\eps} \subset \cZ$ with respect to the mass inner product $\langle u, v \rangle = \sum_{a=1}^N m_a \langle u_a, v_a \rangle_{\R^\nu}$ is
-\[
-  L_{i,j,\eps} = \spn\bigl\{ u_{i,j,\eps}^{(1)}, \dots, u_{i,j,\eps}^{(\nu)} \bigr\}, \qquad u_{i,j,\eps}^{(s)} := \frac{1}{m_i} e_{i,s} - \frac{\eps_s}{m_j} e_{j,s} \in \cZ,
-\]
-with orthogonal complement (cylinder generator) $A_{i,j,\eps} = L_{i,j,\eps}^\perp = \{ w \in \cZ : w_i^{(s)} = \eps_s w_j^{(s)}\ \forall\, s \}$. Note $\dim L_{i,j,\eps} = \nu \ge 2$.
+\subsection{The base case and free rays}
 
-Given a finite set $T$ of unfolded collision symbols $e = (i, j, \eps)$, let $G(T)$ be the underlying undirected multigraph on $V = \{1,\dots,N\}$. For each box axis $s \in \{1,\dots,k\}$, the signed multigraph $(G(T), \eps_s)$ is \emph{parity-balanced} if there exist vertex signs $\sigma_1, \dots, \sigma_N \in \{\pm 1\}$ with $\eps_s(e) = \sigma_i \sigma_j$ for all $e = (i,j,\eps) \in T$ (equivalently, every closed cycle has product of $\eps_s$-signs $+1$), and \emph{parity-unbalanced} otherwise (contains an odd-parity cycle, possibly a $2$-cycle of parallel edges with opposite signs).
+For $(2,0)$ the relative particle moves outside the radius-$2r$ ball on the relative torus. Each regular reflection is strictly dispersing and by itself sufficient. A forward free ray on a torus avoids the interiors of all obstacles only if its velocity belongs to a finite union of proper resonance hyperplanes (see the argument below). Such hyperplanes may contain open sets of collision-free positions, so we make no slimness claim for them. On an outgoing double-contact section velocity is unrestricted apart from inequalities. On a tangency section it is orthogonal to the radius, which varies over an open spherical patch. Each fixed resonance therefore has zero singular surface measure. A last transverse collision cannot be followed by an infinite free ray, by recurrence of straight motion on the torus. Thus the Ansatz follows, using also the absence of subsequent singularities almost everywhere on the outgoing section \cite[Lemma~4.1]{KSSz1990I}. We use the classical strictly dispersing result \cite{BChSzT2002,CH1996,OW1998,Sin1970,SCh1987} under (H). There is no nonempty non-rich alphabet here. Theorem~\ref{thm:master-slim} is only used for $(N,k)\ne(2,0)$.
 
-\begin{theorem}[Exact Spanning and ONSP Characterization in Rectangular Boxes]
-\label{thm:onsp}
-Let $\nu \ge 2$, $0 \le k \le \nu$, and $m_1, \dots, m_N > 0$ be arbitrary positive masses. Let $T$ be a finite set of unfolded collision symbols.
-\begin{enumerate}[label=(\arabic*)]
-  \item \emph{(Exact ONSP for $N \ge 3$):} For $N \ge 3$, $\{L_e : e \in T\}$ satisfies the Orthogonal Non-Splitting Property (ONSP) in $\cZ$---that is, there is no nontrivial orthogonal splitting $\cZ = B_1 \oplus B_2$ with every $L_e \subset B_1$ or $L_e \subset B_2$---if and only if $G(T)$ is connected and $(G(T), \eps_s)$ is parity-unbalanced for every box axis $s \in \{1,\dots,k\}$.
-  \item \emph{(Exact classification for $N = 2$):} For $N = 2$, $\spn_{e \in T} L_e = \cZ$ iff $(G(T), \eps_s)$ is parity-unbalanced in every box axis $s \in \{1,\dots,k\}$ (and $T \neq \emptyset$ if $k < \nu$). When $\spn_{e \in T} L_e = \cZ$, $\{L_e : e \in T\}$ fails ONSP if and only if simultaneously $k = \nu$, $m_1 = m_2$, and all parities in $T$ lie in a single antipodal pair $\{\eps_0, -\eps_0\} \subset \{\pm 1\}^\nu$ (the phenomenon of \cite[Lemma~4.21]{Sim1999}).
-\end{enumerate}
-\end{theorem}
+\begin{proof}[Proof of Lemma~\ref{lem:no-coll-slim}]
 
-\begin{proof}
-First observe that if $e = (i, j, \eps)$ and $e' = (i', j', \eps')$ share a unique vertex $\{i,j\} \cap \{i',j'\} = \{a\}$, then for every $s \in \{1,\dots,\nu\}$,
-\[
-  \langle u_e^{(s)}, u_{e'}^{(s)} \rangle = \pm \frac{1}{m_a} \neq 0,
-\]
-so $L_e \not\perp L_{e'}$ unconditionally.
-
-\smallskip
-\noindent\emph{Proof of (1) ($\Rightarrow$):} If $G(T)$ disconnects as $V = V_1 \sqcup V_2$ ($V_1, V_2 \neq \emptyset$): when $k < \nu$, the nonzero vector $w^* \in \cZ$ supported on coordinate $\nu > k$ with $(w_i^*)^{(\nu)} = M_{V_1}^{-1}\mathbf{1}_{i \in V_1} - M_{V_2}^{-1}\mathbf{1}_{i \in V_2}$ is orthogonal to every $L_e$, giving $\cZ = (w^*)^\perp \oplus \R w^*$; when $k = \nu$, $\cZ = (\R^\nu)^{V_1} \oplus (\R^\nu)^{V_2}$ splits every $L_e$. If $(G(T), \eps_s)$ is balanced for some $s \le k$ with vertex signs $\sigma_1, \dots, \sigma_N \in \{\pm 1\}$, then $w^* \in \cZ \setminus \{0\}$ with $(w_i^*)^{(s)} = \sigma_i$ and $(w_i^*)^{(p)} = 0$ ($p \neq s$) satisfies $\langle w^*, u_e^{(s)} \rangle = \sigma_i - \eps_s \sigma_j = 0$ for all $e \in T$, so $\cZ = (w^*)^\perp \oplus \R w^*$ violates ONSP.
-
-\smallskip
-\noindent\emph{Proof of (1) ($\Leftarrow$):} Suppose $G(T)$ is connected and $(G(T), \eps_s)$ is unbalanced for every $s \le k$, and let $\cZ = B_1 \oplus B_2$ be an orthogonal splitting with each $L_e \subset B_1$ or $L_e \subset B_2$. Given any $e_1 = (i,j,\eps)$ and $e_2 = (i',j',\eps')$ in $T$: if $\{i,j\} = \{i',j'\}$, then since $N \ge 3$ and $G(T)$ is connected, some edge $e_3 \in T$ joins a third vertex $l \notin \{i,j\}$ to one of $\{i,j\}$, giving $L_{e_1} \not\perp L_{e_3} \not\perp L_{e_2}$; if $\{i,j\} \neq \{i',j'\}$, a shortest path in $G(T)$ between $\{i,j\}$ and $\{i',j'\}$ gives a chain of consecutive edges each sharing an exact singleton vertex. Thus all $L_e$ ($e \in T$) lie in one summand, say $B_1$. Now let $w \in B_2 \subset \bigcap_{e \in T} L_e^\perp$, so $w_i^{(s)} = \eps_s(e) w_j^{(s)}$ for all $e \in T$ and $s \in \{1,\dots,\nu\}$. For $s > k$ ($\eps_s \equiv +1$), connectedness gives $w_1^{(s)} = \dots = w_N^{(s)} = c^{(s)}$ and $\sum m_i w_i^{(s)} = 0 \implies c^{(s)} = 0$. For $s \le k$, traversing an odd-parity cycle in $(G(T), \eps_s)$ forces $w_{i_0}^{(s)} = -w_{i_0}^{(s)} = 0$, and connectedness propagates $w_i^{(s)} = 0$ to all $i$. Hence $B_2 = \{0\}$, proving ONSP.
-
-\smallskip
-\noindent\emph{Proof of (2):} The spanning criterion follows by the same coordinate-wise check. For $N=2$, every edge lies on $\{1,2\}$; for two parities $\eps, \eps'$, $\langle u_{1,2,\eps}^{(s)}, u_{1,2,\eps'}^{(s)} \rangle = \frac{1}{m_1} + \frac{\eps_s \eps'_s}{m_2}$. This vanishes for all $s \in \{1,\dots,\nu\}$ iff $k = \nu$, $m_1 = m_2$, and $\eps' = -\eps$, giving the exact antipodal characterization.
-\end{proof}
-
-\begin{definition}[Box-Richness / Combinatorial Richness]
-\label{def:box-rich}
-A finite collision block $\Sigma_0$ is called \emph{box-rich} if its signed multigraph $G(\Sigma_0)$ satisfies the ONSP conditions of Theorem~\ref{thm:onsp} (connected and parity-unbalanced in every box axis $s \in \{1,\dots,k\}$, and not restricted to a single antipodal pair $\{\eps_0, -\eps_0\}$ when $N=2, k=\nu, m_1=m_2$). A symbolic sequence $\Sigma$ is \emph{$M_0$-rich} if it contains at least $M_0$ consecutive disjoint box-rich blocks; an infinite one-sided orbit is \emph{combinatorially rich} if it contains infinitely many disjoint box-rich blocks.
-\end{definition}
-
-\begin{remark}[Failure of global transverseness and applicability of \cite{Sim2002}]
-\label{rem:no-transverseness}
-For $k\ge1$ fix one box coordinate and take all labels positive
-there, with all other signs unrestricted. Their span $E^+$ has
-codimension one by the coordinate calculation above, so the subsystem
-is non-transitive. Every $L_e$ has dimension at least two, and thus
-meets $E^+$ nontrivially. In particular $P_{E^+}(A_e)\ne E^+$
-for every $e$, violating \cite[Definition~2.3.1]{Sim2002}. We use
-the algebraic and combinatorial results
-\cite[Corollary~3.24 and Lemma~4.2]{Sim2002}, whose hypotheses
-concern the rich word and the transitive family. We do not use
-the transverse-system Main Lemma~4.4 of that paper.
-\end{remark}
-
-\begin{corollary}[Box-Richness Implies Sufficiency Outside Codimension-$1$ Manifolds]
-\label{cor:rich-suff}
-There exists $C = C(N, \nu, k, m_1, \dots, m_N) \in \N$ such that if a finite non-singular unfolded trajectory segment $\widetilde{S}^{[a,b]} x_0$ with endpoints in free flight has a $C$-rich symbolic sequence $\Sigma$, then $\Sigma$ is combinatorially rich for codimension one (\cite[Def.~3.26]{Sim2002}). Consequently, there exist an open neighborhood $U \ni x_0$ and a closed proper algebraic subset $F \subset U$ (a finite union of smooth submanifolds of codimension $\ge 1$) such that $\widetilde{S}^{[a,b]} y$ is sufficient (geometrically hyperbolic) for every $y \in U \setminus F$.
-\end{corollary}
-
-\begin{proof}
-Combine Theorem~\ref{thm:onsp} with~\cite[Lemma~4.2 and Corollary~3.24]{Sim2002} (noting Remark~\ref{rem:no-transverseness}).
-\end{proof}
-
-\section{Lexicographic induction and the two tails}
-\label{sec:induction}
-We order $(N,k)$ lexicographically, first by $N$, then by $k$. We work in the interior of the unfolded phase space, using free-flight charts on either side of a regular collision. Write $\SRt_0^\pm$ for the simple outgoing and incoming singular strata (tangencies and double contacts), $\nu_1$ for their smooth surface measure, and $\mu_1$ for induced hypersurface measure in phase space. A set is \emph{slim} if it is covered by countably many closed sets of topological codimension at least two and zero smooth ambient measure \cite[Definition~2.9]{Sim2009}. This definition alone implies neither $\mu_1$- nor $\nu_1$-nullity. We use locality and the $\sigma$-ideal property \cite[2.10--2.11]{Sim2009}, always taking compact exhaustions in smaller charts when passing from relative to ambient closed sets. The set $\cD_2$ of orbits with more than one singularity or a non-simple singularity is covered by countably many smooth submanifolds of codimension at least two \cite[Proposition~2.16]{Sim2009}.
-
-Our induction hypothesis $\mathrm{IH}(N,k)$ comprises complete hyperbolicity, ergodicity, the $K$ and Bernoulli properties, the Chernov--Sinai Ansatz in both directions and the one-sided exclusion in Lemma~\ref{lem:Q-mono}(3)(a) for the \emph{unfolded reduced flows} of all strictly smaller
-systems in the family of hypothesis~(H). Singular sections and
-one-sided exclusions here always refer to these unfolded systems.
-The physical dynamical conclusions follow by folding. When applying a result below to a strictly smaller system we use its already completed proof, including its own version of Remark~\ref{rem:closed-wall-general}.
-
-\subsection{The base case}
-For $(2,0)$ the relative particle moves outside the radius-$2r$ ball on the relative torus. Each regular reflection is strictly dispersing and by itself sufficient. A forward free ray on a torus avoids the interiors of all obstacles only if its velocity belongs to a finite union of proper resonance hyperplanes (see the argument below). Such hyperplanes may contain open sets of collision-free positions, so we make no slimness claim for them. On an outgoing double-contact section velocity is unrestricted apart from inequalities. On a tangency section it is orthogonal to the radius, which varies over an open spherical patch. Each fixed resonance therefore has zero singular surface measure. A last transverse collision cannot be followed by an infinite free ray, by recurrence of straight motion on the torus. Thus the Ansatz follows, using also the absence of subsequent singularities almost everywhere on the outgoing section \cite[Lemma~4.1]{KSSz1990I}. We use the classical strictly dispersing result \cite{Sin1970,SCh1987,BChSzT2002,CH1996,OW1998} under (H). There is no nonempty non-rich alphabet here. Theorem~\ref{thm:master-slim} below is only used for $(N,k)\ne(2,0)$.
-
-\subsection{Exact tail modes and free rays}
-Assume $(N,k)\ne(2,0)$ and $\mathrm{IH}(N,k)$. On a regular forward tail there is a finite time after which precisely the symbols occurring infinitely often remain. Denote their set by $\cG_+$. If it is box-rich, successive finite blocks displaying every one of its letters give combinatorial richness. Otherwise form the mode
-\[
- \cM_+=\Bigl(\{V_1,\ldots,V_c\},
- \{(B_q,(\sigma_q^{(s)})_{s\in B_q},\mathrm{anti}_q)\}_{|V_q|\ge2}\Bigr).
-\]
-Here $V_q$ are the graph components, $B_q\subseteq\{1,\ldots,k\}$ consists of all balanced box axes of the component and $\sigma_q^{(s)}$ is the corresponding vertex signing up to simultaneous reversal. In a two-vertex component with equal masses, $k=\nu$, no balanced axis, and only two opposite parities, $\mathrm{anti}_q$ records the antipodal pair. Otherwise this flag is empty. The allowed alphabet $\mathcal A(\cM_+)$ contains all edges internal to the components respecting these signings and flags. The empty alphabet is denoted by $\mathrm A_0$. This construction is monotone under inclusion of symbol sets, since the larger set imposes fewer balance constraints and can only join components. In particular a balanced subgraph inside an antipodal pair with only one parity fixes all signs.
-
-For clarity we use the following closed-set convention. At the start of a regular tail put
-\[
- \overline F_+(\cM,0)=\bigcap_{j=1}^\infty
- \operatorname{cl}\{x:\ [0,j]\text{ is regular and has only letters in }\mathcal A(\cM)\}.
-\]
-Here and below regular means non-singular. The bar is part of the notation. At a regular forward orbit this condition is exactly the alphabet restriction, by persistence of each finite transverse collision. At cuts it means approximation on every finite interval. In particular, if the dynamics retaining just the allowed scatterers is regular up to a specified time and enters a forbidden open region, continuity excludes membership, also at limits. For positive onset $T$ we pull this set back in a fixed regular prefix chart and denote it by $\overline F_+(\cM,T)$. We do not transport a chart through a singularity. For a branch with one singularity we start anew beyond it, on its own outgoing flow-out. Define $F_+(\cM,T)$ by additionally requiring a regular tail with exact mode $\cM$. Use the reversed convention in the past. Rational onset times strictly between collisions suffice throughout. On flow boxes one may move either onset a little within its free flight without changing the regular-tail condition.
-
-Every nonempty non-rich exact mode has strictly smaller factors. Indeed $(|V_q|,k-|B_q|)\prec(N,k)$ unless the sole component is antipodal, in which case we use the two dispersing factors, keeping track of the finite covering in \S\ref{subsec:reduced-dynamics}. Each factor has a rich tail by Theorem~\ref{thm:onsp}, since all its recurrent symbols recur after every time. In the antipodal case both parities recur. Singletons have no internal factor.
-
-\begin{lemma}[Free rays for three or more balls]
-\label{lem:no-coll-slim}
-For $N\ge3$ the regular half-orbits with only finitely many ball collisions, in either direction, lie in a finite union of velocity subspaces of codimension at least two. This gives both ambient slimness and hypersurface nullity. The same free-tail exception is $\nu_1$-null on the outgoing singularity section in the forward direction.
-\end{lemma}
-\begin{proof}
-A last regular collision would leave a straight ray whose backward extension just before contact penetrates the obstacle. Positive times approximate this penetration by recurrence on the compact torus. Thus the whole regular half-orbit is free. For any pair and parity the straight relative motion avoids a fixed open ball. To see finiteness of the resonance list, choose a nonnegative continuous bump supported there with positive Haar mean and approximate it uniformly by a trigonometric polynomial to within one quarter of that mean. If no nonzero frequency of the polynomial annihilated the velocity, its time average would equal its constant coefficient, an impossibility. This also proves the resonance assertion used in the base case and is the argument of \cite[Lemma~4.1]{Sim1999} in rectangular coordinates.
+A last regular collision would leave a straight ray whose backward extension just before contact penetrates the obstacle. Positive times approximate this penetration by recurrence on the compact torus. Thus the whole regular half-orbit is free. For any pair and parity the straight relative motion avoids a fixed open ball. To see finiteness of the resonance list, choose a nonnegative continuous bump supported there with positive Haar mean and approximate it uniformly by a trigonometric polynomial to within one quarter of that mean. If no nonzero frequency of the polynomial annihilated the velocity, its time average would equal its constant coefficient, an impossibility. This also proves the resonance assertion used in the base case. In \cite[Lemma~4.1]{Sim1999} such a finite list is taken from \cite[Lemma~A.2.2]{Sz1994}. The use of two parities below follows \cite[Lemma~4.1]{Sim1999}.
 
 For pair $(1,2)$ the equations obtained take the form
 \[
@@ -553,6 +904,24 @@ For pair $(1,2)$ the equations obtained take the form
 \]
 If some $n_s(\eps)\ne0$, reverse just this parity. The second form either vanishes on that coordinate plane or restricts to the independent opposite-sign form. Otherwise use pair $(2,3)$ as well. If neither pair gives two independent equations by a flip, the two periodic difference functionals are independent even after momentum reduction, since both relative velocities can be prescribed independently before subtracting the common mean. These finite subspace conditions cut a null set on any hypersurface by dimension. At an outgoing double collision velocity ranges over an open spherical sector, and at tangency it satisfies only one extra linear equation at fixed position. A codimension-two velocity subspace is null on either section by disintegration.
 \end{proof}
+
+\subsection{Exact tail modes}
+
+Assume $(N,k)\ne(2,0)$ and $\mathrm{IH}(N,k)$. On a regular forward tail there is a finite time after which precisely the symbols occurring infinitely often remain. Denote their set by $\cG_+$. If it is box-rich, successive finite blocks displaying every one of its letters give combinatorial richness. Otherwise form the mode
+\[
+ \cM_+=\Bigl(\{V_1,\ldots,V_c\},
+ \{(B_q,(\sigma_q^{(s)})_{s\in B_q},\mathrm{anti}_q)\}_{|V_q|\ge2}\Bigr).
+\]
+Here $V_q$ are the graph components, $B_q\subseteq\{1,\ldots,k\}$ consists of all balanced box axes of the component and $\sigma_q^{(s)}$ is the corresponding vertex signing up to simultaneous reversal. In a two-vertex component with equal masses, $k=\nu$, no balanced axis, and only two opposite parities, $\mathrm{anti}_q$ records the antipodal pair. Otherwise this flag is empty. The allowed alphabet $\mathcal A(\cM_+)$ contains all edges internal to the components respecting these signings and flags. The empty alphabet is denoted by $\mathrm A_0$. This construction is monotone under inclusion of symbol sets, since the larger set imposes fewer balance constraints and can only join components. In particular a balanced subgraph inside an antipodal pair with only one parity fixes all signs.
+
+We also need the set of states whose forward orbit shows only symbols that $\cM$ allows. We take a closed version of it, since slim sets are defined by closed sets. At the start of a regular tail put
+\[
+ \overline F_+(\cM,0)=\bigcap_{j=1}^\infty
+ \operatorname{cl}\{x:\ [0,j]\text{ is regular and has only letters in }\mathcal A(\cM)\}.
+\]
+Here and below regular means non-singular. The bar is part of the notation. At a regular forward orbit this condition is exactly the alphabet restriction, by persistence of each finite transverse collision. At cuts it means approximation on every finite interval. In particular, if the dynamics retaining just the allowed scatterers is regular up to a specified time and enters a forbidden open region, continuity excludes membership, also at limits. For positive onset $T$ we pull this set back in a fixed regular prefix chart and denote it by $\overline F_+(\cM,T)$. We do not transport a chart through a singularity. For a branch with one singularity we start anew beyond it, on its own outgoing flow-out. Define $F_+(\cM,T)$ by additionally requiring a regular tail with exact mode $\cM$. Use the reversed convention in the past. Rational onset times strictly between collisions suffice throughout. On flow boxes one may move either onset a little within its free flight without changing the regular-tail condition.
+
+Every nonempty non-rich exact mode has strictly smaller factors. Indeed $(|V_q|,k-|B_q|)\prec(N,k)$ unless the sole component is antipodal, in which case we use the two dispersing factors, keeping track of the finite covering in \S\ref{subsec:reduced-dynamics}. Each factor has a rich tail by Theorem~\ref{thm:onsp}, since all its recurrent symbols recur after every time. In the antipodal case both parities recur. Singletons have no internal factor.
 
 \subsection{Reduced dynamics and avoidance on fixed velocity leaves}
 \label{subsec:reduced-dynamics}
@@ -757,16 +1126,13 @@ time shifts within the initial free flight. The size cap for this
 argument is fixed on compact interior patches, independently of the
 dimension of the drift closure.
 
-\subsection{Conormals, one-sided exclusion and two-sided slimness}
-Write $n=(z,w)$ for a conormal to a smooth locally flow-invariant hypersurface $K$, using the mass metric and $z,w\perp v$. Put $Q(n)=\langle z,w\rangle$. Normalize only at the initial point and thereafter use inverse-transpose transport.
+\subsection{Finite plaques and the measure of short radii}\label{subsec:plaques}
 
-\medskip
-\noindent\textbf{Finite plaques in the reduced dynamics.}
 In this subsection we may use finite-time graphs in place of the
 infinite stable and unstable graphs in \S\ref{subsec:reduced-dynamics}.
 We prove the specific form of the tail estimate we need. The argument
 uses the expansion and disjointness principles of
-\cite{SCh1987,KSSz1990I,KSSz1990II,BChSzT2002}, with times sampled
+\cite{BChSzT2002,KSSz1990I,KSSz1990II,SCh1987}, with times sampled
 in free flights. It uses the Ansatz only in strictly smaller factors.
 
 In one factor at unit speed take a relatively compact chart $U$ with
@@ -934,25 +1300,10 @@ finite approximations in use, leaving room for all local shifts.
 
 For the signs of the finite cuts, at a first future tangency or edge take a normal $a$ to the tangent face or a combination of the edge normals orthogonal to velocity. At time $s>0$ before that event its conormal is $(a,sa)$, by differentiating the incidence constraint and eliminating the time variable. Further regular backward transport only increases $Q$, as computed below. Singularities of higher codimension and the boundaries of the strata are taken separately. The normalized factor projection preserves this sign: a flow-invariant factor conormal has both entries perpendicular to factor velocity, so its velocity entry simply acquires a positive inverse-speed multiplier. These descriptions also follow by stratifying the finitely many algebraic incidence conditions at each finite horizon.
 
-\begin{lemma}[Conormal monotonicity and exclusion of hypersurface patches]
-\label{lem:Q-mono}
-\leavevmode
-\begin{enumerate}[label=(\arabic*)]
-\item On regular segments $Q$ is non-increasing. Free flight over $s$ sends $(z,w)$ to $(z,w-sz)$. At a regular reflection $R$ with nonnegative curvature kick $\Theta$,
-\[
- w^+=Rw^-,\quad z^+=Rz^--\Theta w^+,\qquad
- Q(n^+)=Q(n^-)-\langle\Theta w^+,w^+\rangle .
-\]
-\item If $Q<0$, $K$ is transverse to every concave position graph with symmetric slope $B_s\le0$. For $Q>0$ the analogous assertion holds for convex graphs.
-\item Under $\mathrm{IH}(N,k)$:
-\begin{enumerate}[label=(\alph*)]
-\item No open patch of $K$ outside $\cP_0$ with $Q\le0$ at the start of a regular prefix can be contained in a closed non-rich forward mode after that prefix. The same conclusion holds starting at the onset itself. Reverse time and sign for past modes.
-\item On a regular middle chart with the two onset images outside $\cP_0$, no open patch of $K$ is contained in the intersection of a closed forward and a closed backward non-rich mode.
-\end{enumerate}
-\end{enumerate}
-\end{lemma}
+\subsection{Proofs of Lemma~\ref{lem:Q-mono} and Theorem~\ref{thm:master-slim}}
 
-\begin{proof}
+\begin{proof}[Proof of Lemma~\ref{lem:Q-mono}]
+
 The formulas in (1) follow by pairing with the Jacobi transformations $\delta q^+=R\delta q^-$, $\delta v^+=R\delta v^-+\Theta\delta q^+$. The free-flight decrease is $s\|z\|^2$. Containment of a graph tangent space in $TK$ would imply $z=-B_sw$, hence $Q\ge0$ in the concave case. This proves (2).
 
 \emph{A hyperplane pullback.}
@@ -979,19 +1330,8 @@ If strict negativity occurs on any regular continuation, the preceding proof app
 For (b), take the conormal at the middle of the regular prefix chart. If it is negative somewhere use (a) forward on a smaller patch, and if positive somewhere use (a) backward. If it vanishes in the quadratic form throughout, either direction applies by (1) and the hypothesis at the corresponding onset.
 \end{proof}
 
-\begin{proposition}[Signs of singular flow-outs]
-\label{prop:sing-normal}
-At positive free time $s$ on a regular outgoing flow-out of a simple singularity, a unit conormal is $(a,-sa)/\sqrt{1+s^2}$ with $a$ a unit radius normal at tangency or a unit combination of the two contact normals perpendicular to the outgoing velocity at a double collision. Thus $Q=-s/(1+s^2)<0$. On an incoming flow-out at time $-s$ the sign is positive.
-\end{proposition}
-\begin{proof}
-Differentiate $q_s=q_0+sv$ allowing $s$ to vary. Pairing $\delta q_s-s\delta v$ with $a$ kills both the contact displacement and the change of time. The regular parameterizations have full hypersurface rank on the simple strata, and the incoming formula follows by reversal.
-\end{proof}
+\begin{proof}[Proof of Theorem~\ref{thm:master-slim}]
 
-\begin{theorem}[Two-sided slimness]
-\label{thm:master-slim}
-For $(N,k)\ne(2,0)$ under $\mathrm{IH}(N,k)$ there is a slim $F_\sigma$ set $S_1$ in $\intr\widetilde M\setminus\cP_0$ such that outside $S_1$ in this open set there is at most one singularity, simple if present, and every branch is combinatorially rich in at least one direction.
-\end{theorem}
-\begin{proof}
 \emph{Reduction to regular charts.}
 First discard $\cD_2$. On a simple singular flow-out use just the tail going away from the event, starting strictly beyond it on that same side. On each smooth free-flight patch of that branch the conormal has strict sign by Proposition~\ref{prop:sing-normal} and Lemma~\ref{lem:Q-mono}(1). Every later hyperplane pullback is transverse by this sign. On the complement of those intersections, any fixed closed non-rich mode with a regular prefix has empty relative interior by Lemma~\ref{lem:Q-mono}(3)(a), reversing time on an incoming branch. A relatively closed set of empty interior in a hypersurface has ambient codimension at least two by \cite[Proposition~2.15]{Sim2009}, and is ambient-null since it lies in the hypersurface. Countably many charts and onset times suffice. This handles each side without differentiating through the singularity.
 
@@ -1049,142 +1389,13 @@ At the forward onset the velocity germ is therefore invariant under the local ac
 Take $G$ to be any small product box of this global foliation with connected plaques and connected transversal. The equations for $f$ imply by Fubini in straightened coordinates that $f$ is constant almost everywhere on almost every global plaque. Meanwhile $S$ is null on \emph{each} global plaque: it lies in $E_+$, and that plaque is smoothly foliated by the finer forward velocity leaves, on every one of which $E'_+$ is null. In particular the two open sets of the proposed separation project onto open sets covering the transversal. Their projections cannot overlap, since overlap is open and on every plaque in it both sets have positive relative measure. This contradicts connectedness of the transversal, including when it is a point. Thus arbitrarily small boxes have connected complement of $S$. By \cite[Proposition~2.14(iii)]{Sim2009} and ambient nullity, $S$ is slim. Taking the countable covers described at the start and a slim $F_\sigma$ envelope finishes the proof.
 \end{proof}
 
-\section{Box Relative-Velocity Coercivity and Appendix~II Contraction}
-\label{sec:coercivity}
+\section{Neutral spaces and the proof of Proposition~\ref{prop:multi-bounce}}\label{app:neutral}
+This appendix prepares and proves Proposition~\ref{prop:multi-bounce}. The numbers of the statements belong to Section~\ref{sec:ansatz}, and the idea of the proof is explained there.
 
-In~\cite[Appendix~II]{Sim2009}, the uniform lower bound on relative velocities at collisions along a connected collision graph relies on momentum conservation inside every subcluster, which fails in rectangular boxes because wall reflections flip velocity signs. We overcome this via an exact semi-barycentric kinetic energy conservation law for signed clusters.
+\keepnumbers{6}{0}
 
-\subsection{Semi-barycentric kinetic energy conservation and Box Coercivity}
-At a hit $\sigma_\ell=(i_\ell,j_\ell,\eps_\ell)$ write
-\[
- a_\ell=\|\tilde v_{i_\ell}(t_\ell^-)-D_{\eps_\ell}
-                     \tilde v_{j_\ell}(t_\ell^-)\|,
- \qquad D_{\eps}=\operatorname{diag}(\eps_1,\ldots,\eps_k,1,\ldots,1).
-\]
-At regular folded hits this equals the physical relative speed.
-An untilded velocity difference in this section always refers to
-physical velocities, or to the signed difference above up to a
-coordinate reflection. Individual speed norms are unchanged by folding.
-Only the box axes can be unbalanced.
-Let $\emptyset \neq C \subseteq V = \{1,\dots,N\}$ be a ball cluster with total mass $M_C := \sum_{p \in C} m_p$ and $m_{\min}(C) := \min_{p \in C} m_p$. Let $\Sigma = (\sigma_1, \dots, \sigma_n)$ be a finite sequence of non-singular collisions internal to $C$ ($\sigma_\ell = (i_\ell, j_\ell, \eps_\ell)$ with $i_\ell, j_\ell \in C$). Let $U \subseteq \{1,\dots,k\}$ be the set of box axes in which $(G(\Sigma), \eps_s)$ is parity-unbalanced on $C$, and let $B_{\mathrm{ax}} := \{1,\dots,\nu\} \setminus U$ be the complementary set of balanced axes (always containing $\bar{A} = \{k+1,\dots,\nu\}$). For each $s \in B_{\mathrm{ax}}$, fix vertex signs $\tau^{(s)} : C \to \{\pm 1\}$ satisfying $\tau^{(s)}(i_\ell)\tau^{(s)}(j_\ell) = \eps_\ell^{(s)}$ for all $\ell$ (with $\tau^{(s)} \equiv +1$ for $s > k$), and define the signed velocities and barycentric signed velocities
-\[
-  w_p^{(s)}(t) := \tau^{(s)}(p)\,\tilde{v}_p^{(s)}(t), \qquad \bar{w}_C^{(s)}(t) := \frac{1}{M_C}\sum_{p \in C} m_p w_p^{(s)}(t).
-\]
-Define the \emph{semi-barycentric velocity vector} $\hat{w}_{p, (C, U)}(t) \in \R^\nu$ ($p \in C$) coordinate-wise by
-\[
-  \hat{w}_{p, (C, U)}^{(s)}(t) := \begin{cases} \tilde{v}_p^{(s)}(t) & \text{if } s \in U, \\ w_p^{(s)}(t) - \bar{w}_C^{(s)}(t) & \text{if } s \in B_{\mathrm{ax}}, \end{cases}
-\]
-and the \emph{semi-barycentric kinetic energy}
-\[
-  \cE_{C, U}(t) := \frac{1}{2}\sum_{p \in C} m_p \|\hat{w}_{p, (C, U)}(t)\|^2.
-\]
+\subsection{Neutral spaces for arbitrary masses}
 
-\begin{lemma}[Exact Conservation of Semi-Barycentric Kinetic Energy]
-\label{lem:semi-bary}
-Suppose that on $[t_0, t_f]$, the balls in $C$ have no collisions with $V \setminus C$, and every internal collision $\sigma_\ell = (i_\ell, j_\ell, \eps_\ell)$ satisfies $\tau^{(s)}(i_\ell)\tau^{(s)}(j_\ell) = \eps_\ell^{(s)}$ for all $s \in B_{\mathrm{ax}}$. Then:
-\begin{enumerate}[label=(\arabic*)]
-  \item For every $s \in B_{\mathrm{ax}}$, $\bar{w}_C^{(s)}(t)$ is constant on $[t_0, t_f]$.
-  \item $\cE_{C, U}(t) = \frac{1}{2}\sum_{p \in C} m_p \|\tilde{v}_p(t)\|^2 - \frac{1}{2} M_C \sum_{s \in B_{\mathrm{ax}}} (\bar{w}_C^{(s)}(t))^2$ is constant on $[t_0, t_f]$.
-  \item If $\|\hat{w}_{p, (C, U)}(t_*)\| \le \Lambda$ for every $p \in C$ at some $t_* \in [t_0, t_f]$, then we have $\|\hat{w}_{p, (C, U)}(t)\| \le \sqrt{M_C / m_{\min}(C)}\,\Lambda$ for every $p \in C$ and all $t \in [t_0, t_f]$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(1)~In unfolded coordinates, wall reflections leave every $\tilde{v}_p(t)$ invariant. At an internal collision $\sigma = (i, j, \eps)$ and $s \in B_{\mathrm{ax}}$, $m_i \Delta\tilde{v}_i^{(s)} + m_j \eps^{(s)}\Delta\tilde{v}_j^{(s)} = 0$; multiplying by $\tau^{(s)}(i)$ and using $\tau^{(s)}(i)\eps^{(s)} = \tau^{(s)}(j)$ gives $m_i \Delta w_i^{(s)} + m_j \Delta w_j^{(s)} = 0$, so $\bar{w}_C^{(s)}$ is invariant.
-
-(2)~Expanding $(w_p^{(s)} - \bar{w}_C^{(s)})^2$ and using $(w_p^{(s)})^2 = (\tilde{v}_p^{(s)})^2$ and $\sum_{p \in C} m_p w_p^{(s)} = M_C \bar{w}_C^{(s)}$ gives the Pythagorean identity; both total cluster energy and $\bar{w}_C^{(s)}$ are constant.
-
-(3)~For any $t \in [t_0, t_f]$ and $p \in C$, $\frac{1}{2} m_{\min}(C)\|\hat{w}_{p,(C,U)}(t)\|^2 \le \cE_{C,U}(t) = \cE_{C,U}(t_*) \le \frac{1}{2} M_C \Lambda^2$.
-\end{proof}
-
-\begin{theorem}[Box Generalized Proposition~A.9]
-\label{thm:box-propA9}
-Let $m_{\min} := \min_{1 \le p \le N} m_p$, and $\mu_{\mathrm{ratio}} := \sqrt{M_{\mathrm{tot}}/m_{\min}} \ge 1$. Define $\{K_D\}_{D \ge 1}$ recursively by $K_1 := 0$ and $K_D := \mu_{\mathrm{ratio}}(3K_{D-1} + 1)$ ($D \ge 2$), so that
-\[
-  K_D = \mu_{\mathrm{ratio}}\,\frac{(3\mu_{\mathrm{ratio}})^{D-1} - 1}{3\mu_{\mathrm{ratio}} - 1} \le (3\mu_{\mathrm{ratio}})^{D-1}.
-\]
-Let $\emptyset \neq C \subseteq V$ and $U \subseteq \{1,\dots,k\}$. Suppose an isolated orbit segment of $C$ on $[t_0, t_f]$ has a non-singular internal collision sequence $\Sigma = (\sigma_1, \dots, \sigma_n)$ that is connected on $C$, has unbalanced box-axis set $U$, and satisfies $a_\ell \le a$ for all $\ell = 1,\dots,n$. Then with $D := |C| + |U|$,
-\[
-  \|\hat{w}_{p, (C, U)}(t)\| \le K_D\, a \qquad (\forall\, p \in C,\; \forall\, t \in [t_0, t_f]),
-\]
-and at the critical time $t_m^-$ where $(C, U)$ first forms, $\|\hat{w}_{p, (C, U)}(t_m^-)\| \le (3K_{D-1} + 1)\,a$ for all $p \in C$ ($D \ge 2$).
-\end{theorem}
-
-\begin{proof}
-We induct strongly on the rank $D = |C| + |U| \ge 1$. For $D = 1$, $|C| = 1$ and $U = \emptyset$, so $\hat{w}_{p, (C,\emptyset)} \equiv 0 = K_1 a$.
-
-For $D \ge 2$, we have $|C| \ge 2$ and $n \ge 1$. Let $m \in \{1,\dots,n\}$ be the minimal index such that the prefix $\Sigma_m = (\sigma_1, \dots, \sigma_m)$ is connected on $C$ and has unbalanced box-axis set $U$, with $\sigma_m = (i, j, \eps_m)$ at time $t_m$.
-
-\smallskip
-\noindent\textbf{Case 1 ($\Sigma_{m-1}$ is disconnected on $C$):} Then $\Sigma_{m-1}$ has exactly two connected components $C = C_1 \sqcup C_2$ ($i \in C_1, j \in C_2$) with unbalanced box-axis sets $U_1, U_2$ satisfying $U = U_1 \cup U_2$ (as the bridge $\sigma_m$ lies on no cycle) and ranks $D_q := |C_q| + |U_q| \le D - 1$. By the induction hypothesis on $[t_0, t_m^-]$, $\|\hat{w}_{p, (C_q, U_q)}(t_m^-)\| \le K_{D_q} a$ for all $p \in C_q$. Glue $\tau_1^{(s)}, \tau_2^{(s)}$ on $s \in B_{\mathrm{ax}}$ so $\tau^{(s)}(i)\tau^{(s)}(j) = \eps_m^{(s)}$. For any $p \in C_1$ and every coordinate $s \in \{1,\dots,\nu\}$, checking the three axis classes $s \in U_1$, $s \in U_2 \setminus U_1$ (writing $w_{p,C_1}^{(s)} = (w_{p,C_1}^{(s)} - w_{i,C_1}^{(s)}) + (w_{i,C_1}^{(s)} - \tau_1^{(s)}(i)\eps_m^{(s)}\tilde{v}_j^{(s)}) + \tau_1^{(s)}(i)\eps_m^{(s)}\tilde{v}_j^{(s)}$), and $s \in B_{\mathrm{ax}}$ (using $\bar{w}_C^{(s)} = \frac{M_{C_1}}{M_C}\bar{w}_{C_1}^{(s)} + \frac{M_{C_2}}{M_C}\bar{w}_{C_2}^{(s)}$) yields
-\[
-  |\hat{w}_{p, (C, U)}^{(s)}(t_m^-)| \le |\hat{w}_{p, (C_1, U_1)}^{(s)}| + |\hat{w}_{i, (C_1, U_1)}^{(s)}| + |v_i^{(s)} - v_j^{(s)}| + |\hat{w}_{j, (C_2, U_2)}^{(s)}|.
-\]
-Minkowski's inequality over $s = 1,\dots,\nu$ gives $\|\hat{w}_{p, (C, U)}(t_m^-)\| \le (2K_{D_1} + K_{D_2} + 1)a \le (3K_{D-1} + 1)a$, and symmetrically for $p \in C_2$.
-
-\smallskip
-\noindent\textbf{Case 2 ($\Sigma_{m-1}$ is already connected on $C$):} Let $U' \subsetneq U$ be the unbalanced box-axis set of $\Sigma_{m-1}$, so $D' := |C| + |U'| \le D - 1$ and $\|\hat{w}_{p, (C, U')}(t_m^-)\| \le K_{D'} a$. For every newly unbalanced axis $s \in U \setminus U'$, breaking balance forces $\eps_m^{(s)} = -\tau^{(s)}(i)\tau^{(s)}(j)$, whence $|w_i^{(s)} + w_j^{(s)}| = |\tilde{v}_i^{(s)} - \eps_m^{(s)}\tilde{v}_j^{(s)}| = |v_i^{(s)} - v_j^{(s)}|$. Solving $\bar{w}_C^{(s)} = \frac{1}{2}(w_i^{(s)} + w_j^{(s)}) - \frac{1}{2}\hat{w}_{i,(C,U')}^{(s)} - \frac{1}{2}\hat{w}_{j,(C,U')}^{(s)}$ yields, in every coordinate $s \in \{1,\dots,\nu\}$,
-\[
-  |\hat{w}_{p, (C, U)}^{(s)}(t_m^-)| \le |\hat{w}_{p, (C, U')}^{(s)}| + \frac{1}{2}|\hat{w}_{i, (C, U')}^{(s)}| + \frac{1}{2}|\hat{w}_{j, (C, U')}^{(s)}| + \frac{1}{2}|v_i^{(s)} - v_j^{(s)}|.
-\]
-Minkowski's inequality gives $\|\hat{w}_{p, (C, U)}(t_m^-)\| \le (2K_{D'} + \frac{1}{2})a \le (3K_{D-1} + 1)a$.
-
-In both cases, Lemma~\ref{lem:semi-bary}(3) propagates $\|\hat{w}_{p, (C, U)}(t_m^-)\| \le (3K_{D-1} + 1)a$ to $\|\hat{w}_{p, (C, U)}(t)\| \le \mu_{\mathrm{ratio}}(3K_{D-1} + 1)a = K_D a$ for all $t \in [t_0, t_f]$.
-\end{proof}
-
-\begin{corollary}[Box Relative-Velocity Coercivity]
-\label{cor:box-coercivity}
-With the constants of Theorem~\ref{thm:box-propA9}, on any normalized ($E = 1/2$, zero periodic momentum) non-singular orbit segment $\widetilde{S}^{[t_0, t_f]} x_0$ in $C = [0, L_1] \times \dots \times [0, L_k] \times \T^{\nu-k}$ ($L_s > 2r$) whose collision graph is connected and parity-unbalanced in every box axis $s \in \{1,\dots,k\}$, there exists a ball-ball collision $\sigma_\ell = (i_\ell, j_\ell, \eps_\ell)$ at time $t_\ell \in [t_0, t_f]$ with
-\[
-  a_\ell \ge G(m_1, \dots, m_N; k) := \frac{1}{\sqrt{M_{\mathrm{tot}}}\,(3K_{N+k-1} + 1)} \ge \frac{1}{2\sqrt{M_{\mathrm{tot}}}\,(3\sqrt{M_{\mathrm{tot}}/m_{\min}})^{N+k-2}} > 0.
-\]
-\end{corollary}
-
-\begin{proof}
-Apply Theorem~\ref{thm:box-propA9} with $C = V$ and $U = \{1,\dots,k\}$ ($D = N + k \ge 2$). Then $B_{\mathrm{ax}} = \bar{A}$ has $\bar{w}_V^{(s)} = 0$, so $\|\hat{w}_{p,(V,U)}\| = \|v_p\|$. If $a := \max_\ell a_\ell < G$, then $\|\hat{w}_{p,(V,U)}(t_m^-)\| < M_{\mathrm{tot}}^{-1/2}$ for all $p$, giving $\frac{1}{2} = \frac{1}{2}\sum m_p \|v_p(t_m^-)\|^2 < \frac{1}{2} M_{\mathrm{tot}} \cdot M_{\mathrm{tot}}^{-1} = \frac{1}{2}$, contradiction.
-\end{proof}
-
-\subsection{Box Curvature Kick and Appendix~II Contraction Theorem}
-\begin{lemma}[Box Curvature Kick --- Explicit Proof of {\cite[Lemma~A.7]{Sim2009}}]
-\label{lem:curv-kick}
-Let $x_0 = (\tilde{q}_0, \tilde{v}_0^-) \in \partial\widetilde{M}$ be the incoming representative of a single transverse collision
-with exactly one active lift on $\partial C_{i,j,\eps}$ (say $(i,j)=(1,2)$) having a non-singular backward orbit (so its unstable curvature operator $B^u(x_0) \ge 0$ is well-defined), with diagonal parity reflection matrix $D_\eps := \operatorname{diag}(\eps_1,\dots,\eps_k, 1,\dots,1)$, relative velocity $u_{\mathrm{rel}} := \tilde{v}_1^- - D_\eps \tilde{v}_2^-$, outward radial unit vector in relative coordinates $\hat{y} \in S^{\nu-1}$, and acute collision angle $\varphi_0 \in [0, \pi/2)$ between $u_{\mathrm{rel}}^+$ and $\hat{y}$. Choose $\hat{w} \in S^{\nu-1}$ with $\hat{w} \perp u_{\mathrm{rel}}$ and $\hat{w} \in \spn\{u_{\mathrm{rel}}, \hat{y}\}$ when independent (in a head-on collision any perpendicular
-unit vector suffices), and set $\delta\tilde{q}_0^- := \Phi_{12}(\hat{w}) := (m_1 m_2(m_1+m_2))^{-1/2}(m_2\hat{w}, -m_1 D_\eps \hat{w}, 0,\dots,0) \in L_{1,2,\eps}$ and $\delta\tilde{v}_0^- := B^u(x_0)\delta\tilde{q}_0^-$. Then $\delta\tilde{q}_0^- \perp \tilde{v}_0^-$, $\|\delta\tilde{q}_0^-\| = 1$, and
-\[
-  \frac{\langle \delta\tilde{q}_0^+, \delta\tilde{v}_0^+ \rangle}{\|\delta\tilde{q}_0^+\|^2} \ge \frac{\|u_{\mathrm{rel}}\|}{r\cos\varphi_0} \ge \frac{\|u_{\mathrm{rel}}\|}{r}.
-\]
-\end{lemma}
-
-\begin{proof}
-Direct calculation confirms $\Phi_{12} : \R^\nu \to L_{1,2,\eps} \subset \cZ$ is a linear isometry with $\langle \Phi_{12}(\xi), \tilde{v}_0^- \rangle = \sqrt{\mu_{12}}\langle \xi, u_{\mathrm{rel}} \rangle$ ($\mu_{12} := m_1 m_2 / (m_1 + m_2)$). The cylinder has radius $R_{12} = 2r\sqrt{\mu_{12}}$, inner unit normal $\Phi_{12}(\hat{y})$, and collision cosine $\cos\varphi = \sqrt{\mu_{12}}\|u_{\mathrm{rel}}\|\cos\varphi_0 > 0$. Since $|\langle \hat{w}, \hat{y} \rangle| = \sin\varphi_0$, projecting $V\delta\tilde{q}_0^- = \Phi_{12}(\hat{w}) + \frac{\langle \hat{w}, \hat{y} \rangle}{\cos\varphi}\tilde{v}_0^-$ onto $L_{1,2,\eps}$ yields squared norm $1 + \tan^2\varphi_0 = \cos^{-2}\varphi_0$. By the reflection formula~\cite[(A.4)]{Sim2009} and $B^u \ge 0$,
-\[
-  \langle \delta\tilde{q}_0^+, \delta\tilde{v}_0^+ \rangle \ge 2\cos\varphi \cdot \frac{1}{R_{12}} \cdot \frac{1}{\cos^2\varphi_0} = \frac{2\sqrt{\mu_{12}}\|u_{\mathrm{rel}}\|\cos\varphi_0}{2r\sqrt{\mu_{12}}\cos^2\varphi_0} = \frac{\|u_{\mathrm{rel}}\|}{r\cos\varphi_0}. \qedhere
-\]
-\end{proof}
-
-We write $\|(\delta q,\delta v)\|_q=\|\delta q\|$.
-The stable graph $E^s$ on the orthogonal section is the monotone
-limit of the backward flat terminal graphs, as in
-Lemma~\ref{lem:duality-ht}. Use the reversed definition for $E^u$.
-\begin{theorem}[Box Appendix~II Contraction Theorem]
-\label{thm:box-appII}
-Under Hypothesis~(H), for every $x_0 \in \intr\widetilde{M}$ whose non-singular forward orbit $\widetilde{S}^{(0,\infty)} x_0$ contains infinitely many consecutive box-rich collision blocks and every $L > 0$, there exist a non-collision time $t > 0$ and a nonzero $(\delta\tilde{q}_0, \delta\tilde{v}_0) \in E^s(x_0)$ with $\|D\widetilde{S}^t(\delta\tilde{q}_0, \delta\tilde{v}_0)\| < L^{-1}\|(\delta\tilde{q}_0, \delta\tilde{v}_0)\|$.
-\end{theorem}
-
-\begin{proof}
-Time-reverse to $-x_0$, pick a box-rich block before $-T_L$ (with $1 + \frac{T_L}{r} G > L\sqrt{1 + 4\eps_0^{-2}}$), apply Corollary~\ref{cor:box-coercivity} and Lemma~\ref{lem:curv-kick} to obtain curvature kick $\ge G/r$ at $-t_0 \le -T_L$, apply~\cite[Prop.~A.5]{Sim2009} for $q$-expansion $\ge 1 + \frac{t_0}{r}G$, step back within $[-t_0 - N_0\eps_0, -t_0]$ to a time $-t$ at distance $\ge \eps_0/2$ from all collisions (by Proposition~\ref{prop:isometry-bfk}(2), where $\|B^u\| \le 2/\eps_0$), and reverse time back.
-\end{proof}
-
-\section{Singular flow-outs and the forward sufficiency problem}
-\label{sec:ansatz}
-
-We separate the measure question on the singular section from a finite
-word problem. The latter concerns the first rise of a neutral dimension
-above its generic value. We exclude coincidence
-with a singular flow-out by varying the collision times and comparing
-the endpoint velocities.
-
-\subsection{Arbitrary-mass unfolded formalism and exact dual neutral space}
 For each unfolded symbol $e_l = (i(l), j(l), \eps(l))$, define the relative velocity projection $R_l : \cZ \to \R^\nu$ by $(R_l w)^{(s)} := w_{i(l)}^{(s)} - \eps(l)_s w_{j(l)}^{(s)}$ ($s = 1,\dots,\nu$) and reduced mass $\mu_l := \frac{m_{i(l)} m_{j(l)}}{m_{i(l)} + m_{j(l)}}$.
 
 \begin{lemma}[Relative lifts and their Gram operators]
@@ -1193,7 +1404,7 @@ For every $u, w \in \cZ$ and $z \in \R^\nu$:
 \begin{enumerate}[label=(\arabic*)]
   \item $\ker R_l = A_{e_l} = L_{e_l}^\perp$, and $\iota_l : \R^\nu \xrightarrow{\sim} L_{e_l}$ defined by $\iota_l(z) := \mu_l \sum_{s=1}^\nu z^{(s)} u_{e_l}^{(s)}$ satisfies $R_l(\iota_l(z)) = z$, $\iota_l(R_l w) = P_{L_{e_l}} w$, and $\langle u, P_{L_{e_l}} w \rangle = \mu_l \langle R_l u, R_l w \rangle_{\R^\nu}$.
   \item Every orthogonal reflection $g_l \in \cP_l \cong \RP^{\nu-1}$ across a tangent hyperplane $H_l \supset A_{e_l}$ with unit collision normal $\omega_l \in S^{\nu-1}$ acts by $g_l(w) = w + \iota_l(\rho_{\omega_l}(R_l w) - R_l w)$ ($\rho_{\omega_l}(z) := z - 2\langle \omega_l, z \rangle \omega_l$). Thus $g_l|_{A_{e_l}} = \id$, and $R_l(g_l w) = \rho_{\omega_l}(R_l w)$ is an ordinary Euclidean reflection in $\R^\nu$ independent of the masses.
-  \item \emph{(Coordinate-Diagonal Gram Operator Trichotomy):} For any two symbols $e_a = (i_a, j_a, \eps_a)$ and $e_b = (i_b, j_b, \eps_b)$, the composition $R_b \circ \iota_a : \R^\nu \to \R^\nu$ is coordinate-diagonal:
+  \item \emph{(Products of two projections):} For any two symbols $e_a = (i_a, j_a, \eps_a)$ and $e_b = (i_b, j_b, \eps_b)$, the composition $R_b \circ \iota_a : \R^\nu \to \R^\nu$ is coordinate-diagonal:
   \begin{itemize}
     \item If $\{i_a, j_a\} \cap \{i_b, j_b\} = \emptyset$, then $R_b \circ \iota_a = 0$.
     \item If $\{i_a, j_a\} \cap \{i_b, j_b\} = \{p\}$ (distinct pairs sharing one ball), then $(R_b \circ \iota_a)(z)_s = \sigma_{a,b}(s)\frac{\mu_a}{m_p} z_s$ ($\sigma_{a,b}(s) \in \{\pm 1\}$), so $R_b \circ \iota_a = \frac{\mu_a}{m_p} D_\sigma$ ($D_\sigma \in O(\nu)$) is a scalar multiple of an orthogonal map.
@@ -1213,7 +1424,7 @@ coordinate by coordinate gives (3), with indices ordered within each pair.
 Let $\Sigma = (e_1, \dots, e_n)$ be a finite collision sequence on an open ball $U_0 \subset \widetilde{M}$, with virtual velocity space $\cM_n := S^{d-1} \times \prod_{l=1}^n \cP_l$, natural projection $\Pi : U_0 \to \cM_n$, $\Pi(x) = (V_0(x); g_1(x), \dots, g_n(x))$, $G_{a \to b} := g_b \cdots g_{a+1} \in O(\cZ)$, and $V_l := G_{0 \to l} V_0$. For the virtual neutral equations we restrict to nonzero relative
 velocities at all listed hits. Following~\cite[\S2]{Sim2013}, for $0 \le m \le n$, define the virtual neutral space $N_0(V_0; g_1,\dots,g_m) := \{w \in \cZ : R_l(G_{0\to l-1} w) \parallel R_l(V_{l-1})\ \forall\, 1 \le l \le m\}$ (with empty-prefix convention $N_0(\emptyset) := \cZ$), its time-$m$ image $N_m(V_0; g_1,\dots,g_m) := G_{0\to m}(N_0(V_0; g_1,\dots,g_m))$, and its pointwise dimension $\Delta_m:=\dim N_m$. At a physical point we write $\Delta_m(x)$, and denote the minimum on a connected regular word chart $U$ by $d_m$. This minimum holds off a proper real analytic subset by the minor description of the neutral equations. We write $N_j^{[m]}$ for the neutral space of the prefix through $m$, measured just after $j\le m$, whenever the prefix is ambiguous.
 
-\begin{lemma}[Exact $K_0$-Splitting and Dual Neutral Subspace Formula]
+\begin{lemma}[Duality for the neutral space]
 \label{lem:dual-neutral}
 Fix $m \in \{1,\dots,n\}$ and $(V_0; g_1, \dots, g_n) \in \cM_n$ with $R_l(V_{l-1}) \neq 0$ for all $l$.
 \begin{enumerate}[label=(\arabic*)]
@@ -1221,7 +1432,7 @@ Fix $m \in \{1,\dots,n\}$ and $(V_0; g_1, \dots, g_n) \in \cM_n$ with $R_l(V_{l-
   \[
     N_{m-1}^{[m]} = K_0 \oplus \R V_{m-1} \qquad \text{and} \qquad N_m(V_0; g_1, \dots, g_m) = K_0 \oplus \R V_m.
   \]
-  \item For $V \in \cZ \setminus K_0$ and $g = (g_{m+1}, \dots, g_n) \in \prod_{l=m+1}^n \cP_l$ with nonzero relative velocities throughout the suffix, set $\widetilde{L}_l^{(m)}(g) := G_{m \to l-1}^{-1}(L_{e_l}) \subset \cZ$. Then the suffix neutral space $N_{\mathrm{suf}}(V; g) := N_m^{(m+1..n)}(V; g_{m+1}, \dots, g_n)$ satisfies the exact orthogonal duality
+  \item For $V \in \cZ \setminus K_0$ and $g = (g_{m+1}, \dots, g_n) \in \prod_{l=m+1}^n \cP_l$ with nonzero relative velocities throughout the suffix, set $\widetilde{L}_l^{(m)}(g) := G_{m \to l-1}^{-1}(L_{e_l}) \subset \cZ$. Then the suffix neutral space $N_{\mathrm{suf}}(V; g) := N_m^{(m+1..n)}(V; g_{m+1}, \dots, g_n)$ satisfies the orthogonal duality
   \[
     \bigl(N_{\mathrm{suf}}(V; g)\bigr)^\perp = W_{\mathrm{suf}}(V; g) := \sum_{l=m+1}^n \bigl(\widetilde{L}_l^{(m)}(g) \cap V^\perp\bigr).
   \]
@@ -1234,9 +1445,9 @@ Fix $m \in \{1,\dots,n\}$ and $(V_0; g_1, \dots, g_n) \in \cM_n$ with $R_l(V_{l-
 (2)~$u \in N_{\mathrm{suf}}(V; g)$ iff for all $l > m$, $R_l(G_{m \to l-1} u) \parallel R_l(G_{m \to l-1} V)$, iff (by Lemma~\ref{lem:iso-lift}(1)) $G_{m \to l-1} u \perp (L_{e_l} \cap (G_{m \to l-1} V)^\perp)$, iff $u \perp \widetilde{L}_l^{(m)}(g) \cap V^\perp$. Since $V \in N_{\mathrm{suf}}(V; g) \setminus K_0$, $\dim((K_0 \oplus \R V) \cap N_{\mathrm{suf}}(V; g)) \ge 2 \iff K_0 \cap W_{\mathrm{suf}}(V; g)^\perp \neq \{0\} \iff P_{K_0}(W_{\mathrm{suf}}(V; g)) \subsetneq K_0$.
 \end{proof}
 
-\subsection{Two distinctions concerning the determination of neutral rank}
+\subsection{Two examples on the neutral rank}
 
-The following examples concern inferences that might be drawn from the
+The two examples in this subsection are not used later. They concern inferences that might be drawn from the
 critical-index construction of~\cite[\S2]{Sim2013}. Its physical leaves
 keep the impact normals and relative velocity directions fixed. In the
 virtual space one may instead change individual reflections freely.
@@ -1247,7 +1458,7 @@ $(12,13,13,23)$. Write $a=v_{12}(t_1^+)$ and use $v_{ij}=v_i-v_j$.
 Generically the neutral dimensions through the first three hits are
 $3,2,2$. Indeed after the second hit the neutral space is spanned by
 $V_2$ and $(a,-2a,a)/3$, and the third hit fixes this latter vector.
-Loss of rank at the fourth hit is the condition
+Loss of rank at the fourth hit is the following condition, which should be compared with the example after \cite[Proposition~2.14]{Sim2013}:
 \[
                 v_{13}(t_2^-)+v_{13}(t_3^+) \parallel a .
 \]
@@ -1533,10 +1744,10 @@ Shift the clock to the new singularity, so
 $T_i=t_i-s(c_i(y)-c_*(y))>0$ are increasing for small $s$.
 In this clock $a+b+\sum_i T_i j_i(s)=0$. Eliminating $b$ from
 \eqref{eq:shift-back} gives on $\bigoplus_i W_i$ the system
-\[
+\begin{equation}\label{eq:impulse-system}
  (\Theta_i|_{W_i})^{-1}j_i(s)
  +P_{W_i}\sum_r \min(T_i,T_r)j_r(s)=-P_{W_i}a .
-\]
+\end{equation}
 Its matrix is $A+sB$ with $A$ positive definite and $B$ symmetric.
 Indeed the second term has quadratic form
 $\sum_i(T_i-T_{i-1})\|\sum_{r\ge i}j_r\|^2$, where $T_0=0$.
@@ -1546,13 +1757,8 @@ It is polynomial, hence constant. Taking the linear coefficient
 of $a+b+\sum_i T_i j_i=0$ proves~\eqref{eq:shift-balance}.
 \end{proof}
 
-\begin{proposition}[Non-coincidence]\label{prop:multi-bounce}
-No open part of a simple past singular flow-out on a connected
-regular word chart can be contained in $\{\Delta_n>d_n\}$,
-provided the word starts in the very first free flight after
-that singularity, with no intervening hit.
-\end{proposition}
-\begin{proof}
+\begin{proof}[Proof of Proposition~\ref{prop:multi-bounce}]
+
 Suppose otherwise and apply Lemmas~\ref{lem:phys-crit}--\ref{lem:shift-impulses}
 with the shortening convention above. Differentiate
 \eqref{eq:shift-back} along the position translation by $sy$.
@@ -1567,8 +1773,7 @@ $\eta_i=j_i$, $\dot V_0=-Z=-\sum_i j_i$ preserves both $V_m$ and
 $N_m$ to first order. By Lemma~\ref{lem:fixed-end-rank} it is tangent
 to an actual local fiber of $(V_m,N_m)$. This fiber lies in the
 virtual zero set by Lemma~\ref{lem:endpoint-truncation}(a). Therefore
-$0=dF=-a\cdot Z$. But pairing the positive definite system in
-Lemma~\ref{lem:shift-impulses} at $s=0$ with $j$ yields
+$0=dF=-a\cdot Z$. But pairing the positive definite system~\eqref{eq:impulse-system} at $s=0$ with $j$ yields
 \[
  -a\cdot Z=\sum_i j_i\cdot(\Theta_i|_{W_i})^{-1}j_i+
  \sum_i(t_i-t_{i-1})\left\|\sum_{r\ge i}j_r\right\|^2>0
@@ -1579,26 +1784,13 @@ on the endpoint image, irrespective of the orders of vanishing of
 the neutral minors.
 \end{proof}
 
-\subsection{Surface measure on the non-rich tails}
+\keepnumbers{\thesection}{0}
 
-Work in countably many regular charts from a simple outgoing
-flow-out to a rational onset time for an exact forward mode
-$\cM=\cM_+$. By Proposition~\ref{prop:sing-normal} and
-Lemma~\ref{lem:Q-mono}(1), the transported hypersurface $K$ is
-analytic with strictly negative $Q$. Thus intersections with velocity
-hyperplanes or zero internal speeds are surface-null, by transversality
-or dimension. We can take all internal speeds positive. The empty
-alphabet gives a null set by the free-ray argument of
-\S\ref{sec:induction}, including the pair resonances for two balls.
-The regular chart maps preserve surface-null sets in both directions.
+\section{Surface measure on the non-rich tails}\label{app:tails}
+This appendix contains the proofs of Lemmas~\ref{lem:mode-projection}--\ref{lem:connected-tail}. The notation is that of Section~\ref{sec:ansatz}.
 
-\begin{lemma}[Projection onto the internal factors]\label{lem:mode-projection}
-Suppose the restriction to $K$ of each individual projection onto a
-normalized internal factor of \S\ref{subsec:reduced-dynamics} is a
-submersion. Then the points in this chart realizing the mode have
-surface measure zero in $K$.
-\end{lemma}
-\begin{proof}
+\begin{proof}[Proof of Lemma~\ref{lem:mode-projection}]
+
 Use the product coordinates of \S\ref{subsec:reduced-dynamics}, with
 horizontal local lifts in position, so smooth volume is equivalent to
 product volume. By submersivity and the induction hypothesis, at surface
@@ -1649,20 +1841,8 @@ measure. Integrating proves the assertion. This uses no absolute
 continuity assertion for a foliation restricted to $K$.
 \end{proof}
 
-The rank of each restricted projection is maximal off an analytic
-surface-null subset unless it is deficient throughout a connected
-patch. In the latter case the kernel of the ambient projection is
-tangent to $K$. In local product coordinates $K$ is then the full
-inverse image of a hypersurface in that one normalized factor, by
-the constant rank theorem. This case can occur for at most one
-factor, since the corresponding ambient coordinate projections
-are independent.
+\begin{proof}[Proof of Lemma~\ref{lem:disconnected-tail}]
 
-\begin{lemma}[Disconnected tails]\label{lem:disconnected-tail}
-If $\cM$ has at least two clusters, the set in $K$ realizing $\cM$
-has zero surface measure.
-\end{lemma}
-\begin{proof}
 By Lemma~\ref{lem:mode-projection} we need only the full inverse image
 case. Denote by $A$ the cluster containing the distinguished factor
 and take any other cluster $B$. Undo the overall speed normalization
@@ -1720,25 +1900,15 @@ a fraction $1-\rho$ of every such interval. Lebesgue differentiation
 gives nullity in $s$, and Fubini gives the required surface nullity.
 \end{proof}
 
-\paragraph{The connected case.}
-We now prove the following property of a smaller
-system, with velocity normalized in that system and position sets
-taken in its admissible interior.
-\begin{quote}
-$\mathrm{(T)}$ On each simple outgoing singular flow-out, surface-almost
-every regular forward orbit with a finite sufficient forward window
-visits each nonempty open position set at arbitrarily large times.
-\end{quote}
-It suffices to test a countable basis. This assertion concerns the
-actual flow, without deleting any of its collisions or prescribing a
-fictitious history. It is stronger than ambient ergodicity alone.
+\subsection{Proof of property $(\mathrm T)$}
+\keepnumbers{6}{12}
 
 The next two lemmas prove this property. Compare the transversal
 arguments of \cite[proof of Theorem~6.1, pp.~545--546]{Sim1992I}
 and \cite[proof of Lemma~5.1]{Sim1999}. We use only finite-time
 fields for the trace on the singular surface. The Jacobi length
 estimate \eqref{eq:unsync-q} and semialgebraic tube estimate
-\eqref{eq:cad-collar} used here and in Section~\ref{sec:induction}
+\eqref{eq:cad-collar} used in Appendices~\ref{app:slim} and~\ref{app:tails}
 are elementary auxiliary estimates in the proof of
 Theorem~\ref{thm:closed-wall}. Neither estimate uses its ergodic
 hypotheses or its conclusion.
@@ -2135,12 +2305,10 @@ $\mathrm{(T)}$ in each smaller system under the induction hypothesis.
 The free observation time can be chosen in the initial flight
 strictly before the first hit of the sufficient window.
 
-\begin{lemma}[Reduction to smaller singular sections]\label{lem:connected-tail}
-Assume $\mathrm{(T)}$ for the strictly smaller systems. On a simple
-outgoing singular flow-out the set of regular non-sufficient forward
-orbits with a connected non-rich exact tail mode is surface-null.
-\end{lemma}
-\begin{proof}
+\subsection{Proof of Lemma~\ref{lem:connected-tail}}
+
+\begin{proof}[Proof of Lemma~\ref{lem:connected-tail}]
+
 We may discard a surface-null set so that \emph{each full prefix
 starting just after the singularity} has its generic neutral dimension.
 In fact on each of countably many regular prefix charts the exceptional
@@ -2250,102 +2418,15 @@ times, exactly as in Lemma~\ref{lem:disconnected-tail}, proves nullity.
 The finite local covering does not affect any of these null statements.
 \end{proof}
 
-\subsection{Passage to the singular section}
+\keepnumbers{\thesection}{0}
 
-\begin{theorem}[Forward sufficiency]\label{thm:box-ansatz}
-Assume (H) and $\mathrm{IH}(N,k)$, with $(N,k)\ne(2,0)$.
-Then $\nu_1$-almost every simple outgoing singular state has a
-regular and sufficient forward orbit. The backward assertion
-follows by time reversal.
-\end{theorem}
-\begin{proof}
-Use countably many smooth charts of the simple outgoing section,
-each with a short positive interval of collision-free times.
-The map $(z,t)\mapsto\widetilde S^t z$ onto the corresponding
-hypersurface has rank $2d-2$ by Proposition~\ref{prop:sing-normal}.
-The section measure times Lebesgue measure is locally equivalent
-to the induced surface measure. Thus a positive-measure section
-exception persists in a flow-out chart. Finite future cuts on a
-regular branch have the opposite conormal sign by
-Lemma~\ref{lem:Q-mono}(1) and Proposition~\ref{prop:sing-normal}.
-Their intersections with this chart are surface-null, as are the
-strata of ambient codimension at least two. A countable cover by
-finite words removes all subsequent singularities up to a null set.
+\section{The separating hypersurface and the flow properties}\label{app:wall}
+This appendix contains the proofs of Theorem~\ref{thm:closed-wall} and of the statement in Remark~\ref{rem:closed-wall-general}, and it completes the proof of Theorem~\ref{thm:complete-induction}. In the first two proofs the word ``wall'' means the hypersurface $J$ in the phase space, and not a wall of the container.
 
-By Lemmas~\ref{lem:mode-projection} and~\ref{lem:disconnected-tail}
-and Lemma~\ref{lem:connected-tail}, we need only treat rich regular orbits.
-Each contains a finite rich block as in
-Corollary~\ref{cor:rich-suff}. On a regular chart for the whole prefix
-through this block the minimum neutral dimension is one, since adding
-hits cannot undo sufficiency. If forward non-sufficiency has positive
-surface measure, one such chart has a positive-measure subset where
-the neutral equations fail to have maximal rank. Their maximal minors
-are analytic. Restricting them to the connected analytic flow-out
-patch gives identical vanishing there. This contradicts Proposition~\ref{prop:multi-bounce}.
-\end{proof}
+\subsection{The layer beside a separating hypersurface}
 
-\section{Closed-Wall BFK Localization and Completion of the Main Theorem}
-\label{sec:mainlemma}
+\begin{proof}[Proof of Theorem~\ref{thm:closed-wall}]
 
-\subsection{Contraction and transversality}
-We distinguish contraction along some direction, as in
-Theorem~\ref{thm:box-appII}, from contraction per unit displacement
-across a hypersurface. This distinction motivates the argument below
-in place of directly importing the construction in
-\cite[eqs.~(3.8)--(3.9) and Corollary~3.20]{Sim2009}.
-
-\begin{lemma}[Exact Duality Formula for Stable Contraction Transverse to $J$]
-\label{lem:duality-ht}
-Let $J$ be a smooth locally flow-invariant hypersurface in the
-interior. At hits take the indicated one-sided differentials.
-At a regular forward orbit take the nonnegative curvature magnitude $B$ as the increasing limit of backward flat terminal slopes (bounded by the reciprocal initial free time). Let $x_0 \in J$ have non-singular forward orbit $\widetilde{S}^{(0,\infty)} x_0$, unit normal $n_0 = (z_0, w_0)$ with $Q(n_0) \le -c_1 < 0$, and evolved normal $n_t = (z_t, w_t) = (D_{x_t}\widetilde{S}^{-t})^*(n_0)$ (\cite[(2.1)]{ChSim2006}). Define $h_t := z_t - B(x_t) w_t \in v(x_t)^\perp$, where $B(x_t) \ge 0$ is the curvature operator of $E^s(x_t) = \{(\delta q, -B(x_t)\delta q)\}$. Then:
-\begin{enumerate}[label=(\arabic*)]
-  \item Between collisions $\dot{h}_t = B(x_t) h_t$, and at collisions $h_{t_k}^+ = g_k h_{t_k}^-$. Hence $\|h_t\|$ is monotonically non-decreasing in $t \ge 0$, with $\|h_0\| \ge c_1 > 0$.
-  \item With $\Psi_t : v(x_0)^\perp \to v(x_t)^\perp$ the $\delta q$-component of $D\widetilde{S}^t|_{E^s(x_0)}$, we have $\Psi_t^* h_t \equiv h_0$, and for every $t \ge 0$,
-  \[
-    \inf_{\xi \in E^s(x_0) \setminus T_{x_0} J} \frac{\|D\widetilde{S}^t(\xi)\|_q}{|\langle n_0, \xi \rangle|} = \frac{1}{\|h_t\|}.
-  \]
-  \item Consequently, $\lim_{t \to \infty} \|h_t(x_0)\| = \infty \iff E^{ss}(x_0) \not\subset T_{x_0} J$, where $E^{ss}(x_0) := \{\xi \in E^s(x_0) : \lim_{t \to \infty} \|D\widetilde{S}^t(\xi)\|_q = 0\}$.
-\end{enumerate}
-\end{lemma}
-
-\begin{proof}
-(1)~Between collisions, $\dot{z}_t = 0$, $\dot{w}_t = -z_t$, and $\dot{B}_t = B_t^2$ give $\dot{h}_t = -\dot{B}_t w_t - B_t \dot{w}_t = B_t(z_t - B_t w_t) = B_t h_t$. At a collision, $w^+ = R w^-$, $z^+ = R z^- - 2\cos\varphi\, V_1^* K V_1 R w^-$, and $B^- = R B^+ R + 2\cos\varphi\, R V_1^* K V_1 R$ give $R h^- = h^+$. Finally $-\langle h_0, w_0 \rangle = -Q(n_0) + \langle B_0 w_0, w_0 \rangle \ge c_1 \implies \|h_0\| \ge c_1$.
-(2)~For $\xi_0 = (\delta q_0, -B_0\delta q_0) \in E^s(x_0)$, $\langle \xi_0, n_0 \rangle = \langle (\delta q_t, -B_t \delta q_t), (z_t, w_t) \rangle = \langle \Psi_t \delta q_0, h_t \rangle$; Cauchy--Schwarz gives the exact infimum $1/\|h_t\|$, attained at $\delta q_t = h_t/\|h_t\|$.
-(3)~Since $M_t := \Psi_t^*\Psi_t \searrow M_\infty \ge 0$ with $\ker M_\infty = E^{ss}_q(x_0)$, $\lim_{t \to \infty} \|h_t\| = \infty \iff \ker M_\infty \not\subset h_0^\perp \iff E^{ss}(x_0) \not\subset T_{x_0} J$.
-\end{proof}
-
-\begin{example}[A contraction in a tangent direction]\label{ex:product-ce}
-Take the product of a planar dispersing Sinai billiard and a free
-particle on a two-torus, at fixed separate positive speeds. Take
-a regular hyperbolic trajectory of the first factor with a contracting
-stable vector. In local coordinates $(q,v)$ of the free factor let
-$J$ be the product with the hypersurface
-$q_1v_2-q_2v_1=0$, restricted to a small patch with $q\cdot v>0$.
-It is locally flow-invariant. Its unit conormal in that factor is
-$(v_2,-v_1,-q_2,q_1)/\sqrt{\|v\|^2+\|q\|^2}$, since the velocity
-entry is perpendicular to $v$ on $J$. Its $Q$ equals
-$-q\cdot v/(\|v\|^2+\|q\|^2)$ and is bounded away from zero on a
-smaller compact patch. On the product of the contracting graph
-in the first factor and the flat parallel graph in the second,
-all vectors with spatial norm tending to zero have zero free
-component and are tangent to $J$. This example separates the two
-linear requirements. It has a free factor and does not test the
-full hypotheses of the hard-ball ergodicity theorem.
-\end{example}
-
-\subsection{Localization at a singularity}
-\begin{theorem}[Exclusion of a separating wall]\label{thm:closed-wall}
-Write $\widetilde M^\#$ for the points having infinitely many non-tangential collisions in both time directions on the branches considered. Assume the uniform collision bound of Proposition~\ref{prop:isometry-bfk},
-almost sure sufficiency, the two-sided Chernov--Sinai Ansatz and
-local ergodicity at sufficient points with at most one simple
-singularity in $\widetilde M^\#$. There is no smooth locally
-flow-invariant hypersurface patch $J$ in the interior with unit
-conormal $n=(z,w)$ satisfying $Q(n)\le-c_1<0$ and with different
-open ergodic components on its two sides.
-\end{theorem}
-
-\begin{proof}
 We use a layer near $J$ as in \cite[\S3]{Sim2009}. We sample returns
 at a fixed time step, and locate the layer points near a bounded-time
 singularity set \emph{before} their first sampled return.
@@ -2650,9 +2731,7 @@ small. No measurability of the individual witness paths or their
 chosen slots is required.
 \end{proof}
 
-\begin{remark}[A wall of forward non-sufficiency]
-\label{rem:closed-wall-general}
-In a system satisfying the hypotheses of Theorem~\ref{thm:closed-wall}, suppose a smooth locally flow-invariant $J$ with $Q\le-c_1<0$ is locally the entire complement of the open set of points having a regular sufficient forward segment. This too is impossible. The required change is in the collar estimate. A point immediately before a tangency can have no regular sufficient forward segment, so the old null intersection with $\cK$ cannot be assumed.
+\subsection{Proof of the statement in Remark~\ref{rem:closed-wall-general}}
 
 Write $F^+$ for the complement, including the boundary for compactness. This set is null here by almost sure sufficiency and recurrence (use countably many regular charts with finite sufficient windows and translate these windows forward upon return). Membership propagates along regular forward segments by inclusion of neutral spaces. This gives Step~1 and all uses of the wall through Step~3.
 
@@ -2679,15 +2758,11 @@ $L+(N_0+2)\eps_0$. Finally let $\delta\downarrow0$.
 At each selected time $t$ put $\tau=t_0-t$. Then $t>L$ and $t+\tau-1/L<T_{\rm good}$. Thus
 $(\widetilde S^t x(y),\tau)\in D_L$
 since the regular segment of $x(y)\in J$ through $T_{\rm good}$ is non-sufficient, while $(\widetilde S^t p(y),\tau)\in\widehat{\cK}$. By \eqref{eq:slot-close} their first coordinates are within $2C_0\delta$ of one another. Compactness in the space of pairs now places $\widetilde S^t y$ in the fixed neighborhood of $K_L$ for all sufficiently small $\delta$, uniformly in the selected slots (otherwise take a convergent subsequence). The same collar and sojourn estimates give the contradiction.
-\end{remark}
 
-\subsection{Completion of the induction}
-\begin{theorem}[Induction step]\label{thm:complete-induction}
-Assume (H) and $\mathrm{IH}(N,k)$, with $(N,k)\ne(2,0)$.
-The unfolded flow is completely hyperbolic, ergodic, $K$ and Bernoulli.
-The same conclusions hold for the physical flow.
-\end{theorem}
-\begin{proof}
+\subsection{Proof of Theorem~\ref{thm:complete-induction}}
+
+\begin{proof}[Proof of Theorem~\ref{thm:complete-induction}]
+
 \textbf{Open components.}
 Work in $\intr\widetilde M$. Outside $\cP_0$ and the slim set of
 Theorem~\ref{thm:master-slim} there is a regular rich window on at
@@ -2696,9 +2771,9 @@ with rational ends. In each, failure of sufficiency on the specified
 window is a proper analytic rank condition by
 Corollary~\ref{cor:rich-suff}. Off the resulting null sets almost every
 orbit is sufficient and thus completely hyperbolic by the sufficiency
-criterion for semidispersing billiards \cite{SCh1987,BChSzT2002,Sim2002}.
+criterion for semidispersing billiards \cite{BChSzT2002,Sim2002,SCh1987}.
 With Theorem~\ref{thm:box-ansatz}, the local ergodicity theorem
-\cite{SCh1987,BChSzT2002,Sim2009} gives a neighborhood belonging
+\cite{BChSzT2002,Sim2009,SCh1987} gives a neighborhood belonging
 modulo zero to a single ergodic component at each sufficient point in
 $M_0\cup M_1$, the regular and simple one-singularity classes in
 $\widetilde M^\#$, with the required sufficiency on the branches.
@@ -2723,7 +2798,7 @@ Every small connected ball in $U$ centered on it meets at least two
 components, by full measure and maximality. In particular no nonempty
 relatively open part of $F\cap U$ can be contained in a relatively
 closed set of topological codimension at least two, by
-\cite[Property~2.14]{Sim2009}.
+\cite[Proposition~2.14]{Sim2009}.
 
 The exceptional list covering $F\cap U$ consists of the slim envelope
 above, regular pieces of finite singular flow-outs and the analytic
@@ -2734,7 +2809,7 @@ of $F$ lies in one smooth hypersurface. Shrink to a two-sided chart.
 Each open half belongs to a single component by connectedness, and
 their labels differ by maximality. No point on the middle hypersurface
 can be in an open component. Thus the entire middle hypersurface is
-exactly the wall $J=F$ locally. Invariance under short flights makes
+exactly the separating hypersurface $J=F$ locally. Invariance under short flights makes
 it locally flow-invariant.
 
 A strict sign of $Q$ at any point of any regular time image of $J$
@@ -2804,7 +2879,7 @@ The exceptional planes themselves have zero volume, proving ergodicity.
 \noindent\textbf{Flow properties and descent.}
 We use Sinai's $K$-property implication for ergodic completely
 hyperbolic semidispersing billiard flows
-\cite{Sin1970,Sin1979,Sim2009} (see also
+\cite{Sim2009,Sin1970,Sin1979} (see also
 \cite[Remark~3.4]{Sim2015}). For the Bernoulli conclusion apply
 the \emph{flow} theorem \cite[Theorem~2.2]{CH1996}. To check the
 section assumptions there, add transparent flat sections subdividing
@@ -2846,20 +2921,181 @@ unfolded model this completes the induction from $(2,0)$ and
 proves Theorem~\ref{thm:main}.
 \end{proof}
 
-\section*{Acknowledgments}
-This work was done overwhelmingly by AI models, under author's supervision and steer, variously using Anthropic's Claude, OpenAI's ChatGPT and Google's Gemini. The author assumes full responsibility for the correctness of this manuscript.
+\section{Velocity bounds, contraction and duality}\label{app:velocity}
+This appendix contains the results that belong to Section~\ref{sec:coercivity}, and in addition Lemma~\ref{lem:duality-ht} and Example~\ref{ex:product-ce}, which belong to Section~\ref{sec:mainlemma}. The numbers are those of these sections. Nothing in this appendix is used in the proof of Theorem~\ref{thm:main}.
+
+\subsection{The semi-barycentric energy}
+\keepnumbers{5}{0}
+
+At a hit $\sigma_\ell=(i_\ell,j_\ell,\eps_\ell)$ write
+\[
+ a_\ell=\|\tilde v_{i_\ell}(t_\ell^-)-D_{\eps_\ell}
+                     \tilde v_{j_\ell}(t_\ell^-)\|,
+ \qquad D_{\eps}=\operatorname{diag}(\eps_1,\ldots,\eps_k,1,\ldots,1).
+\]
+At regular folded hits this equals the physical relative speed.
+An untilded velocity difference in this section always refers to
+physical velocities, or to the signed difference above up to a
+coordinate reflection. Individual speed norms are unchanged by folding.
+Only the box axes can be unbalanced.
+Let $\emptyset \neq C \subseteq V = \{1,\dots,N\}$ be a ball cluster with total mass $M_C := \sum_{p \in C} m_p$ and $m_{\min}(C) := \min_{p \in C} m_p$. Let $\Sigma = (\sigma_1, \dots, \sigma_n)$ be a finite sequence of non-singular collisions internal to $C$ ($\sigma_\ell = (i_\ell, j_\ell, \eps_\ell)$ with $i_\ell, j_\ell \in C$). Let $U \subseteq \{1,\dots,k\}$ be the set of box axes in which $(G(\Sigma), \eps_s)$ is parity-unbalanced on $C$, and let $B_{\mathrm{ax}} := \{1,\dots,\nu\} \setminus U$ be the complementary set of balanced axes (always containing $\bar{A} = \{k+1,\dots,\nu\}$). For each $s \in B_{\mathrm{ax}}$, fix vertex signs $\tau^{(s)} : C \to \{\pm 1\}$ satisfying $\tau^{(s)}(i_\ell)\tau^{(s)}(j_\ell) = \eps_\ell^{(s)}$ for all $\ell$ (with $\tau^{(s)} \equiv +1$ for $s > k$), and define the signed velocities and barycentric signed velocities
+\[
+  w_p^{(s)}(t) := \tau^{(s)}(p)\,\tilde{v}_p^{(s)}(t), \qquad \bar{w}_C^{(s)}(t) := \frac{1}{M_C}\sum_{p \in C} m_p w_p^{(s)}(t).
+\]
+Define the \emph{semi-barycentric velocity vector} $\hat{w}_{p, (C, U)}(t) \in \R^\nu$ ($p \in C$) coordinate-wise by
+\[
+  \hat{w}_{p, (C, U)}^{(s)}(t) := \begin{cases} \tilde{v}_p^{(s)}(t) & \text{if } s \in U, \\ w_p^{(s)}(t) - \bar{w}_C^{(s)}(t) & \text{if } s \in B_{\mathrm{ax}}, \end{cases}
+\]
+and the \emph{semi-barycentric kinetic energy}
+\[
+  \cE_{C, U}(t) := \frac{1}{2}\sum_{p \in C} m_p \|\hat{w}_{p, (C, U)}(t)\|^2.
+\]
+
+\begin{lemma}[Conservation of the semi-barycentric energy]
+\label{lem:semi-bary}
+Suppose that on $[t_0, t_f]$, the balls in $C$ have no collisions with $V \setminus C$, and every internal collision $\sigma_\ell = (i_\ell, j_\ell, \eps_\ell)$ satisfies $\tau^{(s)}(i_\ell)\tau^{(s)}(j_\ell) = \eps_\ell^{(s)}$ for all $s \in B_{\mathrm{ax}}$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item For every $s \in B_{\mathrm{ax}}$, $\bar{w}_C^{(s)}(t)$ is constant on $[t_0, t_f]$.
+  \item $\cE_{C, U}(t) = \frac{1}{2}\sum_{p \in C} m_p \|\tilde{v}_p(t)\|^2 - \frac{1}{2} M_C \sum_{s \in B_{\mathrm{ax}}} (\bar{w}_C^{(s)}(t))^2$ is constant on $[t_0, t_f]$.
+  \item If $\|\hat{w}_{p, (C, U)}(t_*)\| \le \Lambda$ for every $p \in C$ at some $t_* \in [t_0, t_f]$, then we have $\|\hat{w}_{p, (C, U)}(t)\| \le \sqrt{M_C / m_{\min}(C)}\,\Lambda$ for every $p \in C$ and all $t \in [t_0, t_f]$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)~In unfolded coordinates, wall reflections leave every $\tilde{v}_p(t)$ invariant. At an internal collision $\sigma = (i, j, \eps)$ and $s \in B_{\mathrm{ax}}$, $m_i \Delta\tilde{v}_i^{(s)} + m_j \eps^{(s)}\Delta\tilde{v}_j^{(s)} = 0$; multiplying by $\tau^{(s)}(i)$ and using $\tau^{(s)}(i)\eps^{(s)} = \tau^{(s)}(j)$ gives $m_i \Delta w_i^{(s)} + m_j \Delta w_j^{(s)} = 0$, so $\bar{w}_C^{(s)}$ is invariant.
+
+(2)~Expanding $(w_p^{(s)} - \bar{w}_C^{(s)})^2$ and using $(w_p^{(s)})^2 = (\tilde{v}_p^{(s)})^2$ and $\sum_{p \in C} m_p w_p^{(s)} = M_C \bar{w}_C^{(s)}$ gives the Pythagorean identity; both total cluster energy and $\bar{w}_C^{(s)}$ are constant.
+
+(3)~For any $t \in [t_0, t_f]$ and $p \in C$, $\frac{1}{2} m_{\min}(C)\|\hat{w}_{p,(C,U)}(t)\|^2 \le \cE_{C,U}(t) = \cE_{C,U}(t_*) \le \frac{1}{2} M_C \Lambda^2$.
+\end{proof}
+
+\begin{theorem}[Velocity bounds in an isolated cluster]
+\label{thm:box-propA9}
+Let $m_{\min} := \min_{1 \le p \le N} m_p$, and $\mu_{\mathrm{ratio}} := \sqrt{M_{\mathrm{tot}}/m_{\min}} \ge 1$. Define $\{K_D\}_{D \ge 1}$ recursively by $K_1 := 0$ and $K_D := \mu_{\mathrm{ratio}}(3K_{D-1} + 1)$ ($D \ge 2$), so that
+\[
+  K_D = \mu_{\mathrm{ratio}}\,\frac{(3\mu_{\mathrm{ratio}})^{D-1} - 1}{3\mu_{\mathrm{ratio}} - 1} \le (3\mu_{\mathrm{ratio}})^{D-1}.
+\]
+Let $\emptyset \neq C \subseteq V$ and $U \subseteq \{1,\dots,k\}$. Suppose an isolated orbit segment of $C$ on $[t_0, t_f]$ has a non-singular internal collision sequence $\Sigma = (\sigma_1, \dots, \sigma_n)$ that is connected on $C$, has unbalanced box-axis set $U$, and satisfies $a_\ell \le a$ for all $\ell = 1,\dots,n$. Then with $D := |C| + |U|$,
+\[
+  \|\hat{w}_{p, (C, U)}(t)\| \le K_D\, a \qquad (\forall\, p \in C,\; \forall\, t \in [t_0, t_f]),
+\]
+and at the critical time $t_m^-$ where $(C, U)$ first forms, $\|\hat{w}_{p, (C, U)}(t_m^-)\| \le (3K_{D-1} + 1)\,a$ for all $p \in C$ ($D \ge 2$).
+\end{theorem}
+
+\begin{proof}
+We induct strongly on the rank $D = |C| + |U| \ge 1$. For $D = 1$, $|C| = 1$ and $U = \emptyset$, so $\hat{w}_{p, (C,\emptyset)} \equiv 0 = K_1 a$.
+
+For $D \ge 2$, we have $|C| \ge 2$ and $n \ge 1$. Let $m \in \{1,\dots,n\}$ be the minimal index such that the prefix $\Sigma_m = (\sigma_1, \dots, \sigma_m)$ is connected on $C$ and has unbalanced box-axis set $U$, with $\sigma_m = (i, j, \eps_m)$ at time $t_m$.
+
+\smallskip
+\noindent\textbf{Case 1 ($\Sigma_{m-1}$ is disconnected on $C$):} Then $\Sigma_{m-1}$ has exactly two connected components $C = C_1 \sqcup C_2$ ($i \in C_1, j \in C_2$) with unbalanced box-axis sets $U_1, U_2$ satisfying $U = U_1 \cup U_2$ (as the bridge $\sigma_m$ lies on no cycle) and ranks $D_q := |C_q| + |U_q| \le D - 1$. By the induction hypothesis on $[t_0, t_m^-]$, $\|\hat{w}_{p, (C_q, U_q)}(t_m^-)\| \le K_{D_q} a$ for all $p \in C_q$. Glue $\tau_1^{(s)}, \tau_2^{(s)}$ on $s \in B_{\mathrm{ax}}$ so $\tau^{(s)}(i)\tau^{(s)}(j) = \eps_m^{(s)}$. For any $p \in C_1$ and every coordinate $s \in \{1,\dots,\nu\}$, checking the three axis classes $s \in U_1$, $s \in U_2 \setminus U_1$ (writing $w_{p,C_1}^{(s)} = (w_{p,C_1}^{(s)} - w_{i,C_1}^{(s)}) + (w_{i,C_1}^{(s)} - \tau_1^{(s)}(i)\eps_m^{(s)}\tilde{v}_j^{(s)}) + \tau_1^{(s)}(i)\eps_m^{(s)}\tilde{v}_j^{(s)}$), and $s \in B_{\mathrm{ax}}$ (using $\bar{w}_C^{(s)} = \frac{M_{C_1}}{M_C}\bar{w}_{C_1}^{(s)} + \frac{M_{C_2}}{M_C}\bar{w}_{C_2}^{(s)}$) yields
+\[
+  |\hat{w}_{p, (C, U)}^{(s)}(t_m^-)| \le |\hat{w}_{p, (C_1, U_1)}^{(s)}| + |\hat{w}_{i, (C_1, U_1)}^{(s)}| + |v_i^{(s)} - v_j^{(s)}| + |\hat{w}_{j, (C_2, U_2)}^{(s)}|.
+\]
+Minkowski's inequality over $s = 1,\dots,\nu$ gives $\|\hat{w}_{p, (C, U)}(t_m^-)\| \le (2K_{D_1} + K_{D_2} + 1)a \le (3K_{D-1} + 1)a$, and symmetrically for $p \in C_2$.
+
+\smallskip
+\noindent\textbf{Case 2 ($\Sigma_{m-1}$ is already connected on $C$):} Let $U' \subsetneq U$ be the unbalanced box-axis set of $\Sigma_{m-1}$, so $D' := |C| + |U'| \le D - 1$ and $\|\hat{w}_{p, (C, U')}(t_m^-)\| \le K_{D'} a$. For every newly unbalanced axis $s \in U \setminus U'$, breaking balance forces $\eps_m^{(s)} = -\tau^{(s)}(i)\tau^{(s)}(j)$, whence $|w_i^{(s)} + w_j^{(s)}| = |\tilde{v}_i^{(s)} - \eps_m^{(s)}\tilde{v}_j^{(s)}| = |v_i^{(s)} - v_j^{(s)}|$. Solving $\bar{w}_C^{(s)} = \frac{1}{2}(w_i^{(s)} + w_j^{(s)}) - \frac{1}{2}\hat{w}_{i,(C,U')}^{(s)} - \frac{1}{2}\hat{w}_{j,(C,U')}^{(s)}$ yields, in every coordinate $s \in \{1,\dots,\nu\}$,
+\[
+  |\hat{w}_{p, (C, U)}^{(s)}(t_m^-)| \le |\hat{w}_{p, (C, U')}^{(s)}| + \frac{1}{2}|\hat{w}_{i, (C, U')}^{(s)}| + \frac{1}{2}|\hat{w}_{j, (C, U')}^{(s)}| + \frac{1}{2}|v_i^{(s)} - v_j^{(s)}|.
+\]
+Minkowski's inequality gives $\|\hat{w}_{p, (C, U)}(t_m^-)\| \le (2K_{D'} + \frac{1}{2})a \le (3K_{D-1} + 1)a$.
+
+In both cases, Lemma~\ref{lem:semi-bary}(3) propagates $\|\hat{w}_{p, (C, U)}(t_m^-)\| \le (3K_{D-1} + 1)a$ to $\|\hat{w}_{p, (C, U)}(t)\| \le \mu_{\mathrm{ratio}}(3K_{D-1} + 1)a = K_D a$ for all $t \in [t_0, t_f]$.
+\end{proof}
+
+\begin{proof}[Proof of Corollary~\ref{cor:box-coercivity}]
+
+Apply Theorem~\ref{thm:box-propA9} with $C = V$ and $U = \{1,\dots,k\}$ ($D = N + k \ge 2$). Then $B_{\mathrm{ax}} = \bar{A}$ has $\bar{w}_V^{(s)} = 0$, so $\|\hat{w}_{p,(V,U)}\| = \|v_p\|$. If $a := \max_\ell a_\ell < G$, then $\|\hat{w}_{p,(V,U)}(t_m^-)\| < M_{\mathrm{tot}}^{-1/2}$ for all $p$, giving $\frac{1}{2} = \frac{1}{2}\sum m_p \|v_p(t_m^-)\|^2 < \frac{1}{2} M_{\mathrm{tot}} \cdot M_{\mathrm{tot}}^{-1} = \frac{1}{2}$, contradiction.
+\end{proof}
+
+\subsection{Curvature and contraction}
+
+\keepnumbers{5}{3}
+
+\begin{lemma}[Curvature gained at a collision, cf.\ {\cite[Lemma~A.7]{Sim2009}}]
+\label{lem:curv-kick}
+Let $x_0 = (\tilde{q}_0, \tilde{v}_0^-) \in \partial\widetilde{M}$ be the incoming representative of a single transverse collision
+with exactly one active lift on $\partial C_{i,j,\eps}$ (say $(i,j)=(1,2)$) having a non-singular backward orbit (so its unstable curvature operator $B^u(x_0) \ge 0$ is well-defined), with diagonal parity reflection matrix $D_\eps := \operatorname{diag}(\eps_1,\dots,\eps_k, 1,\dots,1)$, relative velocity $u_{\mathrm{rel}} := \tilde{v}_1^- - D_\eps \tilde{v}_2^-$, outward radial unit vector in relative coordinates $\hat{y} \in S^{\nu-1}$, and acute collision angle $\varphi_0 \in [0, \pi/2)$ between $u_{\mathrm{rel}}^+$ and $\hat{y}$. Choose $\hat{w} \in S^{\nu-1}$ with $\hat{w} \perp u_{\mathrm{rel}}$ and $\hat{w} \in \spn\{u_{\mathrm{rel}}, \hat{y}\}$ when independent (in a head-on collision any perpendicular
+unit vector suffices), and set $\delta\tilde{q}_0^- := \Phi_{12}(\hat{w}) := (m_1 m_2(m_1+m_2))^{-1/2}(m_2\hat{w}, -m_1 D_\eps \hat{w}, 0,\dots,0) \in L_{1,2,\eps}$ and $\delta\tilde{v}_0^- := B^u(x_0)\delta\tilde{q}_0^-$. Then $\delta\tilde{q}_0^- \perp \tilde{v}_0^-$, $\|\delta\tilde{q}_0^-\| = 1$, and
+\[
+  \frac{\langle \delta\tilde{q}_0^+, \delta\tilde{v}_0^+ \rangle}{\|\delta\tilde{q}_0^+\|^2} \ge \frac{\|u_{\mathrm{rel}}\|}{r\cos\varphi_0} \ge \frac{\|u_{\mathrm{rel}}\|}{r}.
+\]
+\end{lemma}
+
+\begin{proof}
+Direct calculation confirms $\Phi_{12} : \R^\nu \to L_{1,2,\eps} \subset \cZ$ is a linear isometry with $\langle \Phi_{12}(\xi), \tilde{v}_0^- \rangle = \sqrt{\mu_{12}}\langle \xi, u_{\mathrm{rel}} \rangle$ ($\mu_{12} := m_1 m_2 / (m_1 + m_2)$). The cylinder has radius $R_{12} = 2r\sqrt{\mu_{12}}$, inner unit normal $\Phi_{12}(\hat{y})$, and collision cosine $\cos\varphi = \sqrt{\mu_{12}}\|u_{\mathrm{rel}}\|\cos\varphi_0 > 0$. Since $|\langle \hat{w}, \hat{y} \rangle| = \sin\varphi_0$, projecting $V\delta\tilde{q}_0^- = \Phi_{12}(\hat{w}) + \frac{\langle \hat{w}, \hat{y} \rangle}{\cos\varphi}\tilde{v}_0^-$ onto $L_{1,2,\eps}$ yields squared norm $1 + \tan^2\varphi_0 = \cos^{-2}\varphi_0$. By the reflection formula~\cite[(A.4)]{Sim2009} and $B^u \ge 0$,
+\[
+  \langle \delta\tilde{q}_0^+, \delta\tilde{v}_0^+ \rangle \ge 2\cos\varphi \cdot \frac{1}{R_{12}} \cdot \frac{1}{\cos^2\varphi_0} = \frac{2\sqrt{\mu_{12}}\|u_{\mathrm{rel}}\|\cos\varphi_0}{2r\sqrt{\mu_{12}}\cos^2\varphi_0} = \frac{\|u_{\mathrm{rel}}\|}{r\cos\varphi_0}. \qedhere
+\]
+\end{proof}
+
+We write $\|(\delta q,\delta v)\|_q=\|\delta q\|$.
+The stable graph $E^s$ on the orthogonal section is the monotone
+limit of the backward flat terminal graphs, as in
+Lemma~\ref{lem:duality-ht}. Use the reversed definition for $E^u$.
+\begin{theorem}[Contraction along rich orbits]
+\label{thm:box-appII}
+Under Hypothesis~(H), for every $x_0 \in \intr\widetilde{M}$ whose non-singular forward orbit $\widetilde{S}^{(0,\infty)} x_0$ contains infinitely many consecutive box-rich collision blocks and every $L > 0$, there exist a non-collision time $t > 0$ and a nonzero $(\delta\tilde{q}_0, \delta\tilde{v}_0) \in E^s(x_0)$ with $\|D\widetilde{S}^t(\delta\tilde{q}_0, \delta\tilde{v}_0)\| < L^{-1}\|(\delta\tilde{q}_0, \delta\tilde{v}_0)\|$.
+\end{theorem}
+
+\begin{proof}[Proof of Theorem~\ref{thm:box-appII}]
+We reverse time and consider the backward orbit of $-x_0$. Choose $T_L$ with $1+\frac{T_L}{r}G>L\sqrt{1+4\eps_0^{-2}}$, and choose a box-rich block that lies before the time $-T_L$. By Corollary~\ref{cor:box-coercivity} this block contains a collision, at a time $-t_0\le-T_L$, whose relative velocity is at least $G$. By Lemma~\ref{lem:curv-kick} there is a vector $\xi$ of the unstable graph whose components just after this collision satisfy $\langle\delta q,\delta v\rangle\ge\frac Gr\|\delta q\|^2$. By \cite[Prop.~A.5]{Sim2009} the spatial norm of $\xi$ then grows at least by the factor $1+\frac{t_0}{r}G$ up to time zero.
+
+By Proposition~\ref{prop:isometry-bfk}(2) there is a time $-t$ in $[-t_0-N_0\eps_0,-t_0]$ at distance at least $\eps_0/2$ from all collisions. At this time $\|B^u\|\le2/\eps_0$, so the full norm of $\xi$ is at most $\sqrt{1+4\eps_0^{-2}}$ times its spatial norm. The spatial norm of a vector in the unstable graph does not decrease in forward time, so it is at time $-t$ at most what it is at time $-t_0$. Hence the full norm of $\xi$ grows by a factor larger than $L$ from time $-t$ to time zero. When we reverse time again, the unstable graph at $-x_0$ becomes $E^s(x_0)$, and the assertion follows.
+\end{proof}
+
+\subsection{Contraction and transversality}
+
+\keepnumbers{7}{0}
+
+We distinguish contraction along some direction, as in
+Theorem~\ref{thm:box-appII}, from contraction per unit displacement
+across a hypersurface. This distinction motivates the argument below
+in place of directly importing the construction in
+\cite[eqs.~(3.8)--(3.9) and Corollary~3.20]{Sim2009}. Lemma~\ref{lem:duality-ht} and Example~\ref{ex:product-ce} explain it. They are not used in the proof of Theorem~\ref{thm:main}.
+
+\begin{lemma}[Contraction transverse to a hypersurface]
+\label{lem:duality-ht}
+Let $J$ be a smooth locally flow-invariant hypersurface in the
+interior. At hits take the indicated one-sided differentials.
+At a regular forward orbit take the nonnegative curvature magnitude $B$ as the increasing limit of backward flat terminal slopes (bounded by the reciprocal initial free time). Let $x_0 \in J$ have non-singular forward orbit $\widetilde{S}^{(0,\infty)} x_0$, unit normal $n_0 = (z_0, w_0)$ with $Q(n_0) \le -c_1 < 0$, and evolved normal $n_t = (z_t, w_t) = (D_{x_t}\widetilde{S}^{-t})^*(n_0)$ (\cite[(2.1)]{ChSim2006}). Define $h_t := z_t - B(x_t) w_t \in v(x_t)^\perp$, where $B(x_t) \ge 0$ is the curvature operator of $E^s(x_t) = \{(\delta q, -B(x_t)\delta q)\}$. Then:
+\begin{enumerate}[label=(\arabic*)]
+  \item Between collisions $\dot{h}_t = B(x_t) h_t$, and at collisions $h_{t_k}^+ = g_k h_{t_k}^-$. Hence $\|h_t\|$ is monotonically non-decreasing in $t \ge 0$, with $\|h_0\| \ge c_1 > 0$.
+  \item With $\Psi_t : v(x_0)^\perp \to v(x_t)^\perp$ the $\delta q$-component of $D\widetilde{S}^t|_{E^s(x_0)}$, we have $\Psi_t^* h_t \equiv h_0$, and for every $t \ge 0$,
+  \[
+    \inf_{\xi \in E^s(x_0) \setminus T_{x_0} J} \frac{\|D\widetilde{S}^t(\xi)\|_q}{|\langle n_0, \xi \rangle|} = \frac{1}{\|h_t\|}.
+  \]
+  \item Consequently, $\lim_{t \to \infty} \|h_t(x_0)\| = \infty \iff E^{ss}(x_0) \not\subset T_{x_0} J$, where $E^{ss}(x_0) := \{\xi \in E^s(x_0) : \lim_{t \to \infty} \|D\widetilde{S}^t(\xi)\|_q = 0\}$.
+\end{enumerate}
+\end{lemma}
+
+\begin{proof}
+(1)~Between collisions, $\dot{z}_t = 0$, $\dot{w}_t = -z_t$, and $\dot{B}_t = B_t^2$ give $\dot{h}_t = -\dot{B}_t w_t - B_t \dot{w}_t = B_t(z_t - B_t w_t) = B_t h_t$. At a collision, $w^+ = R w^-$, $z^+ = R z^- - 2\cos\varphi\, V_1^* K V_1 R w^-$, and $B^- = R B^+ R + 2\cos\varphi\, R V_1^* K V_1 R$ give $R h^- = h^+$. Finally $-\langle h_0, w_0 \rangle = -Q(n_0) + \langle B_0 w_0, w_0 \rangle \ge c_1 \implies \|h_0\| \ge c_1$.
+(2)~For $\xi_0 = (\delta q_0, -B_0\delta q_0) \in E^s(x_0)$, $\langle \xi_0, n_0 \rangle = \langle (\delta q_t, -B_t \delta q_t), (z_t, w_t) \rangle = \langle \Psi_t \delta q_0, h_t \rangle$; Cauchy--Schwarz gives the exact infimum $1/\|h_t\|$, attained at $\delta q_t = h_t/\|h_t\|$.
+(3)~Since $M_t := \Psi_t^*\Psi_t \searrow M_\infty \ge 0$ with $\ker M_\infty = E^{ss}_q(x_0)$, $\lim_{t \to \infty} \|h_t\| = \infty \iff \ker M_\infty \not\subset h_0^\perp \iff E^{ss}(x_0) \not\subset T_{x_0} J$.
+\end{proof}
+
+\begin{example}[A contraction in a tangent direction]\label{ex:product-ce}
+Take the product of a planar dispersing Sinai billiard and a free
+particle on a two-torus, at fixed separate positive speeds. Take
+a regular hyperbolic trajectory of the first factor with a contracting
+stable vector. In local coordinates $(q,v)$ of the free factor let
+$J$ be the product with the hypersurface
+$q_1v_2-q_2v_1=0$, restricted to a small patch with $q\cdot v>0$.
+It is locally flow-invariant. Its unit conormal in that factor is
+$(v_2,-v_1,-q_2,q_1)/\sqrt{\|v\|^2+\|q\|^2}$, since the velocity
+entry is perpendicular to $v$ on $J$. Its $Q$ equals
+$-q\cdot v/(\|v\|^2+\|q\|^2)$ and is bounded away from zero on a
+smaller compact patch. On the product of the contracting graph
+in the first factor and the flat parallel graph in the second,
+all vectors with spatial norm tending to zero have zero free
+component and are tangent to $J$. This example separates the two
+linear requirements. It has a free factor and does not test the
+full hypotheses of the hard-ball ergodicity theorem.
+\end{example}
 
 \begin{thebibliography}{99}
-\bibitem{KS1986}
-A.~Katok and J.-M.~Strelcyn, with F.~Ledrappier and F.~Przytycki,
-\emph{Invariant Manifolds, Entropy and Billiards: Smooth Maps with Singularities},
-Lecture Notes in Mathematics \textbf{1222}, Springer, Berlin, 1986.
-
-\bibitem{Sim2015}
-N.~Sim\'anyi,
-\emph{Further developments of Sinai's ideas: the Boltzmann--Sinai hypothesis},
-arXiv:1512.08272, 2015.
-
 \bibitem{BChSzT2002}
 P.~B\'alint, N.~Chernov, D.~Sz\'asz, and I.~P.~T\'oth,
 \emph{Multi-dimensional semi-dispersing billiards: singularities and the fundamental theorem},
@@ -2869,6 +3105,11 @@ Ann.\ Henri Poincar\'e \textbf{3} (2002), 451--482.
 J.~Bochnak, M.~Coste, and M.-F.~Roy,
 \emph{Real Algebraic Geometry},
 Ergebnisse der Mathematik und ihrer Grenzgebiete (3), vol.~36, Springer-Verlag, Berlin, 1998.
+
+\bibitem{BLPS1992}
+L.~Bunimovich, C.~Liverani, A.~Pellegrinotti, and Yu.~Suhov,
+\emph{Ergodic systems of $n$ balls in a billiard table},
+Comm.\ Math.\ Phys.\ \textbf{146} (1992), 357--396.
 
 \bibitem{BFK1998}
 D.~Burago, S.~Ferleger, and A.~Kononenko,
@@ -2885,15 +3126,15 @@ N.~I.~Chernov and N.~Sim\'anyi,
 \emph{Flow-invariant hypersurfaces in semi-dispersing billiards},
 Ann.\ Henri Poincar\'e \textbf{8} (2007), 475--483 (arXiv:math/0603360, 2006).
 
-\bibitem{SCh1987}
-Ya.~G.~Sinai and N.~I.~Chernov,
-\emph{Ergodic properties of certain systems of two-dimensional discs and three-dimensional balls},
-Uspekhi Mat.\ Nauk \textbf{42} (1987), no.~3, 153--174; English transl.\ in Russian Math.\ Surveys \textbf{42} (1987), no.~3, 181--207.
-
 \bibitem{Gal1981}
 G.~A.~Galperin,
 \emph{On systems of locally interacting and repelling particles moving in space},
 Trudy Moskov.\ Mat.\ Obshch.\ \textbf{43} (1981), 142--196.
+
+\bibitem{KS1986}
+A.~Katok and J.-M.~Strelcyn, with F.~Ledrappier and F.~Przytycki,
+\emph{Invariant Manifolds, Entropy and Billiards: Smooth Maps with Singularities},
+Lecture Notes in Mathematics \textbf{1222}, Springer, Berlin, 1986.
 
 \bibitem{KSSz1989}
 A.~Kr\'amli, N.~Sim\'anyi, and D.~Sz\'asz,
@@ -2929,6 +3170,11 @@ Adv.\ in Math.\ \textbf{5} (1970), 349--364.
 D.~S.~Ornstein and B.~Weiss,
 \emph{On the Bernoulli nature of systems with some hyperbolic structure},
 Ergodic Theory Dynam.\ Systems \textbf{18} (1998), 441--456.
+
+\bibitem{RKT2024}
+V.~Rom-Kedar and D.~Turaev,
+\emph{Stable motions of high energy particles interacting via a repelling potential},
+Comm.\ Math.\ Phys.\ \textbf{405} (2024), Paper No.~150.
 
 \bibitem{Sim1992I}
 N.~Sim\'anyi,
@@ -2970,6 +3216,11 @@ N.~Sim\'anyi,
 \emph{Singularities and non-hyperbolic manifolds do not coincide},
 Nonlinearity \textbf{26} (2013), 1703--1717.
 
+\bibitem{Sim2015}
+N.~Sim\'anyi,
+\emph{Further developments of Sinai's ideas: the Boltzmann--Sinai hypothesis},
+in: H.~Holden and R.~Piene (eds.), The Abel Prize 2013--2017, Springer, Cham, 2019, 287--298 (arXiv:1512.08272).
+
 \bibitem{SSz1999}
 N.~Sim\'anyi and D.~Sz\'asz,
 \emph{Hard ball systems are completely hyperbolic},
@@ -2995,10 +3246,20 @@ Ya.~G.~Sinai,
 \emph{Development of Krylov's ideas},
 Afterword to N.~S.~Krylov, \emph{Works on the Foundations of Statistical Physics}, Princeton Univ.\ Press, 1979, pp.~239--281.
 
+\bibitem{SCh1987}
+Ya.~G.~Sinai and N.~I.~Chernov,
+\emph{Ergodic properties of certain systems of two-dimensional discs and three-dimensional balls},
+Uspekhi Mat.\ Nauk \textbf{42} (1987), no.~3, 153--174; English transl.\ in Russian Math.\ Surveys \textbf{42} (1987), no.~3, 181--207.
+
 \bibitem{Sz1994}
 D.~Sz\'asz,
 \emph{The $K$-property of ``orthogonal'' cylindric billiards},
 Comm.\ Math.\ Phys.\ \textbf{160} (1994), 581--597.
+
+\bibitem{Sz2008}
+D.~Sz\'asz,
+\emph{Some challenges in the theory of (semi)-dispersing billiards},
+Nonlinearity \textbf{21} (2008), no.~10, T187--T193.
 
 \bibitem{Vas1979}
 L.~N.~Vaserstein,
